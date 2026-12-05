@@ -100,6 +100,18 @@ export function describe(c: Command): string {
 
 type Drag = { from: { op: ToolboxBlock } | { id: string }; x: number; y: number; over: Place | null; overTray: boolean; label: string; kind: Kind };
 
+/** Skrollar bara inuti programrutan – sidan ska aldrig hoppa när man lägger en bit. */
+function revealIn(box: HTMLElement | null, el: Element | null | undefined, smooth = false) {
+  if (!box || !el) return;
+  const b = box.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const pad = 12;
+  let d = 0;
+  if (r.bottom > b.bottom - pad) d = r.bottom - b.bottom + pad;
+  else if (r.top < b.top + pad) d = r.top - b.top - pad;
+  if (d) box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' });
+}
+
 function reduceMotion(): boolean {
   try {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,7 +166,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   // Biten som körs ska synas, även om programmet är långt.
   useEffect(() => {
     if (!running) return;
-    root.current?.querySelector(`[data-piece="${CSS.escape(running)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    revealIn(listBox.current, root.current?.querySelector(`[data-piece="${CSS.escape(running)}"] .piece-row`), !reduceMotion());
   }, [running]);
 
   const commit = useCallback(
@@ -181,7 +193,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
     requestAnimationFrame(() => {
       const el = root.current?.querySelector(`[data-piece="${CSS.escape(id)}"]`);
       // Visa alltid hålet där nästa bit hamnar (och biten man nyss lade).
-      (root.current?.querySelector('.slot.active') ?? el)?.scrollIntoView({ block: 'nearest' });
+      revealIn(listBox.current, root.current?.querySelector('.slot.active') ?? el);
       if (!getSettings().effects || reduceMotion()) return;
       const r = el?.getBoundingClientRect();
       if (r) confetti({ x: r.left + 28, y: r.top + 8, count: 10, spread: 160, power: 260, stars: true });
@@ -481,7 +493,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
     <div ref={root} className={`puzzle${locked ? ' locked' : ''}${drag ? ' is-dragging' : ''}`}>
       <div className="puzzle-program" ref={listBox} role="region" aria-label={label}>
         <div className="piece start" aria-hidden="true">
-          <span className="piece-icon">▶</span> när jag trycker <b>Boop!</b>
+          <span className="piece-icon">🏁</span> när jag trycker på <b>▶ Kör</b>
         </div>
         {renderList(program, ROOT)}
       </div>

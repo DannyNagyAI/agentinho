@@ -21,11 +21,11 @@ const SPEEDS: { id: Speed; label: string; icon: string }[] = [
 /** Knapparna under ritytan. Samma ordning och plats på varje nivå. */
 export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, onStep, children }: Props) {
   const settings = useSettings();
-  const boopLabel = running ? (stepping ? 'Kör resten' : 'Stoppa') : 'Boop!';
+  const boopLabel = running ? (stepping ? 'Kör resten' : 'Stoppa') : 'Kör';
 
   return (
     <div className="play-controls">
-      <div className="controls">
+      <div className="controls main">
         <button
           ref={boopButton}
           type="button"
@@ -34,7 +34,7 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
           aria-keyshortcuts="Control+Enter"
           title="Kör programmet (Ctrl + Enter)"
         >
-          {boopLabel}
+          <span className="boop-icon" aria-hidden="true">{running ? (stepping ? '⏩' : '■') : '▶'}</span> {boopLabel}
         </button>
         <button
           type="button"
@@ -45,9 +45,10 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
         >
           <span aria-hidden="true">⏭</span> {running && stepping ? 'Nästa steg' : 'Steg'}
         </button>
-        {children}
       </div>
 
+      <div className="controls sub">
+        {children}
       <div className="speed" role="radiogroup" aria-label="Fart">
         <span className="speed-label" aria-hidden="true">Fart</span>
         {SPEEDS.map((s) => (
@@ -61,9 +62,10 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
             title={s.label}
           >
             <span aria-hidden="true">{s.icon}</span>
-            <span className="speed-text">{s.label}</span>
+            <span className="visually-hidden">{s.label}</span>
           </button>
         ))}
+      </div>
       </div>
 
       <p className="step-status" aria-live="polite">

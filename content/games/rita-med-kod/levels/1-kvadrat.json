@@ -52,7 +52,7 @@
     "mode": "match"
   },
   "hints": [
-    "Börja med en bit: ”gå fram 100”. Tryck Boop! och se vad som händer.",
+    "Börja med en bit: ”gå fram 100”. Tryck på Kör och se vad som händer.",
     "Efter varje sida måste Sigge svänga i hörnet. Ett hörn i en kvadrat är en rät vinkel.",
     "Programmet är: gå fram 100, sväng höger 90 – fyra gånger efter varandra."
   ],

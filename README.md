@@ -11,7 +11,7 @@ Det här är en MVP. Elever i åk 7–9 lär sig programmering genom att lägga 
 - **Pusselredigeraren (`src/puzzle`).** Stora bitar som släpps på plats. Tryck på en bit i lådan så hamnar den i det rosa hålet (”Nästa bit hamnar här”). En ny loop tar emot nästa bitar inuti sig. Talen ändras med snabbval (t.ex. 60, 72, 90, 120) eller −/+, så eleven behöver inte skriva. Bitar kan dras med handtaget ⠿, flyttas med ”Flytta upp/ner” (tangentbord) och tas bort med ✕ eller genom att dras till lådan. På mobilen är lådan en rad som man sveper i. Programmet sparas i samma format som tidigare, så gamla sparade program fungerar. Blockly finns kvar i `src/blockly` men används bara för formatet och laddas inte i appen.
 - **NPF-anpassat.** En sak i taget och alltid ett tydligt nästa steg (det rosa hålet). Korta meningar med konkreta tal, inga tidsgränser och inga minuspoäng. Uppläsning finns överallt, och ljud och effekter kan stängas av. Rörelser följer ”minska rörelse”. Humorn finns i Sigges repliker, inte i instruktionerna.
 - **Live-skugga i fritt läge.** Medan eleven bygger visar en streckad linje vad Sigge kommer att rita. (Inte på nivåerna – där ska eleven förutsäga först.)
-- **Lätt att komma igång (7–15 år).** Första gången visas en kort hälsning från Sigge, sedan pekar en pulserande ring ut första biten och Boop!. Det som saknas i figuren blinkar orange på ritytan, det som ritats i onödan visas rött. 🔊 läser upp uppgift, svar och ledtrådar (webbläsarens inbyggda svenska röst). ↶ Ångra och ↷ Gör om fungerar även på pekskärm.
+- **Lätt att komma igång (7–15 år).** Första gången visas en kort hälsning från Sigge, sedan pekar en pulserande ring ut första biten och Kör. Det som saknas i figuren blinkar orange på ritytan, det som ritats i onödan visas rött. 🔊 läser upp uppgift, svar och ledtrådar (webbläsarens inbyggda svenska röst). ↶ Ångra och ↷ Gör om fungerar även på pekskärm.
 - **Mobil och surfplatta.** Tryck på ett block i listan så fästs det sist i programmet. På smala skärmar ligger blocklistan längs nederkanten.
 - **Lärarsidor.** `#/larare/rita-med-kod` är en lektion på 40 minuter med manus. `#/larare` är en Lgr-översikt som går att skriva ut som underlag till rektorn.
 
@@ -90,7 +90,7 @@ En ny *typ* av spel, till exempel micro:bit, behöver en egen spelkomponent. Inn
 ## Tillgänglighet
 - Typsnittet är Lexend, klickytor är minst 44 px, kontrasten följer WCAG AA (kontrollerat med axe) och fokusmarkeringen syns.
 - Layouten är densamma på varje nivå. Det finns ingen tidspress och inga minuspoäng.
-- Svaren efter Boop! läses upp för skärmläsare (`aria-live`). Om webbläsaren är inställd på *minskad rörelse* spelas animationen upp snabbare.
+- Svaren efter Kör läses upp för skärmläsare (`aria-live`). Om webbläsaren är inställd på *minskad rörelse* spelas animationen upp snabbare.
 - Blockly 13 har inbyggd tangentbordsstyrning. Tabba in i blocklistan eller arbetsytan och använd piltangenterna för att flytta mellan block. Enter väljer ett block och sätter in det, Esc avbryter.
 
 ## Innan lansering

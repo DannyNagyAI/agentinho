@@ -48,14 +48,14 @@ export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props)
         {i === 0 && <SiggeAvatar size={120} mood="happy" />}
         {i === 1 && (
           <div className="fake-blocks">
-            <span className="fake-block start">när jag trycker Boop!</span>
+            <span className="fake-block start">när jag trycker på Kör</span>
             <span className="fake-block move">gå fram <b>100</b> steg</span>
             <span className="fake-block turn">sväng höger <b>90</b> grader</span>
           </div>
         )}
         {i === 2 && (
           <div className="fake-boop">
-            <span className="button boop" aria-hidden="true">Boop!</span>
+            <span className="button boop" aria-hidden="true">Kör</span>
             <SiggeAvatar size={80} mood="happy" />
           </div>
         )}

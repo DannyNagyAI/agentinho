@@ -24,7 +24,7 @@ export function defineBlocks(): void {
   Blockly.common.defineBlocksWithJsonArray([
     {
       type: BLOCK.start,
-      message0: 'när jag trycker Boop!',
+      message0: 'när jag trycker på Kör',
       nextStatement: null,
       colour: COLOUR.start,
       tooltip: 'Programmet börjar här. Bara block som sitter fast under det här blocket körs.',

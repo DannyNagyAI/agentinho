@@ -186,6 +186,11 @@ function LevelView(props: LevelProps) {
   useEffect(() => () => window.clearTimeout(saveTimer.current), []);
   useEffect(() => {
     if (feedback?.result.ok) nextButton.current?.focus({ preventScroll: true });
+    // På större skärmar kan svaret hamna under kanten – glid dit så att det syns.
+    if (feedback && window.innerWidth > 640) {
+      const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() => document.querySelector('.feedback')?.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' }));
+    }
     if (feedback?.newBadge) {
       const t = window.setTimeout(flyMedalToDots, 900);
       return () => window.clearTimeout(t);

@@ -34,7 +34,7 @@
   },
   "feedback": {
     "success": "Klart! Sigge ritade precis rätt.",
-    "empty": "Jag har inte ritat något än. Lägg en ”gå fram”-bit under ”när jag trycker Boop!”.",
+    "empty": "Jag har inte ritat något än. Lägg en ”gå fram”-bit under ”när jag trycker på Kör”.",
     "tooLong": "Programmet blev jättelångt, så jag stannade. Titta på talen i ”upprepa”-bitarna.",
     "missing": "Bra början! En del av figuren saknas fortfarande. Jämför med den svaga figuren i bakgrunden.",
     "extra": "Någon linje hamnar utanför målet. Titta på var Sigge svänger och hur långt Sigge går.",
@@ -73,7 +73,7 @@
   },
   "freeDraw": {
     "title": "Rita fritt",
-    "task": "Här finns inget facit. Den streckade skuggan visar vad Sigge kommer att rita – ändra ett tal och se den ändras. Tryck Boop! när du är redo och spara bilden när du är nöjd.",
+    "task": "Här finns inget facit. Den streckade skuggan visar vad Sigge kommer att rita – ändra ett tal och se den ändras. Tryck på Kör när du är redo och spara bilden när du är nöjd.",
     "start": {
       "x": 200,
       "y": 240,
@@ -98,7 +98,7 @@
   },
   "angleLab": {
     "title": "Vinkellabbet",
-    "task": "Dra i reglagen och se figuren ändras direkt. Tryck Boop! så går Sigge den på riktigt. Vilka vinklar ger stjärnor? Vad händer om sträckan växer?",
+    "task": "Dra i reglagen och se figuren ändras direkt. Tryck på Kör så går Sigge den på riktigt. Vilka vinklar ger stjärnor? Vad händer om sträckan växer?",
     "start": {
       "x": 200,
       "y": 200,
@@ -264,7 +264,7 @@
       "text": "Tryck på en bit i lådan. Den hamnar där det rosa hålet är. Bitarna körs uppifrån och ned, en i taget. Tryck på talet i en bit för att ändra det."
     },
     {
-      "title": "Tryck Boop! och testa",
+      "title": "Tryck på Kör och testa",
       "text": "Blev det fel? Det som saknas blinkar orange. Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” går Sigge en bit i taget."
     }
   ],
@@ -275,6 +275,6 @@
   },
   "coach": {
     "block": "Tryck på den blå biten ”gå fram”.",
-    "boop": "Bra! Tryck nu på Boop! så går jag."
+    "boop": "Bra! Tryck nu på Kör så går jag."
   }
 }

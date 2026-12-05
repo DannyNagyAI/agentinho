@@ -959,3 +959,40 @@ html, body { overflow-x: hidden; }
   .tray-pieces { flex: 1; min-width: 0; }
   .controls .button.show-text { display: none; }
 }
+
+/* ---------- Finputs: kontroller under ritytan ---------- */
+.play-controls { gap: 10px; }
+.controls.main { flex-wrap: nowrap; gap: 10px; }
+.controls.main .button.boop { flex: 1; min-height: 60px; font-size: 1.35rem; letter-spacing: 0.01em; }
+.controls.main .button.step { min-height: 60px; padding-inline: 1.1em; }
+.boop-icon { display: inline-block; font-size: 0.85em; margin-right: 2px; }
+.controls.sub { gap: 6px; align-items: center; }
+.controls.sub > .button {
+  min-height: var(--tap); padding: 0.2em 0.9em; font-size: 0.92rem; border: 2px solid var(--line); background: var(--card);
+}
+.controls.sub > .button:hover { border-color: var(--ink); background: var(--card); }
+.controls.sub .speed { margin-left: auto; gap: 0; border: 2px solid var(--line); border-radius: 999px; padding: 2px; background: var(--card); }
+.controls.sub .speed-label { display: none; }
+.controls.sub .speed-option { border: 0; min-width: var(--tap); min-height: 38px; border-radius: 999px; padding: 0 8px; background: none; }
+.controls.sub .speed-option[aria-checked='true'] { background: var(--ink); }
+.controls.sub .speed-option[aria-checked='true'] span[aria-hidden] { filter: drop-shadow(0 0 1px #fff); }
+.step-status:empty { display: none; }
+
+/* Bitarna är lagom breda – talet sitter direkt efter texten, som en mening */
+.piece-list > .piece { width: fit-content; min-width: min(100%, 300px); max-width: 100%; }
+.piece-list > .piece.loop { min-width: min(100%, 380px); }
+.piece-main { flex: 0 1 auto; padding-right: 10px; }
+.piece-row .piece-remove { margin-left: auto; }
+.piece-unit + .piece-remove, .piece-value + .piece-remove { margin-left: 6px; }
+.piece-list > .slot.active { width: min(100%, 380px); }
+.loop-body > .piece-list { border-radius: 10px; }
+.puzzle-program { padding: 16px 16px 28px; }
+
+@media (max-width: 640px) {
+  .controls.main, .controls.sub { flex-direction: column; flex-wrap: nowrap; gap: 6px; align-items: stretch; }
+  .controls.main .button.boop { min-height: 52px; font-size: 1.2rem; }
+  .controls.main .button.step { min-height: 42px; }
+  .controls.sub .speed { display: none; }
+  .piece-list > .piece, .piece-list > .slot.active { width: auto; min-width: 0; }
+  .piece-main { flex: 1 1 auto; }
+}

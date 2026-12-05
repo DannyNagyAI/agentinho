@@ -2,7 +2,7 @@
   "id": "5-laga-koden",
   "title": "Laga koden",
   "concept": "Testa och förbättra",
-  "task": "Programmet ska rita femhörningen men något är fel. Tryck Boop!, hitta felet och laga det.",
+  "task": "Programmet ska rita femhörningen men något är fel. Tryck på Kör, hitta felet och laga det.",
   "start": {
     "x": 160,
     "y": 320,
