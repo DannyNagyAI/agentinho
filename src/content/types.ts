@@ -58,6 +58,8 @@ export interface Game {
   diffLegend?: { missing: string; extra: string };
   cheers: string[];
   tryAgainTitles: string[];
+  /** Stora ord som poppar upp över ritytan när man klarar en nivå. */
+  praise?: string[];
   finish: { title: string; text: string };
   freeDraw?: {
     title: string;

@@ -276,5 +276,13 @@
   "coach": {
     "block": "Tryck på den blå biten ”gå fram”.",
     "boop": "Bra! Tryck nu på Kör så går jag."
-  }
+  },
+  "praise": [
+    "Grymt!",
+    "Snyggt!",
+    "Klockrent!",
+    "Wow!",
+    "Perfekt!",
+    "Sjukt bra!"
+  ]
 }

@@ -174,6 +174,7 @@ function LevelView(props: LevelProps) {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [fails, setFails] = useState(0);
   const [wins, setWins] = useState(0);
+  const [praise, setPraise] = useState<string | null>(null);
   const [hintsShown, setHintsShown] = useState(0);
   const [pythonOpen, setPythonOpen] = useState(false);
   const [python, setPython] = useState('');
@@ -228,6 +229,10 @@ function LevelView(props: LevelProps) {
       sound.success();
       if (newBadge || newStar) sound.sparkle();
       setWins((w) => w + 1);
+      if (settings.effects && game.praise?.length) {
+        setPraise(pick(game.praise, wins + index));
+        window.setTimeout(() => setPraise(null), 1700);
+      }
       setFeedback({
         result: r,
         title: `Klart! ${pick(game.cheers, wins + index)}`,
@@ -318,6 +323,11 @@ function LevelView(props: LevelProps) {
       <div className="workarea">
         <div className="stage-col">
           <div className="stage-frame" ref={stageFrame}>
+            {praise && (
+              <div className="praise" key={wins} aria-hidden="true">
+                {praise}
+              </div>
+            )}
             <Stage
               ref={stage}
               width={game.stage_size.width}
@@ -345,10 +355,10 @@ function LevelView(props: LevelProps) {
               Visa som text
             </button>
             <button type="button" className="button ghost" onClick={() => setConfirmOpen(true)} disabled={running}>
-              Börja om
+              <span aria-hidden="true" className="btn-icon">↺</span> <span className="btn-text">Börja om</span>
             </button>
             <button type="button" className="button mobile-only" onClick={() => setHintsOpen(true)}>
-              <span aria-hidden="true">💡</span> Ledtråd
+              <span aria-hidden="true" className="btn-icon">💡</span> <span className="btn-text">Ledtråd</span>
             </button>
           </PlayControls>
 

@@ -6,6 +6,7 @@ import type { Command, Program } from '../engine/commands';
 import { confetti } from '../fun/confetti';
 import { getSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
+import { load, save } from '../lib/storage';
 import { count, ensureIds, find, getList, insert, isInside, move, newId, nudge, remove, ROOT, update, type Place } from './tree';
 
 export interface PuzzleEditorHandle {
@@ -35,6 +36,19 @@ interface PieceDef {
 }
 
 const MAX_PIECES = 60;
+const VALUE_HINT_KEY = 'hint.valueDone';
+
+function lastValuePiece(program: Program): string | null {
+  for (let i = program.length - 1; i >= 0; i--) {
+    const c = program[i];
+    if (c.op === 'repeat') {
+      const inner = lastValuePiece(c.body);
+      if (inner) return inner;
+    }
+    if (valueOf(c) !== null) return c.id ?? null;
+  }
+  return null;
+}
 
 /** Bitarna i lådan. Texterna är korta och konkreta – samma ord som i uppgifterna. */
 export const PIECES: Record<ToolboxBlock, PieceDef> = {
@@ -74,8 +88,8 @@ interface NumberSpec {
 }
 
 function numberSpec(c: Command): NumberSpec | null {
-  if (c.op === 'forward') return { key: 'n', min: 1, max: 400, step: 10, chips: [25, 50, 100, 140, 150, 200], what: 'Hur många steg?' };
-  if (c.op === 'turn') return { key: 'deg', min: 0, max: 360, step: 1, chips: [30, 45, 60, 72, 90, 120, 144], what: 'Hur många grader?' };
+  if (c.op === 'forward') return { key: 'n', min: 1, max: 400, step: 10, chips: [25, 50, 100, 140, 150, 200], what: 'Hur långt ska Sigge gå?' };
+  if (c.op === 'turn') return { key: 'deg', min: 0, max: 360, step: 1, chips: [30, 45, 60, 72, 90, 120, 144, 180], what: 'Hur mycket ska Sigge svänga?' };
   if (c.op === 'repeat') return { key: 'n', min: 1, max: 100, step: 1, chips: [2, 3, 4, 5, 6, 8, 10], what: 'Hur många gånger?' };
   return null;
 }
@@ -137,10 +151,31 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   const [dropped, setDropped] = useState<string | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [full, setFull] = useState(false);
+  const [hintDone, setHintDone] = useState(() => load<boolean>(VALUE_HINT_KEY, false));
+  const openEditor = (id: string | null) => {
+    setEditing(id);
+    if (id && !hintDone) {
+      setHintDone(true);
+      save(VALUE_HINT_KEY, true);
+    }
+  };
   const root = useRef<HTMLDivElement>(null);
   const listBox = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const justDragged = useRef(false);
+  const dragging = useRef(false);
+
+  // Webbläsaren måste veta redan när fingret sätts ned att vi kanske vill stoppa skrollningen,
+  // därför sitter lyssnaren alltid på redigeraren (inte bara under ett drag).
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const block = (ev: TouchEvent) => {
+      if (dragging.current) ev.preventDefault();
+    };
+    el.addEventListener('touchmove', block, { passive: false });
+    return () => el.removeEventListener('touchmove', block);
+  }, []);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -296,35 +331,64 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
     return { over: { list: listEl.dataset.list!, index }, overTray: false };
   };
 
-  const startDrag = (e: ReactPointerEvent, from: Drag['from'], cmd: Command) => {
+  /**
+   * Dra en bit. Med mus/penna börjar draget direkt när man rör sig. På pekskärm i programmet
+   * håller man kvar fingret en kort stund (då kan man fortfarande skrolla med en vanlig svepning).
+   */
+  const startDrag = (e: ReactPointerEvent, from: Drag['from'], cmd: Command, hold = false) => {
     if (locked || e.button > 0) return;
     const sx = e.clientX;
     const sy = e.clientY;
     let started = false;
+    let cancelled = false;
+    let holdTimer = 0;
     const d = defOf(cmd);
     const label = describe(cmd);
+    const begin = (x: number, y: number) => {
+      started = true;
+      dragging.current = true;
+      setEditing(null);
+      setSelected(null);
+      try {
+        navigator.vibrate?.(12);
+      } catch {
+        /* inte alla enheter kan vibrera */
+      }
+      sound.pop();
+      setDrag({ from, x, y, over: null, overTray: false, label, kind: d.kind });
+    };
+    const cleanup = () => {
+      window.clearTimeout(holdTimer);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      dragging.current = false;
+    };
+    if (hold) holdTimer = window.setTimeout(() => !cancelled && begin(sx, sy), 220);
     const onMove = (ev: PointerEvent) => {
       if (!started) {
         if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
-        started = true;
-        setEditing(null);
-        setSelected(null);
+        if (hold) {
+          // Fingret rörde sig innan det höll still – det var en skrollning, inget drag.
+          cancelled = true;
+          cleanup();
+          return;
+        }
+        begin(ev.clientX, ev.clientY);
       }
       ev.preventDefault();
       // Skrolla programmet när man drar nära kanten
       const box = listBox.current?.getBoundingClientRect();
       if (box && listBox.current) {
-        if (ev.clientY < box.top + 30) listBox.current.scrollTop -= 8;
-        else if (ev.clientY > box.bottom - 30) listBox.current.scrollTop += 8;
+        if (ev.clientY < box.top + 40) listBox.current.scrollTop -= 10;
+        else if (ev.clientY > box.bottom - 40) listBox.current.scrollTop += 10;
       }
       const hit = hitTest(ev.clientX, ev.clientY);
       const over = hit.over && 'id' in from && isInside(program, hit.over.list, from.id) ? null : hit.over;
       setDrag({ from, x: ev.clientX, y: ev.clientY, over, overTray: hit.overTray, label, kind: d.kind });
     };
     const onUp = (ev: PointerEvent) => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
+      cleanup();
       if (!started) return;
       justDragged.current = true;
       window.setTimeout(() => (justDragged.current = false), 0);
@@ -409,7 +473,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
             className="piece-main"
             aria-expanded={isSel}
             aria-label={`${describe(c)}. Tryck för att flytta eller ta bort.`}
-            onPointerDown={(e) => e.pointerType === 'mouse' && startDrag(e, { id }, c)}
+            onPointerDown={(e) => startDrag(e, { id }, c, e.pointerType === 'touch')}
             onClick={() => !justDragged.current && setSelected(isSel ? null : id)}
             disabled={locked}
           >
@@ -419,17 +483,33 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
             <span className="piece-text">{d.text}</span>
           </button>
           {v !== null && (
-            <button type="button" className="piece-value" aria-expanded={isEdit} aria-label={`${d.text}: ${v} ${d.unit}. Ändra talet.`} onClick={() => setEditing(isEdit ? null : id)} disabled={locked}>
+            <button
+              type="button"
+              className={`piece-value${hintId === id ? ' hint' : ''}`}
+              aria-expanded={isEdit}
+              aria-label={`${d.text}: ${v} ${d.unit}. Ändra talet.`}
+              onClick={() => openEditor(isEdit ? null : id)}
+              disabled={locked}
+            >
               {v}
+              {c.op === 'turn' ? '°' : ''}
+              <span className="caret" aria-hidden="true">
+                ▾
+              </span>
             </button>
           )}
-          {v !== null && d.unit && (
+          {v !== null && d.unit && c.op !== 'turn' && (
             <span className="piece-unit" aria-hidden="true">
               {d.unit}
             </span>
           )}
+          {hintId === id && !isEdit && (
+            <span className="value-hint" aria-hidden="true">
+              👆 Tryck på talet för att ändra
+            </span>
+          )}
           {c.op === 'color' && (
-            <button type="button" className="piece-value swatch-button" aria-expanded={isEdit} aria-label={`Färg: ${colorName(c.color)}. Byt färg.`} onClick={() => setEditing(isEdit ? null : id)} disabled={locked}>
+            <button type="button" className="piece-value swatch-button" aria-expanded={isEdit} aria-label={`Färg: ${colorName(c.color)}. Byt färg.`} onClick={() => openEditor(isEdit ? null : id)} disabled={locked}>
               <span className="swatch" style={{ background: c.color }} aria-hidden="true" />
             </button>
           )}
@@ -453,7 +533,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
         )}
 
         {isEdit && spec && v !== null && !locked && (
-          <NumberPicker spec={spec} value={v} onPick={(n) => change(id, { [spec.key]: n } as Partial<Command>)} onDone={() => setEditing(null)} />
+          <NumberPicker cmd={c} spec={spec} value={v} onPick={(n) => change(id, { [spec.key]: n } as Partial<Command>)} onDone={() => setEditing(null)} />
         )}
         {isEdit && c.op === 'color' && !locked && (
           <div className="piece-editor" role="group" aria-label="Välj färg">
@@ -488,6 +568,8 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   };
 
   const n = count(program);
+  // Visa en gång var man ändrar talen: på den senast lagda biten med ett tal.
+  const hintId = !hintDone && !locked && !drag && n >= 3 ? lastValuePiece(program) : null;
 
   return (
     <div ref={root} className={`puzzle${locked ? ' locked' : ''}${drag ? ' is-dragging' : ''}`}>
@@ -550,18 +632,97 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   );
 });
 
-function NumberPicker({ spec, value, onPick, onDone }: { spec: NumberSpec; value: number; onPick: (n: number) => void; onDone: () => void }) {
+/** Bild av en sväng: var Sigge tittar nu (streckat) och efter svängen (pil), med bågen emellan. */
+export function AngleDial({ deg, dir, size = 120, labels = true }: { deg: number; dir: 'right' | 'left'; size?: number; labels?: boolean }) {
+  const c = size / 2;
+  const r = size / 2 - (labels ? 8 : 2);
+  const a = Math.max(0, Math.min(360, deg));
+  const sign = dir === 'right' ? 1 : -1;
+  const pt = (ang: number, rr: number) => [c + rr * Math.cos((ang * Math.PI) / 180), c + rr * Math.sin((ang * Math.PI) / 180)];
+  const start = -90;
+  const end = -90 + sign * a;
+  const ar = r * 0.55;
+  const [sx, sy] = pt(start, ar);
+  const [ex, ey] = pt(end, ar);
+  const large = a > 180 ? 1 : 0;
+  const sweep = sign > 0 ? 1 : 0;
+  const wedge = a >= 359.5 ? `M ${c} ${c - ar} A ${ar} ${ar} 0 1 1 ${c - 0.01} ${c - ar} Z` : `M ${c} ${c} L ${sx} ${sy} A ${ar} ${ar} 0 ${large} ${sweep} ${ex} ${ey} Z`;
+  const [tx, ty] = pt(end, r);
+  const head = (ang: number) => {
+    const [hx, hy] = pt(ang, r);
+    const [lx, ly] = pt(ang - 150, r * 0.22);
+    const [rx, ry] = pt(ang + 150, r * 0.22);
+    return `M ${hx} ${hy} L ${hx + lx - c} ${hy + ly - c} L ${hx + rx - c} ${hy + ry - c} Z`;
+  };
+  const w = labels ? 3 : 2;
+  return (
+    <svg className="angle-dial" width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+      {labels && <circle cx={c} cy={c} r={r} fill="#fff" stroke="#e6dcf5" strokeWidth="2" />}
+      <path d={wedge} fill="rgba(255, 138, 61, 0.35)" stroke="#ff8a3d" strokeWidth={w * 0.7} />
+      <line x1={c} y1={c} x2={c} y2={c - r} stroke="#9a93a8" strokeWidth={w} strokeDasharray={labels ? '5 4' : '3 2'} strokeLinecap="round" />
+      <line x1={c} y1={c} x2={tx} y2={ty} stroke="#5b3fa8" strokeWidth={w + 0.5} strokeLinecap="round" />
+      <path d={head(end)} fill="#5b3fa8" />
+      <circle cx={c} cy={c} r={labels ? 6 : 2.5} fill="#2f7d4a" />
+    </svg>
+  );
+}
+
+/** Snabbval för längd: en stapel som visar hur långt. */
+function LengthBar({ n }: { n: number }) {
+  return <span className="length-bar" style={{ width: `${Math.max(6, Math.min(60, n * 0.28))}px` }} aria-hidden="true" />;
+}
+
+function NumberPicker({ cmd, spec, value, onPick, onDone }: { cmd: Command; spec: NumberSpec; value: number; onPick: (n: number) => void; onDone: () => void }) {
   const [text, setText] = useState(String(value));
   useEffect(() => setText(String(value)), [value]);
+  const valueRef = useRef(value);
+  valueRef.current = value;
   const clamp = (n: number) => Math.max(spec.min, Math.min(spec.max, Math.round(n)));
   const set = (n: number) => {
     const c = clamp(n);
     setText(String(c));
-    if (c !== value) onPick(c);
+    if (c !== valueRef.current) {
+      valueRef.current = c;
+      onPick(c);
+    }
   };
+  // Håll inne − eller + så räknar det snabbare och snabbare.
+  const repeat = useRef<number | undefined>(undefined);
+  const stopRepeat = () => window.clearTimeout(repeat.current);
+  useEffect(() => stopRepeat, []);
+  const press = (delta: number) => {
+    set(valueRef.current + delta);
+    let wait = 380;
+    const tick = () => {
+      set(valueRef.current + delta);
+      wait = Math.max(50, wait * 0.8);
+      repeat.current = window.setTimeout(tick, wait);
+    };
+    repeat.current = window.setTimeout(tick, wait);
+  };
+  const isTurn = cmd.op === 'turn';
+  const unit = isTurn ? '°' : cmd.op === 'repeat' ? ' ggr' : '';
+  const stepButton = (delta: number) => (
+    <button
+      type="button"
+      className="candy-round"
+      onPointerDown={(e) => {
+        e.preventDefault();
+        press(delta);
+      }}
+      onPointerUp={stopRepeat}
+      onPointerLeave={stopRepeat}
+      onPointerCancel={stopRepeat}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), set(valueRef.current + delta))}
+      aria-label={delta < 0 ? `Minska med ${-delta}` : `Öka med ${delta}`}
+      disabled={delta < 0 ? value <= spec.min : value >= spec.max}
+    >
+      {delta < 0 ? '−' : '+'}
+    </button>
+  );
   return (
     <div
-      className="piece-editor"
+      className={`piece-editor picker ${cmd.op}`}
       role="group"
       aria-label={spec.what}
       onKeyDown={(e) => {
@@ -572,39 +733,54 @@ function NumberPicker({ spec, value, onPick, onDone }: { spec: NumberSpec; value
       }}
     >
       <p className="picker-label">{spec.what}</p>
-      <div className="stepper">
-        <button type="button" className="button" onClick={() => set(value - spec.step)} aria-label={`Minska med ${spec.step}`} disabled={value <= spec.min}>
-          −{spec.step}
-        </button>
-        <input
-          type="number"
-          inputMode="numeric"
-          min={spec.min}
-          max={spec.max}
-          value={text}
-          aria-label={spec.what}
-          autoFocus
-          onChange={(e) => {
-            setText(e.target.value);
-            const n = Number(e.target.value);
-            if (e.target.value !== '' && Number.isFinite(n)) onPick(clamp(n));
-          }}
-          onBlur={() => setText(String(value))}
-          onKeyDown={(e) => e.key === 'Enter' && onDone()}
-        />
-        <button type="button" className="button" onClick={() => set(value + spec.step)} aria-label={`Öka med ${spec.step}`} disabled={value >= spec.max}>
-          +{spec.step}
-        </button>
+      <div className="picker-main">
+        {isTurn && cmd.op === 'turn' && <AngleDial deg={value} dir={cmd.dir} size={120} />}
+        <div className="stepper">
+          {stepButton(-spec.step)}
+          <label className="picker-value">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={spec.min}
+              max={spec.max}
+              value={text}
+              aria-label={spec.what}
+              onChange={(e) => {
+                setText(e.target.value);
+                const n = Number(e.target.value);
+                if (e.target.value !== '' && Number.isFinite(n)) {
+                  valueRef.current = clamp(n);
+                  onPick(clamp(n));
+                }
+              }}
+              onBlur={() => setText(String(value))}
+              onKeyDown={(e) => e.key === 'Enter' && onDone()}
+            />
+            <span aria-hidden="true">{unit || (cmd.op === 'forward' ? 'steg' : '')}</span>
+          </label>
+          {stepButton(spec.step)}
+        </div>
       </div>
-      <div className="chip-row">
+      {isTurn && cmd.op === 'turn' && (
+        <p className="picker-explain">
+          Sigge vrider sig <strong>{value}°</strong> åt {cmd.dir === 'right' ? 'höger' : 'vänster'}.{' '}
+          {value === 90 ? 'Ett rätt hörn, som i en kvadrat.' : value === 180 ? 'Hon vänder helt om.' : value === 360 ? 'Ett helt varv – hon tittar åt samma håll igen.' : ''}
+        </p>
+      )}
+      <div className="picker-chips">
         {spec.chips.map((c) => (
-          <button key={c} type="button" className="chip" aria-pressed={c === value} onClick={() => set(c)}>
-            {c}
+          <button key={c} type="button" className="candy-chip" aria-pressed={c === value} onClick={() => set(c)}>
+            {cmd.op === 'turn' && <AngleDial deg={c} dir={cmd.dir} size={26} labels={false} />}
+            {cmd.op === 'forward' && <LengthBar n={c} />}
+            <span>
+              {c}
+              {isTurn ? '°' : cmd.op === 'repeat' ? '×' : ''}
+            </span>
           </button>
         ))}
       </div>
-      <button type="button" className="button primary small" onClick={onDone}>
-        Klar
+      <button type="button" className="button primary picker-done" onClick={onDone}>
+        Klar ✓
       </button>
     </div>
   );
