@@ -485,6 +485,18 @@ main:focus { outline: none; }
   .hero { grid-template-columns: 1fr; gap: 16px; }
   .hero-art { max-width: 420px; justify-self: center; order: -1; }
 }
+@media (max-width: 640px) {
+  /* Startsidan på mobil: en prydlig rad med menyn, och "Börja spela" syns direkt. */
+  .site-header { padding-bottom: 4px; gap: 4px; }
+  .home-nav { width: 100%; flex-wrap: nowrap; gap: 4px; }
+  .home-nav .button { padding: 0.3em 0.7em; font-size: 0.95rem; }
+  .home-nav .fun-toggles { margin-right: auto; }
+  .hero { padding-top: 4px; gap: 8px; }
+  .hero-art { max-width: 230px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-actions { margin: 14px 0 10px; }
+  .hero-actions .button { flex: 1 1 100%; }
+}
 @media (max-width: 1000px) {
   .speed-text { display: none; }
 }
@@ -1242,3 +1254,22 @@ html, body { overflow-x: hidden; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .picker { animation: none; } }
 .picker { flex-wrap: nowrap; }
+
+/* Framsteg i "Nästan!"-rutan: visa hur långt man har kommit */
+.progress-meter { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+.progress-track { flex: 1; height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--try-line) 18%, white); overflow: hidden; box-shadow: inset 0 2px 3px rgba(27, 27, 47, 0.12); }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(180deg, #5ccf7a, var(--ok)); animation: grow-bar 0.7s cubic-bezier(.2,.9,.3,1.2) both; transform-origin: left; }
+@keyframes grow-bar { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .progress-track span { animation: none; } }
+.sheet-go { display: flex; width: 100%; justify-content: center; margin-top: 10px; }
+
+@media (max-width: 640px) {
+  /* Svaret: kort och tydligt, med en stor knapp – inte en vägg av text */
+  .feedback { padding: 12px 14px; }
+  .feedback-title { font-size: 1.15rem; }
+  .feedback .button.sheet-go { min-height: 52px; font-size: 1.1rem; }
+  .feedback .did-you-know, .feedback .bonus-note { font-size: 0.92rem; }
+  /* Tätare bitar i programmet, så att en hel kvadrat får plats */
+  .puzzle-program .piece-row { min-height: 44px; }
+  .puzzle-program .piece-value { min-height: 36px; }
+}

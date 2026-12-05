@@ -3,8 +3,6 @@ import { PEN_COLORS } from '../blockly/colors';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { ToolboxBlock, WorkspaceState } from '../blockly/types';
 import type { Command, Program } from '../engine/commands';
-import { confetti } from '../fun/confetti';
-import { getSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
 import { load, save } from '../lib/storage';
 import { count, ensureIds, find, getList, insert, isInside, move, newId, nudge, remove, ROOT, update, type Place } from './tree';
@@ -21,6 +19,8 @@ interface Props {
   initialState: WorkspaceState;
   onChange: (state: WorkspaceState) => void;
   label: string;
+  /** Visa tipset "Tryck på talet" – bara när eleven faktiskt behöver ändra ett tal. */
+  valueHint?: boolean;
 }
 
 type Kind = 'move' | 'turn' | 'loop' | 'pen';
@@ -139,7 +139,7 @@ function reduceMotion(): boolean {
  * där det lysande hålet är. Bitar kan också dras. Allt går med tangentbord.
  * Programmet är data (Command[]) – inget körs med eval.
  */
-export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label }, ref) {
+export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label, valueHint = true }, ref) {
   const [program, setProgram] = useState<Program>(() => ensureIds(stateToProgram(initialState)));
   const [past, setPast] = useState<Program[]>([]);
   const [future, setFuture] = useState<Program[]>([]);
@@ -229,9 +229,6 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
       const el = root.current?.querySelector(`[data-piece="${CSS.escape(id)}"]`);
       // Visa alltid hålet där nästa bit hamnar (och biten man nyss lade).
       revealIn(listBox.current, root.current?.querySelector('.slot.active') ?? el);
-      if (!getSettings().effects || reduceMotion()) return;
-      const r = el?.getBoundingClientRect();
-      if (r) confetti({ x: r.left + 28, y: r.top + 8, count: 10, spread: 160, power: 260, stars: true });
     });
   };
 
@@ -569,7 +566,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
 
   const n = count(program);
   // Visa en gång var man ändrar talen: på den senast lagda biten med ett tal.
-  const hintId = !hintDone && !locked && !drag && n >= 3 ? lastValuePiece(program) : null;
+  const hintId = valueHint && !hintDone && !locked && !drag && n >= 3 ? lastValuePiece(program) : null;
 
   return (
     <div ref={root} className={`puzzle${locked ? ' locked' : ''}${drag ? ' is-dragging' : ''}`}>

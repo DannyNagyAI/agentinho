@@ -7,6 +7,7 @@ import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
 import { bonusAchieved } from '../engine/bonus';
 import { check, uncoveredParts, type CheckResult } from '../engine/checker';
+import { segLength, type Segment } from '../engine/geometry';
 import { run, type RunResult } from '../engine/interpreter';
 import { countBlocks, type Program } from '../engine/commands';
 import { toPython } from '../engine/python';
@@ -145,7 +146,11 @@ interface Feedback {
   newStar?: boolean;
   /** Förklaring till färgerna på ritytan. */
   legend?: string;
+  /** Hur stor del av målfiguren som redan är ritad (0–1), när bara något saknas. */
+  progress?: number;
 }
+
+const totalLength = (segs: Segment[]) => segs.reduce((sum, s) => sum + segLength(s), 0);
 
 function fill(text: string, game: Game, r: CheckResult): string {
   return text
@@ -247,20 +252,27 @@ function LevelView(props: LevelProps) {
       setFails((f) => f + 1);
       // Visa på ritytan var det skiljer sig – mycket tydligare än text, särskilt för yngre elever.
       let legend = '';
+      let progress: number | undefined;
       if (level.check.mode === 'match' && (r.code === 'missing' || r.code === 'extra' || r.code === 'missingAndExtra')) {
         const drawn = result.segments;
         const missing = uncoveredParts(target, drawn);
         const extra = uncoveredParts(drawn, target);
         stage.current?.showDiff(missing, extra);
+        // Bara något saknas: visa hur långt eleven har kommit. Framsteg peppar mer än "fel".
+        if (r.code === 'missing' && extra.length === 0) {
+          const all = totalLength(target);
+          if (all > 0) progress = Math.max(0, Math.min(0.99, 1 - totalLength(missing) / all));
+        }
         if (game.diffLegend) {
           legend = [missing.length ? game.diffLegend.missing : '', extra.length ? game.diffLegend.extra : ''].filter(Boolean).join(' ');
         }
       }
       setFeedback({
         result: r,
-        title: pick(game.tryAgainTitles, fails),
+        title: progress !== undefined && progress < 0.6 ? 'Bra start!' : pick(game.tryAgainTitles, fails),
         text: fill(game.feedback[r.code], game, r),
         legend,
+        progress,
       });
     }
   };
@@ -372,6 +384,21 @@ function LevelView(props: LevelProps) {
                   {feedback.title}{' '}
                   <SpeakButton text={`${feedback.title}. ${feedback.text} ${feedback.legend ?? ''}`} what="svaret" />
                 </p>
+                {feedback.progress !== undefined && (
+                  <div className="progress-meter">
+                    <div
+                      className="progress-track"
+                      role="progressbar"
+                      aria-label="Så mycket av figuren är klart"
+                      aria-valuenow={Math.round(feedback.progress * 100)}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                    >
+                      <span style={{ width: `${Math.round(feedback.progress * 100)}%` }} />
+                    </div>
+                    <strong>{Math.round(feedback.progress * 100)} % klart</strong>
+                  </div>
+                )}
                 <p>{feedback.text}</p>
                 {feedback.legend && (
                   <p className="diff-legend">
@@ -379,6 +406,27 @@ function LevelView(props: LevelProps) {
                   </p>
                 )}
 
+                {feedback.result.ok && feedback.newBadge && level.badge && (
+                  <div className="new-badge">
+                    <BadgeMedal badge={level.badge} earned isNew size="large" star={feedback.bonusOk} />
+                    <p>
+                      <strong>Nytt märke!</strong> Du fick märket {level.badge.name}.
+                    </p>
+                  </div>
+                )}
+                {feedback.result.ok &&
+                  (onNext ? (
+                    <button ref={nextButton} type="button" className="button primary sheet-go" onClick={onNext}>
+                      Nästa nivå →
+                    </button>
+                  ) : (
+                    isLast &&
+                    allDone && (
+                      <button ref={nextButton} type="button" className="button primary sheet-go" onClick={onShowFinish}>
+                        Se alla dina märken 🏆
+                      </button>
+                    )
+                  ))}
                 {feedback.result.ok && roleModel && (
                   <a className="did-you-know" href={href(`/forebilder/${roleModel.id}`)}>
                     <RoleAvatar person={roleModel} size={48} />
@@ -387,14 +435,6 @@ function LevelView(props: LevelProps) {
                       {roleModel.name}: {roleModel.headline.charAt(0).toLowerCase() + roleModel.headline.slice(1)}. <strong>Läs mer →</strong>
                     </span>
                   </a>
-                )}
-                {feedback.result.ok && feedback.newBadge && level.badge && (
-                  <div className="new-badge">
-                    <BadgeMedal badge={level.badge} earned isNew size="large" star={feedback.bonusOk} />
-                    <p>
-                      <strong>Nytt märke!</strong> Du fick märket {level.badge.name}.
-                    </p>
-                  </div>
                 )}
 
                 {feedback.result.ok && level.bonus && (
@@ -413,21 +453,13 @@ function LevelView(props: LevelProps) {
                 )}
 
                 {!feedback.result.ok && fails >= 2 && hintsShown < level.hints.length && (
-                  <p className="muted">Du kan ta en ledtråd längre ner om du vill.</p>
+                  <p className="muted">Kört fast? Tryck på 💡 Ledtråd.</p>
                 )}
-                {feedback.result.ok &&
-                  (onNext ? (
-                    <button ref={nextButton} type="button" className="button primary" onClick={onNext}>
-                      Nästa nivå →
-                    </button>
-                  ) : (
-                    isLast &&
-                    allDone && (
-                      <button ref={nextButton} type="button" className="button primary" onClick={onShowFinish}>
-                        Se alla dina märken 🏆
-                      </button>
-                    )
-                  ))}
+                {!feedback.result.ok && (
+                  <button type="button" className="button primary sheet-go mobile-only" onClick={() => setFeedback(null)}>
+                    Fortsätt bygga 👍
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -445,6 +477,7 @@ function LevelView(props: LevelProps) {
             initialState={initialState}
             onChange={onChange}
             label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
+            valueHint={index > 0 || fails > 0}
           />
         </div>
       </div>
