@@ -2,7 +2,7 @@ import type { TurtleState } from '../engine/interpreter';
 
 export type Mood = 'normal' | 'happy' | 'thinking';
 
-export interface DuttLook {
+export interface SiggeLook {
   mood: Mood;
   /** Ögonen är stängda (blinkning). */
   blink?: boolean;
@@ -14,124 +14,190 @@ export interface DuttLook {
   scale?: number;
   /** Hatt-id (se drawHat), t.ex. "party". */
   hat?: string;
+  /** Tid i ms när Sigge går – benen trippar. Utelämna när hon står still. */
+  walk?: number;
+  /** Antal tända lampor på robotskalet (ett per märke), 0–5. */
+  lights?: number;
 }
 
+const INK = '#1b1b2f';
+const SKIN = '#58b36f';
+const STEEL = '#6f86a0';
+const PLATE = '#b4c6d8';
+const LAMP_ON = '#ffd23f';
+const LAMP_OFF = '#46566a';
+
 /**
- * Dutt – spelets egen figur: en liten rund varelse med en spetsig nos som visar
- * vart den tittar, och en penna i mitten som visar vald färg när pennan är nere.
+ * Sigge – spelets egen figur: en sköldpadda med robotskal, sedd ovanifrån.
+ * Huvudet pekar i färdriktningen. Pennan sitter mitt i skalet och visar vald färg när den är nere.
+ * Lamporna runt skalet tänds en i taget när eleven tar märken.
  */
-export function drawDutt(ctx: CanvasRenderingContext2D, s: TurtleState, look: DuttLook = { mood: 'normal' }): void {
+export function drawSigge(ctx: CanvasRenderingContext2D, s: TurtleState, look: SiggeLook = { mood: 'normal' }): void {
   const hop = look.hop ?? 0;
+  const tucked = look.mood === 'thinking';
   ctx.save();
 
-  // Skugga på marken (krymper när Dutt hoppar)
+  // Skugga på marken (krymper när Sigge hoppar)
   const shadow = Math.max(0.4, 1 - hop / 40);
   ctx.fillStyle = `rgba(27,27,47,${0.15 * shadow})`;
   ctx.beginPath();
-  ctx.ellipse(s.x + 2, s.y + 5, 15 * shadow, 8 * shadow, 0, 0, Math.PI * 2);
+  ctx.ellipse(s.x + 2, s.y + 5, 17 * shadow, 10 * shadow, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.translate(s.x, s.y - hop);
   ctx.rotate(((s.heading + (look.spin ?? 0)) * Math.PI) / 180);
   const sc = look.scale ?? 1;
   ctx.scale(sc, sc);
-
-  // Nos (pekar i färdriktningen)
-  ctx.fillStyle = '#ff8a3d';
-  ctx.strokeStyle = '#1b1b2f';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
   ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.8;
+
+  // Ben – trippar när hon går (diagonala par rör sig tillsammans)
+  const swing = look.walk === undefined ? 0 : Math.sin(look.walk / 70) * 2.8;
+  const legs: [number, number, number][] = [
+    [-12, -7, swing],
+    [12, -7, -swing],
+    [-11, 8, -swing],
+    [11, 8, swing],
+  ];
+  ctx.fillStyle = SKIN;
+  for (const [x, y, d] of legs) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + d, 4.6, 3.6, x < 0 ? -0.5 : 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  // Svans
   ctx.beginPath();
-  ctx.moveTo(-6, -11);
-  ctx.lineTo(0, -22);
-  ctx.lineTo(6, -11);
+  ctx.moveTo(-2.5, 12);
+  ctx.lineTo(0, 18 + swing * 0.3);
+  ctx.lineTo(2.5, 12);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Kropp
-  ctx.fillStyle = '#ffd23f';
-  ctx.beginPath();
-  ctx.arc(0, 0, 14, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Rosiga kinder när Dutt är glad
-  if (look.mood === 'happy') {
-    ctx.fillStyle = 'rgba(232, 93, 117, 0.55)';
-    for (const cx of [-9, 9]) {
+  // Huvud: indraget under skalet när hon funderar
+  const drawHead = () => {
+    const hy = tucked ? -13.5 : -18.5;
+    ctx.fillStyle = SKIN;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(0, hy, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (tucked) return;
+    if (look.mood === 'happy') {
+      ctx.fillStyle = 'rgba(232, 93, 117, 0.6)';
+      for (const cx of [-4.6, 4.6]) {
+        ctx.beginPath();
+        ctx.arc(cx, hy + 2.2, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    for (const ex of [-3, 3]) {
+      if (look.mood === 'happy' || look.blink) {
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        if (look.mood === 'happy') ctx.arc(ex, hy - 1, 2, Math.PI * 1.1, Math.PI * 1.9);
+        else {
+          ctx.moveTo(ex - 2, hy - 2);
+          ctx.lineTo(ex + 2, hy - 2);
+        }
+        ctx.stroke();
+        continue;
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.ellipse(cx, 2, 3, 2, 0, 0, Math.PI * 2);
+      ctx.arc(ex, hy - 2, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(ex, hy - 3, 1.3, 0, Math.PI * 2);
       ctx.fill();
     }
-  }
+  };
+  if (tucked) drawHead();
 
-  // Ögon
-  ctx.lineCap = 'round';
-  for (const ex of [-5.5, 5.5]) {
-    if (look.mood === 'happy' || look.blink) {
-      // ^ ^ eller stängda ögon
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      if (look.mood === 'happy') ctx.arc(ex, -3, 3.2, Math.PI * 1.1, Math.PI * 1.9);
-      else {
-        ctx.moveTo(ex - 3, -4);
-        ctx.lineTo(ex + 3, -4);
-      }
-      ctx.stroke();
-      continue;
-    }
-    ctx.fillStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(ex, -4, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#1b1b2f';
-    ctx.beginPath();
-    const px = look.mood === 'thinking' ? ex + 1.5 : ex;
-    ctx.arc(px, -5.8, 1.8, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Mun
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  if (look.mood === 'happy') {
-    ctx.fillStyle = '#7a1f3d';
-    ctx.arc(0, 2, 4, 0.1 * Math.PI, 0.9 * Math.PI);
-    ctx.closePath();
-    ctx.fill();
-  } else if (look.mood === 'thinking') {
-    ctx.moveTo(-2.5, 4);
-    ctx.quadraticCurveTo(0, 3, 3, 4.5);
-    ctx.stroke();
-  } else {
-    ctx.arc(0, 2, 2.6, 0.15 * Math.PI, 0.85 * Math.PI);
-    ctx.stroke();
-  }
-
-  // Penna: fylld prick = nere (ritar), ring = uppe.
+  // Robotskal
   ctx.lineWidth = 2;
-  ctx.strokeStyle = s.penDown ? s.color : '#1b1b2f';
-  ctx.fillStyle = s.penDown ? s.color : '#ffffff';
+  ctx.fillStyle = STEEL;
   ctx.beginPath();
-  ctx.arc(0, 9.5, 2.8, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 14, 15, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
+  // Sexkantig platta
+  ctx.fillStyle = PLATE;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    ctx.lineTo(Math.cos(a) * 8.5, Math.sin(a) * 9);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Skarvar från plattan ut mot kanten
+  ctx.strokeStyle = 'rgba(27,27,47,0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    ctx.moveTo(Math.cos(a) * 8.5, Math.sin(a) * 9);
+    ctx.lineTo(Math.cos(a) * 13.6, Math.sin(a) * 14.6);
+  }
+  ctx.stroke();
 
+  // Lampor (ett per märke)
+  const lit = Math.max(0, Math.min(5, look.lights ?? 0));
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + ((i + 0.5) / 5) * Math.PI * 2;
+    const x = Math.cos(a) * 11.2;
+    const y = Math.sin(a) * 12;
+    const on = i < lit;
+    ctx.save();
+    if (on) {
+      ctx.shadowColor = LAMP_ON;
+      ctx.shadowBlur = 6;
+    }
+    ctx.fillStyle = on ? LAMP_ON : LAMP_OFF;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(x, y, 1.9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Penna mitt i skalet: fylld = nere (ritar), ring = uppe.
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = s.penDown ? s.color : INK;
+  ctx.fillStyle = s.penDown ? s.color : '#ffffff';
+  ctx.beginPath();
+  ctx.arc(0, 0, 3.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = INK;
+
+  if (!tucked) drawHead();
   ctx.restore();
 
   if (look.hat && look.hat !== 'none') {
+    // Hatten sitter på huvudet men ritas alltid upprätt.
+    const r = (tucked ? 13.5 : 18.5) * sc;
+    const a = ((s.heading + (look.spin ?? 0)) * Math.PI) / 180;
     ctx.save();
-    ctx.translate(s.x, s.y - hop - 10 * sc);
-    ctx.scale(sc, sc);
+    ctx.translate(s.x + Math.sin(a) * r, s.y - hop - Math.cos(a) * r - 4 * sc);
+    ctx.scale(sc * 0.8, sc * 0.8);
     drawHat(ctx, look.hat);
     ctx.restore();
   }
 }
 
-/** Hattar ritas alltid upprätt ovanpå Dutt. Origo = toppen av huvudet. */
+/** Hattar ritas alltid upprätt ovanpå Sigge. Origo = toppen av huvudet. */
 export function drawHat(ctx: CanvasRenderingContext2D, id: string): void {
   ctx.lineWidth = 1.6;
   ctx.strokeStyle = '#1b1b2f';

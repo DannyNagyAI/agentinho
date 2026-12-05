@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Game } from '../content/types';
 import { Modal } from '../lib/Modal';
-import { DuttAvatar } from './DuttAvatar';
+import { SiggeAvatar } from './SiggeAvatar';
 
 interface Props {
   open: boolean;
@@ -23,7 +23,7 @@ export function WelcomeDialog({ open, game, onClose }: Props) {
   return (
     <Modal open={open} onClose={close} labelledBy="welcome-title" className="welcome">
       <div className="welcome-art" aria-hidden="true">
-        {i === 0 && <DuttAvatar size={120} mood="happy" />}
+        {i === 0 && <SiggeAvatar size={120} mood="happy" />}
         {i === 1 && (
           <div className="fake-blocks">
             <span className="fake-block start">när jag trycker Boop!</span>
@@ -34,7 +34,7 @@ export function WelcomeDialog({ open, game, onClose }: Props) {
         {i === 2 && (
           <div className="fake-boop">
             <span className="button boop" aria-hidden="true">Boop!</span>
-            <DuttAvatar size={80} mood="happy" />
+            <SiggeAvatar size={80} mood="happy" />
           </div>
         )}
       </div>

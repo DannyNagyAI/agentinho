@@ -2,7 +2,7 @@
   "id": "1-kvadrat",
   "title": "Rita en kvadrat",
   "concept": "Sekvens",
-  "task": "Få Dutt att rita kvadraten. Varje sida är 100 steg lång. Dutt börjar nere till vänster och tittar uppåt.",
+  "task": "Få Sigge att rita kvadraten. Varje sida är 100 steg lång. Sigge börjar nere till vänster och tittar uppåt.",
   "start": {
     "x": 150,
     "y": 300,
@@ -53,7 +53,7 @@
   },
   "hints": [
     "Börja med ett block: ”gå fram 100”. Tryck Boop! och se vad som händer.",
-    "Efter varje sida måste Dutt svänga i hörnet. Ett hörn i en kvadrat är en rät vinkel.",
+    "Efter varje sida måste Sigge svänga i hörnet. Ett hörn i en kvadrat är en rät vinkel.",
     "Programmet är: gå fram 100, sväng höger 90 – fyra gånger efter varandra."
   ],
   "success": "Du skrev en algoritm: en lista med steg i rätt ordning. Det kallas en sekvens.",

@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import type { Segment } from '../engine/geometry';
 import { DEFAULT_COLOR, type DrawnSegment, type RunResult, type StartPosition, type Step, type TurtleState } from '../engine/interpreter';
-import { drawDutt, type Mood } from './drawDutt';
+import { drawSigge, type Mood } from './drawSigge';
 
 export interface PlayOptions {
   /** Steg för steg: stannar efter varje steg tills stepOnce() anropas. */
@@ -21,7 +21,7 @@ export interface StageHandle {
   stop(): void;
   reset(): void;
   setMood(mood: Mood): void;
-  /** Dutt hoppar, snurrar och strör stjärnor. */
+  /** Sigge hoppar, snurrar och strör stjärnor. */
   celebrate(big?: boolean): void;
   /** Bilden utan rutnät och mål, som PNG (data-URL). */
   snapshot(): string | null;
@@ -37,8 +37,14 @@ interface Props {
   effects: boolean;
   /** Uppspelningsfart: 0.5 = långsamt, 1 = normalt, 2.5 = snabbt. */
   speed?: number;
-  /** Dutts hatt. */
+  /** Sigges hatt. */
   hat?: string;
+  /** Tända lampor på Sigges skal (ett per märke). */
+  lights?: number;
+  /** Förhandsvisning: vägen programmet kommer att rita, som en streckad skugga. */
+  preview?: DrawnSegment[] | null;
+  /** Rita förhandsvisningen heldragen (Spiralverkstan) i stället för streckad. */
+  previewSolid?: boolean;
 }
 
 interface Particle {
@@ -119,7 +125,7 @@ function starPath(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
 }
 
 export const Stage = forwardRef<StageHandle, Props>(function Stage(
-  { width, height, start, target, label, effects, speed = 1, hat },
+  { width, height, start, target, label, effects, speed = 1, hat, lights = 0, preview = null, previewSolid = false },
   ref,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -142,6 +148,12 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
   speedRef.current = speed;
   const hatRef = useRef(hat);
   hatRef.current = hat;
+  const lightsRef = useRef(lights);
+  lightsRef.current = lights;
+  const previewRef = useRef(preview);
+  previewRef.current = preview;
+  const solidRef = useRef(previewSolid);
+  solidRef.current = previewSolid;
   const arc = useRef<Arc | null>(null);
 
   const paint = useCallback(
@@ -188,6 +200,23 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
         ctx.stroke();
       }
 
+      // Förhandsvisning (streckad) – bara när inget spelas upp
+      const pv = previewRef.current;
+      if (pv && pv.length > 0 && !playback.current) {
+        ctx.save();
+        ctx.globalAlpha = solidRef.current ? 0.9 : 0.5;
+        ctx.lineWidth = 3;
+        if (!solidRef.current) ctx.setLineDash([7, 6]);
+        for (const s of pv) {
+          ctx.strokeStyle = s.color;
+          ctx.beginPath();
+          ctx.moveTo(s.from.x, s.from.y);
+          ctx.lineTo(s.to.x, s.to.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       // Det eleven ritat
       ctx.lineWidth = 4;
       const all = partial.current ? [...segments.current, partial.current] : segments.current;
@@ -219,7 +248,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
       }
       ctx.globalAlpha = 1;
 
-      // Svängbåge: streckad linje = gamla riktningen, båge = hur mycket Dutt svänger.
+      // Svängbåge: streckad linje = gamla riktningen, båge = hur mycket Sigge svänger.
       const a = arc.current;
       if (a && a.alpha > 0) {
         const rad = (h: number) => ((h - 90) * Math.PI) / 180;
@@ -263,7 +292,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
         ctx.restore();
       }
 
-      // Dutt
+      // Sigge
       let hop = 0;
       let spin = 0;
       let scaleD = 1;
@@ -278,7 +307,17 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
           scaleD = 1 + Math.sin(p * Math.PI) * 0.25;
         }
       }
-      drawDutt(ctx, turtle.current, { mood: mood.current, blink: now < blinkUntil.current, hop, spin, scale: scaleD, hat: hatRef.current });
+      const walking = partial.current !== null || (playback.current !== null && arc.current !== null && arc.current.delta !== arc.current.total);
+      drawSigge(ctx, turtle.current, {
+        mood: mood.current,
+        blink: now < blinkUntil.current,
+        hop,
+        spin,
+        scale: scaleD * 1.25,
+        hat: hatRef.current,
+        lights: lightsRef.current,
+        walk: walking && !prefersReducedMotion() ? now : undefined,
+      });
     },
     [width, height, target],
   );
@@ -456,10 +495,10 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
     },
   }));
 
-  // Hatten byts: rita om.
+  // Hatt, lampor eller förhandsvisning ändras: rita om.
   useEffect(() => {
     if (raf.current === null) paint(performance.now());
-  }, [hat, paint]);
+  }, [hat, lights, preview, paint]);
 
   // Ny nivå: rita startläget.
   useEffect(() => {
@@ -478,7 +517,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
     };
   }, [paint, startState]);
 
-  // Dutt blinkar ibland när effekter är på.
+  // Sigge blinkar ibland när effekter är på.
   useEffect(() => {
     if (!effects) return;
     const id = window.setInterval(() => {

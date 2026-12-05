@@ -14,7 +14,7 @@ export function ImageDialog({ open, url, onClose }: Props) {
   return (
     <Modal open={open} onClose={onClose} labelledBy="image-title" className="image-dialog">
       <h2 id="image-title">Din bild</h2>
-      {url && <img src={url} alt="Bilden som Dutt ritade" className="saved-image" />}
+      {url && <img src={url} alt="Bilden som Sigge ritade" className="saved-image" />}
       <p className="muted">
         Spara bilden: håll fingret på den (iPad) eller högerklicka och välj ”Spara bild som …” (dator).
       </p>

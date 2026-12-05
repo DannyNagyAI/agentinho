@@ -42,6 +42,7 @@ function loadGames(): Game[] {
       return level;
     });
     if (g.freeDraw && g.freeDraw.toolbox.some((b) => !TOOLBOX_BLOCKS.includes(b))) fail(file, 'okänt block i "freeDraw.toolbox"');
+    if (g.spiral && (!Array.isArray(g.spiral.presets) || g.spiral.presets.length === 0)) fail(file, 'saknar "spiral.presets"');
     if (!Array.isArray(g.cheers) || g.cheers.length === 0) fail(file, 'saknar "cheers"');
     return { ...g, levels };
   });

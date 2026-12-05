@@ -101,6 +101,7 @@ export function GamePage({ game, levelNumber }: Props) {
         onNext={index < game.levels.length - 1 ? () => goTo(index + 1) : undefined}
         onShowFinish={() => setFinishOpen(true)}
         hat={progress.hat}
+        lights={progress.completed.length}
       />
       <FinishDialog
         open={finishOpen}
@@ -126,6 +127,8 @@ interface LevelProps {
   onNext?: () => void;
   onShowFinish: () => void;
   hat?: string;
+  /** Antal märken – lika många lampor tänds på Sigges skal. */
+  lights?: number;
 }
 
 interface Feedback {
@@ -148,7 +151,7 @@ function pick<T>(list: T[], i: number): T {
 }
 
 function LevelView(props: LevelProps) {
-  const { game, level, index, wasCompleted, hadStar, allDone, savedState, onSave, onComplete, onNext, onShowFinish, hat } = props;
+  const { game, level, index, wasCompleted, hadStar, allDone, savedState, onSave, onComplete, onNext, onShowFinish, hat, lights } = props;
   const settings = useSettings();
   const stage = useRef<StageHandle>(null);
   const stageFrame = useRef<HTMLDivElement>(null);
@@ -277,6 +280,7 @@ function LevelView(props: LevelProps) {
               effects={settings.effects}
               speed={SPEED_FACTOR[settings.speed]}
               hat={hat}
+              lights={lights}
               label={`Ritytan. ${game.character.description} Målfiguren visas svagt i bakgrunden.`}
             />
           </div>

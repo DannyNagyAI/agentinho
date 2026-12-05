@@ -475,7 +475,7 @@ main:focus { outline: none; }
 .hero-arc, .hero-label { opacity: 0; animation: fade-in 0.4s ease 1.2s forwards; }
 @keyframes draw-star { to { stroke-dashoffset: 0; } }
 @keyframes fade-in { to { opacity: 1; } }
-.hero-dutt { animation: bob 2.4s ease-in-out infinite; transform-box: fill-box; }
+.hero-sigge { animation: bob 2.4s ease-in-out infinite; transform-box: fill-box; }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 .hero-medal { animation: bob 3s ease-in-out 0.5s infinite; }
 .hero-medal.two { animation-delay: 1.2s; }
@@ -577,4 +577,55 @@ html, body { overflow-x: hidden; }
   .game-header .logo { font-size: 1.05rem; }
   .dot-button { width: 32px; }
   .toggle.icon { width: 38px; }
+}
+
+/* ---------- Spiralverkstan ---------- */
+.spiral-panel {
+  margin: 0; padding: 18px; border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--card); display: grid; gap: 14px; min-width: 0;
+}
+.spiral-panel:disabled { opacity: 0.75; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset {
+  min-height: var(--tap); padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line);
+  background: var(--paper); font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--ink); cursor: pointer;
+}
+.preset:hover { border-color: var(--ink); }
+.spiral-field label { display: flex; justify-content: space-between; font-weight: 600; }
+.spiral-field output {
+  min-width: 3.2em; text-align: center; padding: 0 8px; border-radius: 8px;
+  background: #ede7fb; color: #3b2a85; font-variant-numeric: tabular-nums;
+}
+.spiral-slider { display: grid; grid-template-columns: var(--tap) 1fr var(--tap); align-items: center; gap: 8px; }
+.nudge {
+  width: var(--tap); height: var(--tap); border-radius: 50%; border: 2px solid var(--ink);
+  background: var(--card); font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.nudge:disabled { opacity: 0.35; cursor: default; }
+.spiral-slider input[type='range'] { width: 100%; height: var(--tap); accent-color: var(--accent); margin: 0; }
+.spiral-options { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: flex; align-items: center; gap: 6px; }
+.seg-label { font-weight: 600; margin-right: 4px; }
+.seg-option {
+  min-height: var(--tap); padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line);
+  background: var(--card); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.seg-option[aria-checked='true'], .seg-option.on { border-color: var(--ink); background: #fde7f0; }
+.insight {
+  margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--try-bg);
+  border: 2px dashed #e0b25c; font-size: 1rem;
+}
+.spiral-code {
+  margin: 0; padding: 12px 14px; border-radius: 12px; background: #24243e; color: #fff;
+  font-family: 'Lexend', system-ui, sans-serif; font-size: 0.95rem; white-space: pre-wrap; line-height: 1.6;
+}
+.spiral-ideas summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }
+
+@media (max-width: 640px) {
+  .spiral-col { overflow-y: auto; display: block !important; -webkit-overflow-scrolling: touch; }
+  .spiral-panel { padding: 12px; gap: 10px; }
+  .spiral-code, .spiral-ideas { display: none; }
+  .insight { font-size: 0.9rem; padding: 8px 10px; }
+  .preset-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .preset { font-size: 0.88rem; padding: 4px 10px; white-space: nowrap; flex: none; }
 }

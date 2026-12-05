@@ -62,6 +62,7 @@ export interface Game {
     toolbox: ToolboxBlock[];
     ideas: string[];
   };
+  spiral?: SpiralWorkshop;
   hats: { id: string; name: string; unlockBadges: number }[];
   secrets: { id: string; name: string; icon: string; teaser: string; rule: SecretRule }[];
   intro: { title: string; text: string }[];
@@ -83,4 +84,28 @@ export interface Lesson {
   commonMistakes: { problem: string; solution: string }[];
   whenDone: string[];
   rewards?: string;
+}
+
+export interface SpiralPreset {
+  name: string;
+  icon: string;
+  angle: number;
+  repeats: number;
+  length: number;
+  grow: number;
+  rainbow: boolean;
+}
+
+/** Spiralverkstan: reglage i stället för block. Texterna har platshållare som {angle}. */
+export interface SpiralWorkshop {
+  title: string;
+  task: string;
+  start: StartPosition;
+  labels: Record<'angle' | 'repeats' | 'length' | 'grow' | 'dir' | 'right' | 'left' | 'rainbow', string>;
+  closes: string;
+  lapsOne: string;
+  lapsMany: string;
+  growing: string;
+  presets: SpiralPreset[];
+  ideas: string[];
 }

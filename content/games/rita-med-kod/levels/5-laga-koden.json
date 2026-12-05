@@ -64,7 +64,7 @@
   },
   "hints": [
     "Kör programmet först utan att ändra något. Var börjar det bli fel?",
-    "Sidorna är rätt långa och det är fem sidor. Titta på svängen. Hur mycket svänger Dutt under ett helt varv?",
+    "Sidorna är rätt långa och det är fem sidor. Titta på svängen. Hur mycket svänger Sigge under ett helt varv?",
     "360 / 5 = 72. Ändra ”sväng höger 60” till ”sväng höger 72”."
   ],
   "success": "Du hittade felet och rättade det! Att testa, hitta fel och förbättra är precis vad programmerare gör hela tiden.",

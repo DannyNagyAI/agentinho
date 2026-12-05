@@ -5,7 +5,7 @@
   "stage": "7-9",
   "subject": "Matematik",
   "durationMinutes": 40,
-  "summary": "Eleverna styr figuren Dutt med block och ritar kvadrater, trianglar och månghörningar. De upptäcker att Dutt svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
+  "summary": "Eleverna styr figuren Sigge med block och ritar kvadrater, trianglar och månghörningar. De upptäcker att Sigge svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
   "lgr": [
     "ma-79-algoritmer-miljoer",
     "ma-79-algoritmer-problemlosning"
@@ -27,12 +27,12 @@
     {
       "minutes": 5,
       "title": "Intro",
-      "description": "Visa nivå 1 på projektorn. Låt en elev ”vara Dutt” och gå en kvadrat på golvet medan klassen säger instruktionerna.",
+      "description": "Visa nivå 1 på projektorn. Låt en elev ”vara Sigge” och gå en kvadrat på golvet medan klassen säger instruktionerna.",
       "say": [
         "Idag ska vi programmera. Ett program är en lista med instruktioner – en algoritm – som en dator följer exakt.",
-        "Det här är Dutt. Dutt kan bara göra det vi säger: gå fram, svänga och lyfta pennan.",
-        "Titta på den orange bågen när Dutt svänger – den visar hur många grader Dutt vrider sig.",
-        "Kan någon vara Dutt? Vi andra säger vad du ska göra för att gå en kvadrat. Hur långt? Åt vilket håll?",
+        "Det här är Sigge. Sigge kan bara göra det vi säger: gå fram, svänga och lyfta pennan.",
+        "Titta på den orange bågen när Sigge svänger – den visar hur många grader Sigge vrider sig.",
+        "Kan någon vara Sigge? Vi andra säger vad du ska göra för att gå en kvadrat. Hur långt? Åt vilket håll?",
         "Ni jobbar i er egen takt. Om ni fastnar finns det ledtrådar. Det finns inga minuspoäng – testa så mycket ni vill."
       ]
     },
@@ -42,8 +42,8 @@
       "description": "Eleverna arbetar med nivå 1–5, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
       "say": [
         "Vad tror du händer när du trycker Boop!? Testa och se om du hade rätt.",
-        "Fastnat? Tryck ”Steg” och följ Dutt ett block i taget. Blocket som körs lyser upp. Var blir det fel?",
-        "Läs ditt program högt för din kompis. Gör Dutt det du säger?",
+        "Fastnat? Tryck ”Steg” och följ Sigge ett block i taget. Blocket som körs lyser upp. Var blir det fel?",
+        "Läs ditt program högt för din kompis. Gör Sigge det du säger?",
         "Triangeln: hur mycket svänger du själv om du går runt hela figuren och kommer tillbaka?",
         "Månghörningen: kvadraten var 4 och 90, triangeln var 3 och 120. Vad är mönstret?",
         "Tryck på ”Visa som text”. Hittar du upprepa-blocket i Python-koden?"
@@ -54,8 +54,8 @@
       "title": "Reflektion",
       "description": "Samla klassen. Visa en elevs månghörning och skriv algoritmen på tavlan. Koppla till yttervinkel och vinkelsumma.",
       "say": [
-        "Vilken vinkel svängde Dutt i triangeln? Varför blev det inte 60°?",
-        "Om figuren har n hörn – hur mycket ska Dutt svänga varje gång? Skriv det som en formel.",
+        "Vilken vinkel svängde Sigge i triangeln? Varför blev det inte 60°?",
+        "Om figuren har n hörn – hur mycket ska Sigge svänga varje gång? Skriv det som en formel.",
         "Hur hittade ni felet i nivå 5? Vad gjorde ni först?",
         "Block och text: vad är likt och vad är olikt med Python-koden?",
         "Var i vardagen finns algoritmer som upprepar samma steg?"
@@ -92,18 +92,19 @@
       "solution": "Det går bra med decimaler, t.ex. 51.43. Prata om avrundning – är 51.4 tillräckligt nära?"
     },
     {
-      "problem": "”Penna upp” är kvar och Dutt ritar inget.",
+      "problem": "”Penna upp” är kvar och Sigge ritar inget.",
       "solution": "Lägg ”penna ner” före det som ska ritas, eller ta bort ”penna upp”."
     }
   ],
   "whenDone": [
     "Ta extrautmaningen på varje nivå (frivillig, ger en guldstjärna). Till exempel kvadraten med bara ”sväng vänster” – svaret 270° är bra att prata om.",
     "Öppna ”Rita fritt” och skapa en egen bild. Bilden kan sparas som PNG.",
+    "Öppna ”Spiralverkstan” (🌀). Eleven drar i reglage för vinkel, antal varv och längd och ser figuren ändras direkt. Fråga: vilka vinklar ger stjärnor? Rutan med 💡 visar uträkningen, t.ex. 5 · 144° = 720° = 2 hela varv.",
     "Rita en stjärna: upprepa 5 gånger, gå fram 150, sväng höger 144. Varför blir det en stjärna?",
     "Rita en ”cirkel”: upprepa 360 gånger, gå fram 1, sväng 1. Är det en riktig cirkel?",
     "Rita två kvadrater bredvid varandra med ”penna upp” och ”penna ner” emellan.",
     "Skriv algoritmen för en n-hörning på papper som Python-kod (titta på ”Visa som text”).",
     "Hjälp en kompis – utan att ta över tangentbordet. Ställ en fråga i stället för att visa svaret."
   ],
-  "rewards": "Varje klarad nivå ger ett märke och låser upp en hatt till Dutt i garderoben. Extrautmaningarna ger guldstjärnor, och i ”Rita fritt” finns fyra hemliga märken att upptäcka (t.ex. genom att rita en stjärna). Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom – namnet skrivs för hand och sparas inte."
+  "rewards": "Varje klarad nivå ger ett märke och låser upp en hatt till Sigge i garderoben. Extrautmaningarna ger guldstjärnor, och i ”Rita fritt” finns fyra hemliga märken att upptäcka (t.ex. genom att rita en stjärna). Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom – namnet skrivs för hand och sparas inte."
 }

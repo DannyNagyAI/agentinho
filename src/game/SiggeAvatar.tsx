@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { DEFAULT_COLOR } from '../engine/interpreter';
-import { drawDutt, type Mood } from './drawDutt';
+import { drawSigge, type Mood } from './drawSigge';
 
 interface Props {
   size?: number;
   mood?: Mood;
   hat?: string;
   label?: string;
+  /** Tända lampor på skalet. */
+  lights?: number;
 }
 
-/** Dutt som en liten bild, t.ex. i garderoben och introduktionen. */
-export function DuttAvatar({ size = 96, mood = 'happy', hat, label }: Props) {
+/** Sigge som en liten bild, t.ex. i garderoben och introduktionen. */
+export function SiggeAvatar({ size = 96, mood = 'happy', hat, label, lights = 0 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -22,12 +24,12 @@ export function DuttAvatar({ size = 96, mood = 'happy', hat, label }: Props) {
     const s = (size / 64) * dpr;
     ctx.setTransform(s, 0, 0, s, 0, 0);
     ctx.clearRect(0, 0, 64, 64);
-    drawDutt(ctx, { x: 32, y: 40, heading: 0, penDown: true, color: DEFAULT_COLOR }, { mood, hat });
-  }, [size, mood, hat]);
+    drawSigge(ctx, { x: 32, y: 38, heading: 0, penDown: true, color: DEFAULT_COLOR }, { mood, hat, lights, scale: 1.15 });
+  }, [size, mood, hat, lights]);
   return (
     <canvas
       ref={ref}
-      className="dutt-avatar"
+      className="sigge-avatar"
       style={{ width: size, height: size }}
       role={label ? 'img' : undefined}
       aria-label={label}

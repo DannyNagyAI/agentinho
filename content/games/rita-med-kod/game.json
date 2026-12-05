@@ -3,15 +3,15 @@
   "title": "Rita med kod",
   "subject": "Matematik",
   "stage": "7-9",
-  "tagline": "Styr Dutt med block och rita figurer. Hur mycket måste Dutt svänga?",
+  "tagline": "Styr Sigge med block och rita figurer. Hur mycket måste Sigge svänga?",
   "lgr": [
     "ma-79-algoritmer-miljoer",
     "ma-79-algoritmer-problemlosning"
   ],
   "lesson": "rita-med-kod",
   "character": {
-    "name": "Dutt",
-    "description": "Dutt är en liten rund figur med en penna. Dutt ritar en linje där den går."
+    "name": "Sigge",
+    "description": "Sigge är en sköldpadda med robotskal och en penna mitt i skalet. Sigge ritar en linje där hon går."
   },
   "stage_size": {
     "width": 400,
@@ -33,19 +33,19 @@
     "color": "välj färg"
   },
   "feedback": {
-    "success": "Klart! Dutt ritade precis rätt.",
-    "empty": "Dutt har inte ritat något än. Sätt ett ”gå fram”-block under ”när jag trycker Boop!”.",
-    "tooLong": "Programmet blev väldigt långt, så Dutt stannade. Titta på talen i ”upprepa”-blocken.",
+    "success": "Klart! Sigge ritade precis rätt.",
+    "empty": "Sigge har inte ritat något än. Sätt ett ”gå fram”-block under ”när jag trycker Boop!”.",
+    "tooLong": "Programmet blev väldigt långt, så Sigge stannade. Titta på talen i ”upprepa”-blocken.",
     "missing": "Bra början! En del av figuren saknas fortfarande. Jämför med den svaga figuren i bakgrunden.",
-    "extra": "Någon linje hamnar utanför målet. Titta på var Dutt svänger och hur långt Dutt går.",
-    "missingAndExtra": "Dutt tog en annan väg än målet. Jämför med den svaga figuren: var börjar linjerna skilja sig åt? Titta på svängarna och hur långt Dutt går.",
+    "extra": "Någon linje hamnar utanför målet. Titta på var Sigge svänger och hur långt Sigge går.",
+    "missingAndExtra": "Sigge tog en annan väg än målet. Jämför med den svaga figuren: var börjar linjerna skilja sig åt? Titta på svängarna och hur långt Sigge går.",
     "mustUse": "Figuren är rätt! Men den här gången ska du använda blocket ”{op}”. Kan du göra programmet kortare?",
     "notConnected": "Linjerna hänger inte ihop. En månghörning ritas utan att lyfta pennan.",
-    "tooFewSides": "Dutt ritade {sides} sidor. En månghörning behöver fler.",
-    "notClosed": "Figuren blev inte sluten – Dutt kom inte tillbaka till starten. Hur många grader ska Dutt svänga varje gång?",
+    "tooFewSides": "Sigge ritade {sides} sidor. En månghörning behöver fler.",
+    "notClosed": "Figuren blev inte sluten – Sigge kom inte tillbaka till starten. Hur många grader ska Sigge svänga varje gång?",
     "unequalSides": "Sidorna är olika långa. I en regelbunden månghörning är alla sidor lika långa.",
-    "unequalTurns": "Dutt svänger olika mycket i hörnen. I en regelbunden månghörning är alla hörn likadana.",
-    "notOneLap": "Dutt svängde inte exakt ett varv totalt. Ett helt varv är 360 grader."
+    "unequalTurns": "Sigge svänger olika mycket i hörnen. I en regelbunden månghörning är alla hörn likadana.",
+    "notOneLap": "Sigge svängde inte exakt ett varv totalt. Ett helt varv är 360 grader."
   },
   "cheers": [
     "Snyggt!",
@@ -53,7 +53,7 @@
     "Grymt jobbat!",
     "Klockrent!",
     "Superbra!",
-    "Dutt dansar av glädje!",
+    "Sigge dansar av glädje!",
     "Du är en riktig kodbyggare!"
   ],
   "tryAgainTitles": [
@@ -68,7 +68,7 @@
   },
   "freeDraw": {
     "title": "Rita fritt",
-    "task": "Här finns inget facit. Bygg vad du vill och tryck Boop! Spara bilden när du är nöjd.",
+    "task": "Här finns inget facit. Den streckade skuggan visar vad Sigge kommer att rita – ändra ett tal och se den ändras. Tryck Boop! när du är redo och spara bilden när du är nöjd.",
     "start": {
       "x": 200,
       "y": 240,
@@ -89,6 +89,91 @@
       "Ett hus: en kvadrat med en triangel ovanpå.",
       "En ”cirkel”: upprepa 360 gånger: gå fram 1, sväng höger 1.",
       "Byt färg i varje varv – hur blir det?"
+    ]
+  },
+  "spiral": {
+    "title": "Spiralverkstan",
+    "task": "Dra i reglagen och se figuren ändras direkt. Tryck Boop! så går Sigge den på riktigt. Vilka vinklar ger stjärnor? Vad händer om sträckan växer?",
+    "start": {
+      "x": 200,
+      "y": 200,
+      "heading": 0
+    },
+    "labels": {
+      "angle": "Vinkel",
+      "repeats": "Antal varv",
+      "length": "Längd",
+      "grow": "Väx varje varv",
+      "dir": "Sväng åt",
+      "right": "höger",
+      "left": "vänster",
+      "rainbow": "Regnbåge"
+    },
+    "closes": "Med {angle}° pekar Sigge åt samma håll igen efter {turns} svängar: {turns} · {angle}° = {total}°{laps}.",
+    "lapsOne": " – ett helt varv",
+    "lapsMany": " – {laps} hela varv, därför korsar linjerna varandra",
+    "growing": "Sträckan växer med {grow} steg varje varv, så figuren blir en spiral i stället för att slutas.",
+    "presets": [
+      {
+        "name": "Kvadrat",
+        "icon": "🟦",
+        "angle": 90,
+        "repeats": 4,
+        "length": 120,
+        "grow": 0,
+        "rainbow": false
+      },
+      {
+        "name": "Femhörning",
+        "icon": "⬠",
+        "angle": 72,
+        "repeats": 5,
+        "length": 100,
+        "grow": 0,
+        "rainbow": false
+      },
+      {
+        "name": "Stjärna",
+        "icon": "⭐",
+        "angle": 144,
+        "repeats": 5,
+        "length": 170,
+        "grow": 0,
+        "rainbow": false
+      },
+      {
+        "name": "Fyrkantsspiral",
+        "icon": "🌀",
+        "angle": 90,
+        "repeats": 60,
+        "length": 4,
+        "grow": 5,
+        "rainbow": true
+      },
+      {
+        "name": "Blomma",
+        "icon": "🌸",
+        "angle": 170,
+        "repeats": 36,
+        "length": 170,
+        "grow": 0,
+        "rainbow": true
+      },
+      {
+        "name": "Galax",
+        "icon": "🌌",
+        "angle": 121,
+        "repeats": 120,
+        "length": 2,
+        "grow": 2,
+        "rainbow": true
+      }
+    ],
+    "ideas": [
+      "Prova vinkeln 360 / 6 = 60. Vilken figur blir det?",
+      "Hitta en vinkel som ger en stjärna med 7 uddar.",
+      "Sätt väx till 3 och prova vinklarna 89, 90 och 91. Vad är skillnaden?",
+      "Vad händer med vinkeln 1 och 360 varv? Varför blir det nästan en cirkel?"
     ]
   },
   "hats": [
@@ -166,8 +251,8 @@
   ],
   "intro": [
     {
-      "title": "Hej! Det här är Dutt.",
-      "text": "Dutt är en liten figur med en penna. Där Dutt går blir det en linje. Dutt gör exakt det du säger – inget mer, inget mindre."
+      "title": "Hej! Det här är Sigge.",
+      "text": "Sigge är en sköldpadda med robotskal och en penna mitt i skalet. Där Sigge går blir det en linje. Sigge gör exakt det du säger – inget mer, inget mindre. Lamporna på skalet tänds när du tar märken."
     },
     {
       "title": "Bygg ett program med block",
@@ -175,7 +260,7 @@
     },
     {
       "title": "Tryck Boop! och testa",
-      "text": "Se om Dutt ritar som den svaga figuren i bakgrunden. Blev det fel? Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” kan du köra programmet ett block i taget."
+      "text": "Se om Sigge ritar som den svaga figuren i bakgrunden. Blev det fel? Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” kan du köra programmet ett block i taget."
     }
   ]
 }

@@ -3,7 +3,7 @@ import type { Game } from '../content/types';
 import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
-import type { RunResult } from '../engine/interpreter';
+import { run, type DrawnSegment, type RunResult, type StartPosition } from '../engine/interpreter';
 import { secretFound } from '../engine/secrets';
 import { toPython } from '../engine/python';
 import { confettiFrom, fireworks } from '../fun/confetti';
@@ -43,33 +43,41 @@ export function FreeDrawPage({ game }: { game: Game }) {
   const [python, setPython] = useState('');
   const [image, setImage] = useState<string | null>(null);
   const [ideasOpen, setIdeasOpen] = useState(false);
+  // Live-skugga: vägen programmet kommer att rita, uppdateras medan eleven bygger.
+  const [preview, setPreview] = useState<DrawnSegment[]>(() => previewOf(initialState, free.start));
+  const previewTimer = useRef<number | undefined>(undefined);
   const found = useRef(progress.secrets);
   found.current = progress.secrets;
 
   useEffect(() => {
     document.title = `${free.title} – ${game.title} – bygga.`;
-    return () => window.clearTimeout(saveTimer.current);
+    return () => {
+      window.clearTimeout(saveTimer.current);
+      window.clearTimeout(previewTimer.current);
+    };
   }, [free.title, game.title]);
 
   const onChange = (s: WorkspaceState) => {
     state.current = s;
     window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => update((p) => ({ ...p, programs: { ...p.programs, [FREE_KEY]: s } })), 400);
+    window.clearTimeout(previewTimer.current);
+    previewTimer.current = window.setTimeout(() => setPreview(previewOf(s, free.start)), 120);
   };
 
   const finished = (result: RunResult) => {
     setDrawn(result.segments.length);
     if (result.truncated) {
-      setStatus('Programmet blev väldigt långt, så Dutt stannade. Prova färre upprepningar.');
+      setStatus('Programmet blev väldigt långt, så Sigge stannade. Prova färre upprepningar.');
       stage.current?.setMood('thinking');
       return;
     }
     if (result.segments.length === 0) {
-      setStatus('Dutt ritade inget den här gången. Lägg till ”gå fram”.');
+      setStatus('Sigge ritade inget den här gången. Lägg till ”gå fram”.');
       return;
     }
     const n = result.segments.length;
-    setStatus(`Dutt ritade ${n} ${n === 1 ? 'linje' : 'linjer'}. Snyggt!`);
+    setStatus(`Sigge ritade ${n} ${n === 1 ? 'linje' : 'linjer'}. Snyggt!`);
 
     const newSecret = game.secrets.find((s) => !found.current.includes(s.id) && secretFound(s.rule, result));
     if (newSecret) {
@@ -155,6 +163,8 @@ export function FreeDrawPage({ game }: { game: Game }) {
                 effects={settings.effects}
                 speed={SPEED_FACTOR[settings.speed]}
                 hat={progress.hat}
+                preview={preview}
+                lights={progress.completed.length}
                 label={`Ritytan i fritt läge. ${game.character.description}`}
               />
             </div>
@@ -229,4 +239,13 @@ export function FreeDrawPage({ game }: { game: Game }) {
       </Modal>
     </GameShell>
   );
+}
+
+/** Segmenten programmet ritar – för den streckade skuggan. Kör aldrig elevkod, bara vår tolk. */
+function previewOf(state: WorkspaceState, start: StartPosition): DrawnSegment[] {
+  try {
+    return run(stateToProgram(state), start, 2000).segments;
+  } catch {
+    return [];
+  }
 }

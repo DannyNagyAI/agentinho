@@ -26,7 +26,7 @@ export function HomePage() {
         <div className="hero-text">
           <h1 tabIndex={-1}>Programmering som är kul.</h1>
           <p className="lead">
-            Bygg med block, tryck <strong>Boop!</strong> och se Dutt rita. Lär dig algoritmer, loopar och vinklar –
+            Bygg med block, tryck <strong>Boop!</strong> och se Sigge rita. Lär dig algoritmer, loopar och vinklar –
             i din egen takt. Inga konton, bara att börja.
           </p>
           <div className="hero-actions">
@@ -80,6 +80,7 @@ export function HomePage() {
                         />
                         <p className="card-links">
                           {g.freeDraw && <a href={href(`/spel/${g.id}/fritt`)}>🎨 {g.freeDraw.title}</a>}
+                          {g.spiral && <a href={href(`/spel/${g.id}/spiral`)}>🌀 {g.spiral.title}</a>}
                           <a href={href(`/spel/${g.id}/diplom`)}>📜 Mitt diplom</a>
                         </p>
                       </div>

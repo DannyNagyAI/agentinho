@@ -4,9 +4,12 @@
 
 Det här är en MVP. Elever i åk 7–9 lär sig programmering genom att bygga med block, och lärare får färdiga lektioner som täcker programmeringen i matematik (Lgr22). Läraren behöver ingen förberedelse och inga konton.
 
-- **Spel 1: Rita med kod.** Figuren Dutt ritar på en yta och styrs med block. Det finns fem nivåer: sekvens, loop, yttervinkel, att generalisera algoritmen och att laga kod.
-- **Lära sig på riktigt.** Med knappen *Steg* körs programmet ett block i taget, och blocket som körs lyser upp. En orange båge med gradtal visar hur mycket Dutt svänger, så att yttervinkeln syns. Farten kan sättas till 🐢, 🚶 eller 🚀. En introduktion i tre steg visas första gången. Ctrl/Cmd + Enter kör programmet.
-- **Belöningar.** Konfetti och en glad, hoppande Dutt när en nivå är klar. Ett märke per nivå (🧱 🔁 📐 🌀 🐞), frivilliga extrautmaningar som ger guldstjärnor, fyrverkeri och troféruta när alla nivåer är klara, ett diplom att skriva ut, hattar till Dutt som låses upp med märken, och ett fritt ritläge med fyra hemliga märken där bilden kan sparas som PNG.
+- **Spel 1: Rita med kod.** Sköldpaddan Sigge (med robotskal – lamporna tänds ett per märke) ritar på en yta och styrs med block. Det finns fem nivåer: sekvens, loop, yttervinkel, att generalisera algoritmen och att laga kod.
+- **Lära sig på riktigt.** Med knappen *Steg* körs programmet ett block i taget, och blocket som körs lyser upp. En orange båge med gradtal visar hur mycket Sigge svänger, så att yttervinkeln syns. Farten kan sättas till 🐢, 🚶 eller 🚀. En introduktion i tre steg visas första gången. Ctrl/Cmd + Enter kör programmet.
+- **Belöningar.** Konfetti och en glad, hoppande Sigge när en nivå är klar. Ett märke per nivå (🧱 🔁 📐 🌀 🐞), frivilliga extrautmaningar som ger guldstjärnor, fyrverkeri och troféruta när alla nivåer är klara, ett diplom att skriva ut, hattar till Sigge som låses upp med märken, och ett fritt ritläge med fyra hemliga märken där bilden kan sparas som PNG.
+- **Spiralverkstan** (`#/spel/rita-med-kod/spiral`). Reglage för vinkel, antal varv, längd och tillväxt; figuren ritas om direkt och centreras. En ruta förklarar matten (t.ex. 5 · 144° = 720° = 2 hela varv). Programmet visas som block och som Python.
+- **Live-skugga i fritt läge.** Medan eleven bygger visar en streckad linje vad Sigge kommer att rita. (Inte på nivåerna – där ska eleven förutsäga först.)
+- **Mobil och surfplatta.** Tryck på ett block i listan så fästs det sist i programmet. På smala skärmar ligger blocklistan längs nederkanten.
 - **Lärarsidor.** `#/larare/rita-med-kod` är en lektion på 40 minuter med manus. `#/larare` är en Lgr-översikt som går att skriva ut som underlag till rektorn.
 
 ## Integritet
@@ -60,7 +63,7 @@ content/               Allt innehåll som data (se content/README.md)
 src/
   engine/              Kommandon, tolk, kontroll, Python – ren TypeScript och testad
   blockly/             Blockdefinitioner (svenska), generator, editor
-  game/                Spelsidan: ritytan, Dutt, prickar, ledtrådar, Python-dialog
+  game/                Spelsidan: ritytan, Sigge, prickar, ledtrådar, Python-dialog
   teacher/             Lgr-översikt och lektionssida
   pages/               Startsida
   lib/storage.ts       localStorage (allt i try/catch)

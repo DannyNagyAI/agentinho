@@ -39,7 +39,7 @@ export interface GameProgress {
   finished?: boolean;
   /** Hemliga märken som hittats i fritt läge. */
   secrets: string[];
-  /** Dutts valda hatt. */
+  /** Sigges valda hatt. */
   hat?: string;
   current?: string;
   /** Sparade arbetsytor per nivå (Blocklys JSON). */

@@ -44,7 +44,7 @@ export function defineBlocks(): void {
       previousStatement: null,
       nextStatement: null,
       colour: COLOUR.move,
-      tooltip: 'Dutt går framåt så många steg. Med pennan nere blir det en linje.',
+      tooltip: 'Sigge går framåt så många steg. Med pennan nere blir det en linje.',
     },
     {
       type: BLOCK.turnRight,
@@ -53,7 +53,7 @@ export function defineBlocks(): void {
       previousStatement: null,
       nextStatement: null,
       colour: COLOUR.turn,
-      tooltip: 'Dutt vrider sig åt höger (medurs).',
+      tooltip: 'Sigge vrider sig åt höger (medurs).',
     },
     {
       type: BLOCK.turnLeft,
@@ -62,7 +62,7 @@ export function defineBlocks(): void {
       previousStatement: null,
       nextStatement: null,
       colour: COLOUR.turn,
-      tooltip: 'Dutt vrider sig åt vänster (moturs).',
+      tooltip: 'Sigge vrider sig åt vänster (moturs).',
     },
     {
       type: BLOCK.repeat,
@@ -81,7 +81,7 @@ export function defineBlocks(): void {
       previousStatement: null,
       nextStatement: null,
       colour: COLOUR.pen,
-      tooltip: 'Dutt lyfter pennan och ritar inte när den går.',
+      tooltip: 'Sigge lyfter pennan och ritar inte när hon går.',
     },
     {
       type: BLOCK.penDown,
@@ -89,7 +89,7 @@ export function defineBlocks(): void {
       previousStatement: null,
       nextStatement: null,
       colour: COLOUR.pen,
-      tooltip: 'Dutt sätter ner pennan och ritar när den går.',
+      tooltip: 'Sigge sätter ner pennan och ritar när hon går.',
     },
     {
       type: BLOCK.color,
