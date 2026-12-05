@@ -1,0 +1,34 @@
+{
+  "whatIs": {
+    "eyebrow": "Kort och gott",
+    "title": "Vad är programmering?",
+    "lead": "Programmering är att ge en dator instruktioner, steg för steg. Datorn gör exakt det du säger – inget mer, inget mindre.",
+    "ideas": [
+      {
+        "title": "Instruktion",
+        "text": "Ett kommando som datorn kan följa. Sigge förstår till exempel ”gå fram”.",
+        "example": [{ "kind": "move", "label": "↑ gå fram 100" }]
+      },
+      {
+        "title": "Algoritm",
+        "text": "Instruktioner i rätt ordning som löser ett problem – ungefär som ett recept.",
+        "example": [
+          { "kind": "move", "label": "↑ gå fram 100" },
+          { "kind": "turn", "label": "↻ sväng höger 90°" }
+        ]
+      },
+      {
+        "title": "Loop",
+        "text": "Gör samma sak flera gånger, utan att skriva den om och om igen.",
+        "example": [{ "kind": "loop", "label": "🔁 upprepa 4 gånger" }]
+      },
+      {
+        "title": "Bugg",
+        "text": "Ett fel i programmet. Att testa, hitta felet och laga det gör alla programmerare – varje dag.",
+        "example": [{ "kind": "bug", "label": "🐞 sväng höger 60°?" }]
+      }
+    ],
+    "everywhere": "Program finns överallt: i mobilen, i spelen, i bussens skylt och i appen som spelar din musik. Allihop bygger på de här fyra idéerna.",
+    "cta": "Testa själv – första nivån tar fem sekunder"
+  }
+}

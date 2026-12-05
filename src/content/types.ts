@@ -42,6 +42,18 @@ export interface Level {
   bonus?: BonusConfig;
 }
 
+/** Texter om programmering på startsidan (content/about.json). */
+export interface About {
+  whatIs: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    ideas: { title: string; text: string; example: { kind: 'move' | 'turn' | 'loop' | 'bug'; label: string }[] }[];
+    everywhere: string;
+    cta: string;
+  };
+}
+
 export interface Game {
   id: string;
   title: string;

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { games, lessons, roleModels, stages } from '../content/loader';
+import { about, games, lessons, roleModels, stages } from '../content/loader';
 import { RoleAvatar } from './RoleModelsPage';
 import { href } from '../router';
 import { loadProgress } from '../lib/storage';
@@ -44,6 +44,36 @@ export function HomePage() {
           </ul>
         </div>
         <HeroArt />
+      </section>
+
+      <section className="what-is" aria-labelledby="what-is-title">
+        <p className="eyebrow">{about.whatIs.eyebrow}</p>
+        <h2 id="what-is-title">{about.whatIs.title}</h2>
+        <p className="what-is-lead">{about.whatIs.lead}</p>
+        <ol className="what-is-grid">
+          {about.whatIs.ideas.map((idea, i) => (
+            <li key={idea.title} className="what-is-card">
+              <span className="what-is-n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{idea.title}</h3>
+              <p>{idea.text}</p>
+              <span className="what-is-example" aria-hidden="true">
+                {idea.example.map((e, k) => (
+                  <span key={k} className={`mini-piece ${e.kind}`}>
+                    {e.label}
+                  </span>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="what-is-everywhere">{about.whatIs.everywhere}</p>
+        {games[0] && (
+          <a className="button primary" href={href(`/spel/${games[0].id}`)}>
+            {about.whatIs.cta} →
+          </a>
+        )}
       </section>
 
       {stages.map((stage) => {

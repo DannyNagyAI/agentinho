@@ -1408,3 +1408,32 @@ html, body { overflow-x: hidden; }
   .footer-brand { align-items: flex-start; }
   .footer-links { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Vad är programmering? ---------- */
+.what-is { margin: 24px 0 40px; }
+.what-is h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 8px; }
+.what-is-lead { font-size: 1.15rem; max-width: 46em; margin: 0 0 20px; color: var(--ink); }
+.what-is-grid { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.what-is-card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 16px 16px;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+}
+.what-is-card h3 { margin: 0; font-size: 1.15rem; }
+.what-is-card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; flex: 1; }
+@media (max-width: 480px) { .what-is-card p { flex: none; } .what-is-card { padding: 16px 14px 14px; } }
+.what-is-n {
+  position: absolute; top: -12px; left: 14px; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.9rem;
+}
+.what-is-example { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; }
+.mini-piece {
+  display: inline-block; padding: 5px 12px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 rgba(27, 27, 47, 0.28); white-space: nowrap;
+}
+.mini-piece.move { background: #2958b5; }
+.mini-piece.turn { background: #6a3fc0; }
+.mini-piece.loop { background: #b02d80; }
+.mini-piece.bug { background: #fff1e6; color: #7a2e00; border: 2px dashed #c2410c; box-shadow: none; }
+.what-is-everywhere { font-weight: 600; color: var(--ink); max-width: 46em; margin: 0 0 14px; }
+@media (max-width: 900px) { .what-is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+@media (max-width: 480px) { .what-is-grid { grid-template-columns: 1fr; } .what-is .button { width: 100%; justify-content: center; } }

@@ -3,7 +3,7 @@ import { check } from '../engine/checker';
 import { bonusAchieved } from '../engine/bonus';
 import type { Program } from '../engine/commands';
 import { run } from '../engine/interpreter';
-import { games, getLesson, getLgr, getRoleModel, lessons, lgrRows, roleModels } from './loader';
+import { about, games, getLesson, getLgr, getRoleModel, lessons, lgrRows, roleModels } from './loader';
 
 describe('innehållet i /content', () => {
   it('har Lgr-rader som är markerade som ej verifierade', () => {
@@ -96,4 +96,16 @@ describe('innehållet i /content', () => {
       });
     });
   }
+});
+
+describe('startsidans text om programmering', () => {
+  it('har rubrik, ingress och fyra idéer med exempel', () => {
+    expect(about.whatIs.title).toBeTruthy();
+    expect(about.whatIs.lead).toBeTruthy();
+    expect(about.whatIs.ideas).toHaveLength(4);
+    for (const idea of about.whatIs.ideas) {
+      expect(idea.title && idea.text, idea.title).toBeTruthy();
+      expect(idea.example.length, idea.title).toBeGreaterThan(0);
+    }
+  });
 });

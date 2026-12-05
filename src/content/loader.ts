@@ -1,6 +1,7 @@
 import { isProgram } from '../engine/commands';
 import { TOOLBOX_BLOCKS } from '../blockly/types';
-import type { Game, Lesson, Level, LgrRow, RoleModels, Stage } from './types';
+import type { About, Game, Lesson, Level, LgrRow, RoleModels, Stage } from './types';
+import aboutJson from '../../content/about.json';
 import lgrJson from '../../content/lgr.json';
 import stagesJson from '../../content/stages.json';
 import roleModelsJson from '../../content/rolemodels.json';
@@ -71,3 +72,6 @@ export function getLesson(id: string): Lesson | undefined {
 export function getLgr(id: string): LgrRow | undefined {
   return lgrRows.find((r) => r.id === id);
 }
+
+/** Texterna om vad programmering är (startsidan). */
+export const about = aboutJson as About;
