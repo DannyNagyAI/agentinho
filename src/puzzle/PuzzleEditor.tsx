@@ -21,6 +21,8 @@ interface Props {
   label: string;
   /** Visa tipset "Tryck på talet" – bara när eleven faktiskt behöver ändra ett tal. */
   valueHint?: boolean;
+  /** Bitar som är nya på den här nivån: de hamnar först i lådan med en "Ny!"-etikett. */
+  newPieces?: ToolboxBlock[];
 }
 
 type Kind = 'move' | 'turn' | 'loop' | 'pen';
@@ -139,7 +141,7 @@ function reduceMotion(): boolean {
  * där det lysande hålet är. Bitar kan också dras. Allt går med tangentbord.
  * Programmet är data (Command[]) – inget körs med eval.
  */
-export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label, valueHint = true }, ref) {
+export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label, valueHint = true, newPieces = [] }, ref) {
   const [program, setProgram] = useState<Program>(() => ensureIds(stateToProgram(initialState)));
   const [past, setPast] = useState<Program[]>([]);
   const [future, setFuture] = useState<Program[]>([]);
@@ -178,6 +180,19 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   }, []);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+
+  // Finns det fler bitar att svepa fram i lådan? Då tonas kanten ut, så att man ser att det finns mer.
+  const trayRef = useRef<HTMLDivElement>(null);
+  const [trayMore, setTrayMore] = useState(false);
+  const checkTray = useCallback(() => {
+    const t = trayRef.current;
+    if (t) setTrayMore(t.scrollWidth - t.scrollLeft - t.clientWidth > 8);
+  }, []);
+  useEffect(() => {
+    checkTray();
+    window.addEventListener('resize', checkTray);
+    return () => window.removeEventListener('resize', checkTray);
+  }, [checkTray, toolbox]);
 
   useImperativeHandle(ref, () => ({
     highlight: (id) => setRunning(id),
@@ -585,23 +600,24 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
         </p>
           <div className="editor-tools" role="toolbar" aria-label="Ändra programmet">
           <button type="button" className="tool-button" onClick={() => undo(false)} disabled={!past.length || locked} title="Ångra (Ctrl + Z)" aria-label="Ångra">
-            <span aria-hidden="true">↶</span> <span className="tool-text">Ångra</span>
+            <UndoIcon /> <span className="tool-text">Ångra</span>
           </button>
           <button type="button" className="tool-button" onClick={() => undo(true)} disabled={!future.length || locked} title="Gör om (Ctrl + Y)" aria-label="Gör om">
-            <span aria-hidden="true">↷</span> <span className="tool-text">Gör om</span>
+            <UndoIcon redo /> <span className="tool-text">Gör om</span>
           </button>
         </div>
         </div>
-        <div className="tray-pieces">
-          {toolbox.map((op) => {
+        <div className={`tray-pieces${trayMore ? ' more' : ''}`} ref={trayRef} onScroll={checkTray}>
+          {[...toolbox.filter((o) => newPieces.includes(o)), ...toolbox.filter((o) => !newPieces.includes(o))].map((op) => {
             const d = PIECES[op];
+            const isNew = newPieces.includes(op);
             const sample = d.make();
             const v = valueOf(sample);
             return (
               <button
                 key={op}
                 type="button"
-                className={`piece tray-piece ${d.kind}`}
+                className={`piece tray-piece ${d.kind}${isNew ? ' is-new' : ''}`}
                 data-op={op}
                 onPointerDown={(e) => startDrag(e, { op }, sample)}
                 onClick={() => !justDragged.current && add(op)}
@@ -613,6 +629,11 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
                 </span>
                 <span className="piece-text">{d.text}</span>
                 {v !== null && <span className="piece-value fake">{v}</span>}
+                {isNew && (
+                  <span className="new-tag" aria-hidden="true">
+                    Ny!
+                  </span>
+                )}
               </button>
             );
           })}
@@ -780,5 +801,15 @@ function NumberPicker({ cmd, spec, value, onPick, onDone }: { cmd: Command; spec
         Klar ✓
       </button>
     </div>
+  );
+}
+
+/** Ångra/gör om som en egen bild – tecknen ↶ ↷ ser olika ut på olika enheter. */
+function UndoIcon({ redo = false }: { redo?: boolean }) {
+  return (
+    <svg className="tool-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={redo ? { transform: 'scaleX(-1)' } : undefined}>
+      <path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

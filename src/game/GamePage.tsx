@@ -4,7 +4,7 @@ import type { Game, Level } from '../content/types';
 import type { BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { PuzzleEditor } from '../puzzle/PuzzleEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
-import type { WorkspaceState } from '../blockly/types';
+import type { ToolboxBlock, WorkspaceState } from '../blockly/types';
 import { bonusAchieved } from '../engine/bonus';
 import { check, uncoveredParts, type CheckResult } from '../engine/checker';
 import { segLength, type Segment } from '../engine/geometry';
@@ -148,6 +148,20 @@ interface Feedback {
   legend?: string;
   /** Hur stor del av målfiguren som redan är ritad (0–1), när bara något saknas. */
   progress?: number;
+  /** Rätt figur men fel bitar: visa den här biten i lådan. */
+  showPiece?: ToolboxBlock;
+}
+
+/** Visa en bit i lådan: svep fram den och låt den gunga en stund. */
+function revealTrayPiece(op: ToolboxBlock) {
+  const el = document.querySelector<HTMLElement>(`.tray-piece[data-op="${op}"]`);
+  if (!el) return;
+  el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  el.classList.remove('pulse-hint');
+  void el.offsetWidth;
+  el.classList.add('pulse-hint');
+  window.setTimeout(() => el.classList.remove('pulse-hint'), 2600);
+  el.focus({ preventScroll: true });
 }
 
 /** Behöver eleven ändra något tal (inte bara standardvärdena 100, 90° och 4 varv)? */
@@ -194,6 +208,12 @@ function LevelView(props: LevelProps) {
   done.current = { wasCompleted, hadStar };
 
   const target = useMemo(() => run(level.target, level.start).segments, [level]);
+  // Bitar som är nya jämfört med förra nivån (och bitar nivån kräver) ska synas först i lådan.
+  const newPieces = useMemo(() => {
+    const prev = index > 0 ? game.levels[index - 1].toolbox : level.toolbox;
+    const must = (level.check.mustUse ?? []) as string[];
+    return level.toolbox.filter((t) => !prev.includes(t) || must.includes(t));
+  }, [game, index, level]);
   const roleModel = getRoleModel(level.roleModel);
 
   useEffect(() => () => window.clearTimeout(saveTimer.current), []);
@@ -276,11 +296,17 @@ function LevelView(props: LevelProps) {
       }
       setFeedback({
         result: r,
-        title: progress !== undefined && progress < 0.6 ? 'Bra start!' : pick(game.tryAgainTitles, fails),
+        title:
+          r.code === 'mustUse' ? 'Rätt figur! 🎉' : progress !== undefined && progress < 0.6 ? 'Bra start!' : pick(game.tryAgainTitles, fails),
         text: fill(game.feedback[r.code], game, r),
         legend,
         progress,
+        showPiece: r.code === 'mustUse' && r.op && level.toolbox.includes(r.op as ToolboxBlock) ? (r.op as ToolboxBlock) : undefined,
       });
+      if (r.code === 'mustUse' && r.op && level.toolbox.includes(r.op as ToolboxBlock)) {
+        const op = r.op as ToolboxBlock;
+        window.setTimeout(() => revealTrayPiece(op), 400);
+      }
     }
   };
 
@@ -463,10 +489,24 @@ function LevelView(props: LevelProps) {
                 {!feedback.result.ok && fails >= 2 && hintsShown < level.hints.length && (
                   <p className="muted">Kört fast? Tryck på 💡 Ledtråd.</p>
                 )}
-                {!feedback.result.ok && (
-                  <button type="button" className="button primary sheet-go mobile-only" onClick={() => setFeedback(null)}>
-                    Fortsätt bygga 👍
+                {feedback.showPiece ? (
+                  <button
+                    type="button"
+                    className="button primary sheet-go"
+                    onClick={() => {
+                      const op = feedback.showPiece!;
+                      setFeedback(null);
+                      window.setTimeout(() => revealTrayPiece(op), 50);
+                    }}
+                  >
+                    Visa biten ”{game.blockNames[feedback.showPiece] ?? feedback.showPiece}” 👇
                   </button>
+                ) : (
+                  !feedback.result.ok && (
+                    <button type="button" className="button primary sheet-go mobile-only" onClick={() => setFeedback(null)}>
+                      Fortsätt bygga 👍
+                    </button>
+                  )
                 )}
               </div>
             )}
@@ -486,6 +526,7 @@ function LevelView(props: LevelProps) {
             onChange={onChange}
             label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
             valueHint={needsNewValues(level.target)}
+            newPieces={newPieces}
           />
         </div>
       </div>

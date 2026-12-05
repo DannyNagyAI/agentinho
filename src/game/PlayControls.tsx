@@ -46,7 +46,7 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
             disabled={running && !stepping}
             title="Kör en bit i taget"
           >
-            <span aria-hidden="true">⏭</span> {running && stepping ? 'Nästa steg' : 'Steg'}
+            <StepIcon /> {running && stepping ? 'Nästa steg' : 'Steg'}
           </button>
         )}
       </div>
@@ -85,5 +85,15 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
         ) : null}
       </p>
     </div>
+  );
+}
+
+/** "Steg"-ikon som egen bild – ⏭ blir en blå emoji-ruta på iPhone. */
+function StepIcon() {
+  return (
+    <svg className="step-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M5 5.5v13l10-6.5z" fill="currentColor" />
+      <rect x="16.5" y="5.5" width="3" height="13" rx="1" fill="currentColor" />
+    </svg>
   );
 }

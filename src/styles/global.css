@@ -1339,3 +1339,25 @@ html, body { overflow-x: hidden; }
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
 }
+
+/* ---------- Nya bitar och "visa biten" ---------- */
+.tray-piece { position: relative; }
+.new-tag {
+  position: absolute; top: -9px; right: -6px; padding: 1px 7px; border-radius: 99px;
+  background: var(--gold, #ffc61a); color: #1b1b2f; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+  box-shadow: 0 2px 0 rgba(27, 27, 47, 0.25); transform: rotate(6deg); pointer-events: none;
+}
+.tray-piece.is-new { animation: new-piece 2.4s ease-in-out 0.6s 2; }
+@keyframes new-piece { 0%, 100% { transform: none; } 10% { transform: translateY(-4px) rotate(-2deg); } 20% { transform: none; } 30% { transform: translateY(-3px) rotate(2deg); } 40% { transform: none; } }
+.tray-piece.pulse-hint { animation: pulse-hint 0.65s ease-in-out 4; outline: 4px solid var(--gold, #ffc61a); outline-offset: 3px; }
+@keyframes pulse-hint { 50% { transform: scale(1.08) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .tray-piece.is-new, .tray-piece.pulse-hint { animation: none; } }
+.tray-pieces { padding-top: 10px; }
+
+/* Ikoner som ser likadana ut på alla enheter */
+.tool-icon, .step-icon { display: inline-block; vertical-align: -3px; flex: none; }
+
+@media (max-width: 640px) {
+  /* Fler bitar åt höger? Tona ut kanten så att man ser att man kan svepa. */
+  .tray-pieces.more { -webkit-mask-image: linear-gradient(to right, #000 78%, transparent); mask-image: linear-gradient(to right, #000 78%, transparent); }
+}

@@ -40,7 +40,7 @@
     "missing": "Fortsätt bygga – du är på god väg!",
     "extra": "Jag ritade lite för mycket.",
     "missingAndExtra": "Jag tog en annan väg. Kolla svängarna och talen.",
-    "mustUse": "Figuren är rätt! Men använd biten ”{op}” den här gången.",
+    "mustUse": "Gör den nu med biten ”{op}” – då blir programmet kortare.",
     "notConnected": "Linjerna hänger inte ihop. Rita utan att lyfta pennan.",
     "tooFewSides": "Jag ritade {sides} sidor. Det behövs fler!",
     "notClosed": "Jag kom inte tillbaka till starten. Hur mycket ska jag svänga?",
