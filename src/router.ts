@@ -30,6 +30,8 @@ export function usePath(): string {
 export type Route =
   | { name: 'home' }
   | { name: 'game'; gameId: string; level?: number }
+  | { name: 'free'; gameId: string }
+  | { name: 'diploma'; gameId: string }
   | { name: 'teacher' }
   | { name: 'lesson'; lessonId: string }
   | { name: 'notFound' };
@@ -37,6 +39,8 @@ export type Route =
 export function matchRoute(path: string): Route {
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   if (parts.length === 0) return { name: 'home' };
+  if (parts[0] === 'spel' && parts[1] && parts[2] === 'fritt') return { name: 'free', gameId: parts[1] };
+  if (parts[0] === 'spel' && parts[1] && parts[2] === 'diplom') return { name: 'diploma', gameId: parts[1] };
   if (parts[0] === 'spel' && parts[1]) {
     const level = parts[2] ? Number(parts[2]) : undefined;
     return { name: 'game', gameId: parts[1], level: Number.isInteger(level) ? level : undefined };

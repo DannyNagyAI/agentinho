@@ -4,13 +4,19 @@
   "subject": "Matematik",
   "stage": "7-9",
   "tagline": "Styr Dutt med block och rita figurer. Hur mycket måste Dutt svänga?",
-  "lgr": ["ma-79-algoritmer-miljoer", "ma-79-algoritmer-problemlosning"],
+  "lgr": [
+    "ma-79-algoritmer-miljoer",
+    "ma-79-algoritmer-problemlosning"
+  ],
   "lesson": "rita-med-kod",
   "character": {
     "name": "Dutt",
     "description": "Dutt är en liten rund figur med en penna. Dutt ritar en linje där den går."
   },
-  "stage_size": { "width": 400, "height": 400 },
+  "stage_size": {
+    "width": 400,
+    "height": 400
+  },
   "levels": [
     "1-kvadrat",
     "2-kvadrat-upprepa",
@@ -40,5 +46,49 @@
     "unequalSides": "Sidorna är olika långa. I en regelbunden månghörning är alla sidor lika långa.",
     "unequalTurns": "Dutt svänger olika mycket i hörnen. I en regelbunden månghörning är alla hörn likadana.",
     "notOneLap": "Dutt svängde inte exakt ett varv totalt. Ett helt varv är 360 grader."
+  },
+  "cheers": [
+    "Snyggt!",
+    "Wow!",
+    "Grymt jobbat!",
+    "Klockrent!",
+    "Superbra!",
+    "Dutt dansar av glädje!",
+    "Du är en riktig kodbyggare!"
+  ],
+  "tryAgainTitles": [
+    "Inte riktigt än",
+    "Nästan där",
+    "Bra försök!",
+    "Testa igen!"
+  ],
+  "finish": {
+    "title": "Du klarade alla nivåer!",
+    "text": "Du har skrivit algoritmer, använt loopar, räknat ut yttervinklar och lagat buggar. Nu kan du rita fritt eller skriva ut ditt diplom."
+  },
+  "freeDraw": {
+    "title": "Rita fritt",
+    "task": "Här finns inget facit. Bygg vad du vill och tryck Boop! Spara bilden när du är nöjd.",
+    "start": {
+      "x": 200,
+      "y": 240,
+      "heading": 0
+    },
+    "toolbox": [
+      "forward",
+      "turnRight",
+      "turnLeft",
+      "repeat",
+      "penUp",
+      "penDown",
+      "color"
+    ],
+    "ideas": [
+      "En stjärna: upprepa 5 gånger: gå fram 150, sväng höger 144.",
+      "En blomma: upprepa 12 gånger: (en sexhörning med sidan 40), sväng höger 30.",
+      "Ett hus: en kvadrat med en triangel ovanpå.",
+      "En ”cirkel”: upprepa 360 gånger: gå fram 1, sväng höger 1.",
+      "Byt färg i varje varv – hur blir det?"
+    ]
   }
 }

@@ -25,6 +25,9 @@ content/
 - `check`: `{ "mode": "match" }` (linjerna ska täcka målet) eller
   `{ "mode": "regularPolygon", "minSides": 3 }`. Båda kan ha `"mustUse": ["repeat"]`.
 - `hints`: exakt tre ledtrådar, från vag till tydlig.
+- `badge`: `{ "name": "Loopmästare", "icon": "🔁" }` – märket som eleven får när nivån är klar.
+- `bonus` (frivillig extrautmaning, ger guldstjärna): `{ "text": "…", "maxBlocks": 3 }`,
+  `{ "minSides": 10 }` eller `{ "turnDir": "left" }`. Testerna kontrollerar att varje extrautmaning går att klara.
 
 ### Kommandon
 ```json

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { check } from '../engine/checker';
+import { bonusAchieved } from '../engine/bonus';
+import type { Program } from '../engine/commands';
 import { run } from '../engine/interpreter';
 import { games, getLesson, getLgr, lessons, lgrRows } from './loader';
 
@@ -40,6 +42,27 @@ describe('innehållet i /content', () => {
           }
         });
       }
+
+      it('varje nivå har ett märke och en extrautmaning som går att klara', () => {
+        const rep = (n: number, f: number, dir: 'left' | 'right', deg: number): Program => [
+          { op: 'repeat', n, body: [{ op: 'forward', n: f }, { op: 'turn', dir, deg }] },
+        ];
+        const solutions: Record<string, Program> = {
+          '1-kvadrat': rep(4, 100, 'left', 270),
+          '2-kvadrat-upprepa': rep(4, 100, 'right', 90),
+          '3-triangel': rep(3, 140, 'left', 240),
+          '4-manghorning': rep(12, 30, 'right', 30),
+          '5-laga-koden': rep(5, 90, 'right', 72),
+        };
+        for (const level of game.levels) {
+          expect(level.badge?.name, level.id).toBeTruthy();
+          expect(level.bonus, level.id).toBeDefined();
+          const p = solutions[level.id];
+          const r = run(p, level.start);
+          const res = check(level.check, r, p, run(level.target, level.start).segments);
+          expect(bonusAchieved(level.bonus!, p, res), level.id).toBe(true);
+        }
+      });
 
       it('nivån "laga koden" börjar med ett program som ritar fel', () => {
         const level = game.levels.find((l) => l.id === '5-laga-koden')!;

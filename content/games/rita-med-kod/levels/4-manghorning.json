@@ -3,18 +3,58 @@
   "title": "Valfri regelbunden månghörning",
   "concept": "Generalisera algoritmen",
   "task": "Välj själv hur många hörn (n) figuren ska ha. Kan du hitta en algoritm som fungerar för alla n? Den svaga sexhörningen är bara ett exempel.",
-  "start": { "x": 160, "y": 300, "heading": 0 },
+  "start": {
+    "x": 160,
+    "y": 300,
+    "heading": 0
+  },
   "target": [
-    { "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 70 }, { "op": "turn", "dir": "right", "deg": 60 }] }
+    {
+      "op": "repeat",
+      "n": 6,
+      "body": [
+        {
+          "op": "forward",
+          "n": 70
+        },
+        {
+          "op": "turn",
+          "dir": "right",
+          "deg": 60
+        }
+      ]
+    }
   ],
   "targetLabel": "Exempel: sexhörning",
   "startProgram": [],
-  "toolbox": ["forward", "turnRight", "turnLeft", "repeat", "penUp", "penDown", "color"],
-  "check": { "mode": "regularPolygon", "minSides": 3, "mustUse": ["repeat"] },
+  "toolbox": [
+    "forward",
+    "turnRight",
+    "turnLeft",
+    "repeat",
+    "penUp",
+    "penDown",
+    "color"
+  ],
+  "check": {
+    "mode": "regularPolygon",
+    "minSides": 3,
+    "mustUse": [
+      "repeat"
+    ]
+  },
   "hints": [
     "Jämför kvadraten och triangeln. Kvadrat: upprepa 4, sväng 90. Triangel: upprepa 3, sväng 120. Ser du ett mönster?",
     "Dutt svänger alltid ett helt varv, 360°, totalt. Med n hörn blir varje sväng 360 / n.",
     "Exempel för en sexhörning: upprepa 6 gånger: gå fram 70, sväng höger 60 (360 / 6 = 60). Blir figuren för stor? Gör sidorna kortare."
   ],
-  "success": "Du ritade en regelbunden {sides}-hörning! Algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla n. Prova ett annat n!"
+  "success": "Du ritade en regelbunden {sides}-hörning! Algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla n. Prova ett annat n!",
+  "badge": {
+    "name": "Mönsterhittare",
+    "icon": "🌀"
+  },
+  "bonus": {
+    "text": "Rita en månghörning med minst 10 hörn. Vad liknar den?",
+    "minSides": 10
+  }
 }

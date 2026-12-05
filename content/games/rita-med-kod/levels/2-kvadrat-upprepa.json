@@ -3,18 +3,54 @@
   "title": "Kvadraten igen – med upprepa",
   "concept": "Loop",
   "task": "Rita samma kvadrat igen, men använd blocket ”upprepa”. Hur kort kan programmet bli?",
-  "start": { "x": 150, "y": 300, "heading": 0 },
+  "start": {
+    "x": 150,
+    "y": 300,
+    "heading": 0
+  },
   "target": [
-    { "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 100 }, { "op": "turn", "dir": "right", "deg": 90 }] }
+    {
+      "op": "repeat",
+      "n": 4,
+      "body": [
+        {
+          "op": "forward",
+          "n": 100
+        },
+        {
+          "op": "turn",
+          "dir": "right",
+          "deg": 90
+        }
+      ]
+    }
   ],
   "targetLabel": null,
   "startProgram": [],
-  "toolbox": ["forward", "turnRight", "turnLeft", "repeat"],
-  "check": { "mode": "match", "mustUse": ["repeat"] },
+  "toolbox": [
+    "forward",
+    "turnRight",
+    "turnLeft",
+    "repeat"
+  ],
+  "check": {
+    "mode": "match",
+    "mustUse": [
+      "repeat"
+    ]
+  },
   "hints": [
     "Titta på förra programmet. Vilka två block kom igen och igen?",
     "Lägg ”gå fram” och ”sväng” inuti ”upprepa”. Allt som ligger inuti görs flera gånger.",
     "upprepa 4 gånger: gå fram 100, sväng höger 90."
   ],
-  "success": "Snyggt! Med ”upprepa” blir programmet kortare. Det kallas en loop."
+  "success": "Snyggt! Med ”upprepa” blir programmet kortare. Det kallas en loop.",
+  "badge": {
+    "name": "Loopmästare",
+    "icon": "🔁"
+  },
+  "bonus": {
+    "text": "Kan du rita kvadraten med bara 3 block (startblocket räknas inte)?",
+    "maxBlocks": 3
+  }
 }

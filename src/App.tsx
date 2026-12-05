@@ -3,10 +3,12 @@ import { href, matchRoute, usePath } from './router';
 import { HomePage } from './pages/HomePage';
 import { TeacherOverview } from './teacher/TeacherOverview';
 import { LessonPage } from './teacher/LessonPage';
+import { DiplomaPage } from './game/DiplomaPage';
 import { getGame, getLesson } from './content/loader';
 
 // Spelet (med Blockly) laddas först när det behövs – lärarsidorna blir snabba.
 const GamePage = lazy(() => import('./game/GamePage').then((m) => ({ default: m.GamePage })));
+const FreeDrawPage = lazy(() => import('./game/FreeDrawPage').then((m) => ({ default: m.FreeDrawPage })));
 
 export function App() {
   const path = usePath();
@@ -32,6 +34,16 @@ export function App() {
     case 'game': {
       const game = getGame(route.gameId);
       page = game ? <GamePage key={game.id} game={game} levelNumber={route.level} /> : <NotFound />;
+      break;
+    }
+    case 'free': {
+      const game = getGame(route.gameId);
+      page = game?.freeDraw ? <FreeDrawPage key={game.id} game={game} /> : <NotFound />;
+      break;
+    }
+    case 'diploma': {
+      const game = getGame(route.gameId);
+      page = game ? <DiplomaPage game={game} /> : <NotFound />;
       break;
     }
     case 'teacher':

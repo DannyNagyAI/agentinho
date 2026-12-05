@@ -2,6 +2,12 @@ import type { Program } from '../engine/commands';
 import type { CheckConfig, FeedbackCode } from '../engine/checker';
 import type { StartPosition } from '../engine/interpreter';
 import type { ToolboxBlock } from '../blockly/types';
+import type { BonusConfig } from '../engine/bonus';
+
+export interface Badge {
+  name: string;
+  icon: string;
+}
 
 export interface LgrRow {
   id: string;
@@ -29,6 +35,8 @@ export interface Level {
   check: CheckConfig;
   hints: [string, string, string];
   success: string;
+  badge?: Badge;
+  bonus?: BonusConfig;
 }
 
 export interface Game {
@@ -43,6 +51,16 @@ export interface Game {
   stage_size: { width: number; height: number };
   blockNames: Record<string, string>;
   feedback: Record<FeedbackCode, string>;
+  cheers: string[];
+  tryAgainTitles: string[];
+  finish: { title: string; text: string };
+  freeDraw?: {
+    title: string;
+    task: string;
+    start: StartPosition;
+    toolbox: ToolboxBlock[];
+    ideas: string[];
+  };
   levels: Level[];
 }
 
@@ -60,4 +78,5 @@ export interface Lesson {
   plan: { minutes: number; title: string; description: string; say: string[] }[];
   commonMistakes: { problem: string; solution: string }[];
   whenDone: string[];
+  rewards?: string;
 }

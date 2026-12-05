@@ -14,3 +14,10 @@
   .print-meta { margin: 12px 0 20px; }
   h2 { break-after: avoid; }
 }
+
+@media print {
+  .confetti-canvas, .fun-toggles { display: none !important; }
+  .diploma { border-color: #b37400; margin-top: 30mm; }
+  .medal.earned .medal-icon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .diploma { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -5,6 +5,7 @@
 Det här är en MVP. Elever i åk 7–9 lär sig programmering genom att bygga med block, och lärare får färdiga lektioner som täcker programmeringen i matematik (Lgr22). Läraren behöver ingen förberedelse och inga konton.
 
 - **Spel 1: Rita med kod.** Figuren Dutt ritar på en yta och styrs med block. Det finns fem nivåer: sekvens, loop, yttervinkel, att generalisera algoritmen och att laga kod.
+- **Belöningar.** Konfetti och en glad, hoppande Dutt när en nivå är klar. Ett märke per nivå (🧱 🔁 📐 🌀 🐞), frivilliga extrautmaningar som ger guldstjärnor, fyrverkeri och troféruta när alla nivåer är klara, ett diplom att skriva ut och ett fritt ritläge där bilden kan sparas som PNG.
 - **Lärarsidor.** `#/larare/rita-med-kod` är en lektion på 40 minuter med manus. `#/larare` är en Lgr-översikt som går att skriva ut som underlag till rektorn.
 
 ## Integritet
@@ -71,6 +72,13 @@ public/
 Nya nivåer, spel, lektioner och stadier läggs till som JSON i `content/` och kräver ingen kodändring. Se [content/README.md](content/README.md). Kör `npm test` efteråt. Testerna kontrollerar till exempel att varje nivås målfigur klarar sin egen kontroll och ryms i rutan.
 
 En ny *typ* av spel, till exempel micro:bit, behöver en egen spelkomponent. Innehållsstrukturen (`games/<id>/game.json`, `stage`, `lgr`, `lesson`) är gjord för att klara det.
+
+## Belöningar och effekter
+- Det finns **aldrig** minuspoäng, tidspress eller nedräkningar. Extrautmaningarna är frivilliga och visas först när nivån är klar.
+- **Ljud** skapas i webbläsaren med Web Audio (inga ljudfiler) och är **av** från början. Eleven slår på det med knappen "Ljud".
+- **Effekter** (konfetti, glitterspår, hopp, blinkningar) är på, utom om enheten är inställd på minskad rörelse. De stängs av med knappen "Effekter". Valet sparas lokalt.
+- Märken, extrautmaningar, hejarop och idéer för fritt läge ligger i `content/` (`badge`, `bonus`, `cheers`, `freeDraw`).
+- Diplomet sparar inget namn. Eleven skriver namnet för hand efter utskrift.
 
 ## Tillgänglighet
 - Typsnittet är Lexend, klickytor är minst 44 px, kontrasten följer WCAG AA (kontrollerat med axe) och fokusmarkeringen syns.

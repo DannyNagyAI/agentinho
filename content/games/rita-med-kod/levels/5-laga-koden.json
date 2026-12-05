@@ -3,22 +3,77 @@
   "title": "Laga koden",
   "concept": "Testa och förbättra",
   "task": "Det här programmet skulle rita femhörningen, men något är fel. Tryck Boop!, titta noga, hitta felet och rätta det.",
-  "start": { "x": 160, "y": 320, "heading": 0 },
+  "start": {
+    "x": 160,
+    "y": 320,
+    "heading": 0
+  },
   "target": [
-    { "op": "repeat", "n": 5, "body": [{ "op": "forward", "n": 90 }, { "op": "turn", "dir": "right", "deg": 72 }] }
+    {
+      "op": "repeat",
+      "n": 5,
+      "body": [
+        {
+          "op": "forward",
+          "n": 90
+        },
+        {
+          "op": "turn",
+          "dir": "right",
+          "deg": 72
+        }
+      ]
+    }
   ],
   "targetLabel": null,
   "startProgram": [
-    { "op": "color", "color": "#1e7b4a" },
-    { "op": "penDown" },
-    { "op": "repeat", "n": 5, "body": [{ "op": "forward", "n": 90 }, { "op": "turn", "dir": "right", "deg": 60 }] }
+    {
+      "op": "color",
+      "color": "#1e7b4a"
+    },
+    {
+      "op": "penDown"
+    },
+    {
+      "op": "repeat",
+      "n": 5,
+      "body": [
+        {
+          "op": "forward",
+          "n": 90
+        },
+        {
+          "op": "turn",
+          "dir": "right",
+          "deg": 60
+        }
+      ]
+    }
   ],
-  "toolbox": ["forward", "turnRight", "turnLeft", "repeat", "penUp", "penDown", "color"],
-  "check": { "mode": "match" },
+  "toolbox": [
+    "forward",
+    "turnRight",
+    "turnLeft",
+    "repeat",
+    "penUp",
+    "penDown",
+    "color"
+  ],
+  "check": {
+    "mode": "match"
+  },
   "hints": [
     "Kör programmet först utan att ändra något. Var börjar det bli fel?",
     "Sidorna är rätt långa och det är fem sidor. Titta på svängen. Hur mycket svänger Dutt under ett helt varv?",
     "360 / 5 = 72. Ändra ”sväng höger 60” till ”sväng höger 72”."
   ],
-  "success": "Du hittade felet och rättade det! Att testa, hitta fel och förbättra är precis vad programmerare gör hela tiden."
+  "success": "Du hittade felet och rättade det! Att testa, hitta fel och förbättra är precis vad programmerare gör hela tiden.",
+  "badge": {
+    "name": "Buggjägare",
+    "icon": "🐞"
+  },
+  "bonus": {
+    "text": "Behövs alla block? Laga koden så att den bara har 3 block.",
+    "maxBlocks": 3
+  }
 }

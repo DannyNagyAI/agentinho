@@ -3,6 +3,8 @@ import { games, stages } from '../content/loader';
 import { href } from '../router';
 import { loadProgress } from '../lib/storage';
 import { Logo } from './Logo';
+import { BadgeShelf } from '../game/BadgeMedal';
+import { FunToggles } from '../fun/FunToggles';
 
 export function HomePage() {
   useEffect(() => {
@@ -13,7 +15,8 @@ export function HomePage() {
     <div className="page">
       <header className="site-header">
         <Logo />
-        <nav aria-label="Huvudmeny">
+        <nav aria-label="Huvudmeny" className="home-nav">
+          <FunToggles />
           <a className="button ghost" href={href('/larare')}>För lärare</a>
         </nav>
       </header>
@@ -31,16 +34,30 @@ export function HomePage() {
             <h2 id={`stage-${stage.id}`}>{stage.label}</h2>
             <ul className="card-grid">
               {list.map((g) => {
-                const done = loadProgress(g.id).completed.length;
+                const p = loadProgress(g.id);
+                const done = p.completed.length;
                 return (
-                  <li key={g.id}>
+                  <li key={g.id} className="game-card-wrap">
                     <a className="game-card" href={href(`/spel/${g.id}`)}>
+                      <span className="game-card-art" aria-hidden="true">✏️🟨📐</span>
                       <span className="game-card-title">{g.title}</span>
                       <span className="game-card-sub">{g.subject} · {g.tagline}</span>
                       <span className="game-card-progress">
-                        {done === 0 ? 'Börja spela' : `${done} av ${g.levels.length} nivåer klara – fortsätt`}
+                        {done === 0 ? 'Börja spela →' : done === g.levels.length ? 'Alla nivåer klara! Spela igen →' : `${done} av ${g.levels.length} nivåer klara – fortsätt →`}
                       </span>
                     </a>
+                    {done > 0 && (
+                      <div className="card-extras">
+                        <p className="small-heading">Dina märken {p.bonus.length > 0 && <span className="muted">· ★ {p.bonus.length}</span>}</p>
+                        <BadgeShelf
+                          items={g.levels.map((l) => ({ id: l.id, badge: l.badge, earned: p.completed.includes(l.id), star: p.bonus.includes(l.id) }))}
+                        />
+                        <p className="card-links">
+                          {g.freeDraw && <a href={href(`/spel/${g.id}/fritt`)}>🎨 {g.freeDraw.title}</a>}
+                          <a href={href(`/spel/${g.id}/diplom`)}>📜 Mitt diplom</a>
+                        </p>
+                      </div>
+                    )}
                   </li>
                 );
               })}

@@ -6,11 +6,15 @@
   "subject": "Matematik",
   "durationMinutes": 40,
   "summary": "Eleverna styr figuren Dutt med block och ritar kvadrater, trianglar och månghörningar. De upptäcker att Dutt svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
-  "lgr": ["ma-79-algoritmer-miljoer", "ma-79-algoritmer-problemlosning"],
+  "lgr": [
+    "ma-79-algoritmer-miljoer",
+    "ma-79-algoritmer-problemlosning"
+  ],
   "preparation": [
     "Ingen förberedelse behövs. Inga konton, ingen inloggning.",
     "Eleverna öppnar sidan i webbläsaren på Chromebook, iPad eller dator och väljer ”Rita med kod”.",
-    "Visa gärna nivå 1 på projektorn under introduktionen."
+    "Visa gärna nivå 1 på projektorn under introduktionen.",
+    "Ljud är avstängt från början. Effekter som konfetti följer enhetens inställning för minskad rörelse och kan stängas av i spelet."
   ],
   "goals": [
     "Skapa en algoritm som en sekvens av steg.",
@@ -87,10 +91,13 @@
     }
   ],
   "whenDone": [
+    "Ta extrautmaningen på varje nivå (frivillig, ger en guldstjärna). Till exempel kvadraten med bara ”sväng vänster” – svaret 270° är bra att prata om.",
+    "Öppna ”Rita fritt” och skapa en egen bild. Bilden kan sparas som PNG.",
     "Rita en stjärna: upprepa 5 gånger, gå fram 150, sväng höger 144. Varför blir det en stjärna?",
     "Rita en ”cirkel”: upprepa 360 gånger, gå fram 1, sväng 1. Är det en riktig cirkel?",
     "Rita två kvadrater bredvid varandra med ”penna upp” och ”penna ner” emellan.",
     "Skriv algoritmen för en n-hörning på papper som Python-kod (titta på ”Visa som text”).",
     "Hjälp en kompis – utan att ta över tangentbordet. Ställ en fråga i stället för att visa svaret."
-  ]
+  ],
+  "rewards": "Varje klarad nivå ger ett märke, och extrautmaningarna ger guldstjärnor. Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom (utan namn sparat – namnet skrivs för hand)."
 }

@@ -3,13 +3,18 @@ import type { Game, Level } from '../content/types';
 import { BlocklyEditor } from '../blockly/BlocklyEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
+import { bonusAchieved } from '../engine/bonus';
 import { check, type CheckResult } from '../engine/checker';
 import { run } from '../engine/interpreter';
 import { toPython } from '../engine/python';
+import { confettiFrom, fireworks } from '../fun/confetti';
+import { useSettings } from '../fun/settings';
+import { sound } from '../fun/sound';
 import { loadProgress, saveProgress, type GameProgress } from '../lib/storage';
-import { href, navigate } from '../router';
-import { Logo } from '../pages/Logo';
-import { ProgressDots } from './ProgressDots';
+import { navigate } from '../router';
+import { BadgeMedal } from './BadgeMedal';
+import { FinishDialog } from './FinishDialog';
+import { GameHeader } from './GameHeader';
 import { HintPanel } from './HintPanel';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
@@ -28,21 +33,26 @@ function initialIndex(game: Game, progress: GameProgress, levelNumber?: number):
   return firstOpen >= 0 ? firstOpen : 0;
 }
 
-export function GamePage({ game, levelNumber }: Props) {
-  const [progress, setProgress] = useState<GameProgress>(() => loadProgress(game.id));
-  const index = initialIndex(game, progress, levelNumber);
-  const level = game.levels[index];
-
+export function useGameProgress(gameId: string) {
+  const [progress, setProgress] = useState<GameProgress>(() => loadProgress(gameId));
   const update = useCallback(
     (fn: (p: GameProgress) => GameProgress) => {
       setProgress((p) => {
         const next = fn(p);
-        saveProgress(game.id, next);
+        saveProgress(gameId, next);
         return next;
       });
     },
-    [game.id],
+    [gameId],
   );
+  return [progress, update] as const;
+}
+
+export function GamePage({ game, levelNumber }: Props) {
+  const [progress, update] = useGameProgress(game.id);
+  const [finishOpen, setFinishOpen] = useState(false);
+  const index = initialIndex(game, progress, levelNumber);
+  const level = game.levels[index];
 
   useEffect(() => {
     document.title = `${level.title} – ${game.title} – bygga.`;
@@ -51,25 +61,48 @@ export function GamePage({ game, levelNumber }: Props) {
 
   const goTo = (i: number) => navigate(`/spel/${game.id}/${i + 1}`);
 
+  const complete = (bonusOk: boolean) => {
+    const completed = progress.completed.includes(level.id) ? progress.completed : [...progress.completed, level.id];
+    const allDone = game.levels.every((l) => completed.includes(l.id));
+    const showFinish = allDone && !progress.finished;
+    update((p) => ({
+      ...p,
+      completed: p.completed.includes(level.id) ? p.completed : [...p.completed, level.id],
+      bonus: bonusOk && !p.bonus.includes(level.id) ? [...p.bonus, level.id] : p.bonus,
+      finished: p.finished || allDone,
+    }));
+    if (showFinish) {
+      window.setTimeout(() => {
+        fireworks();
+        sound.fanfare();
+        setFinishOpen(true);
+      }, 1300);
+    }
+  };
+
   return (
     <div className="game-page">
-      <header className="game-header">
-        <Logo />
-        <p className="game-name">{game.title}</p>
-        <ProgressDots levels={game.levels} currentIndex={index} completed={progress.completed} onSelect={goTo} />
-        <a className="button ghost header-link" href={href('/')}>Byt spel</a>
-      </header>
+      <GameHeader game={game} currentIndex={index} progress={progress} onSelect={goTo} />
       <LevelView
         key={level.id}
         game={game}
         level={level}
         index={index}
+        wasCompleted={progress.completed.includes(level.id)}
+        hadStar={progress.bonus.includes(level.id)}
+        allDone={!!progress.finished}
         savedState={progress.programs[level.id] as WorkspaceState | undefined}
         onSave={(state) => update((p) => ({ ...p, programs: { ...p.programs, [level.id]: state } }))}
-        onComplete={() =>
-          update((p) => (p.completed.includes(level.id) ? p : { ...p, completed: [...p.completed, level.id] }))
-        }
+        onComplete={complete}
         onNext={index < game.levels.length - 1 ? () => goTo(index + 1) : undefined}
+        onShowFinish={() => setFinishOpen(true)}
+      />
+      <FinishDialog
+        open={finishOpen}
+        game={game}
+        completed={progress.completed}
+        bonus={progress.bonus}
+        onClose={() => setFinishOpen(false)}
       />
     </div>
   );
@@ -79,13 +112,24 @@ interface LevelProps {
   game: Game;
   level: Level;
   index: number;
+  wasCompleted: boolean;
+  hadStar: boolean;
+  allDone: boolean;
   savedState?: WorkspaceState;
   onSave: (s: WorkspaceState) => void;
-  onComplete: () => void;
+  onComplete: (bonusOk: boolean) => void;
   onNext?: () => void;
+  onShowFinish: () => void;
 }
 
-type Feedback = { result: CheckResult; text: string } | null;
+interface Feedback {
+  result: CheckResult;
+  title: string;
+  text: string;
+  newBadge?: boolean;
+  bonusOk?: boolean;
+  newStar?: boolean;
+}
 
 function fill(text: string, game: Game, r: CheckResult): string {
   return text
@@ -93,25 +137,44 @@ function fill(text: string, game: Game, r: CheckResult): string {
     .replace('{sides}', r.sides !== undefined ? String(r.sides) : '');
 }
 
-function LevelView({ game, level, index, savedState, onSave, onComplete, onNext }: LevelProps) {
+/** Startar om studs-animationen på knappen (utan att tappa fokus). */
+export function bounce(el: HTMLElement | null, on: boolean) {
+  if (!el || !on) return;
+  el.classList.remove('boing');
+  void el.offsetWidth;
+  el.classList.add('boing');
+}
+
+function pick<T>(list: T[], i: number): T {
+  return list[((i % list.length) + list.length) % list.length];
+}
+
+function LevelView(props: LevelProps) {
+  const { game, level, index, wasCompleted, hadStar, allDone, savedState, onSave, onComplete, onNext, onShowFinish } = props;
+  const settings = useSettings();
   const stage = useRef<StageHandle>(null);
+  const stageFrame = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const [editorKey, setEditorKey] = useState(0);
   const [initialState, setInitialState] = useState<WorkspaceState>(() => savedState ?? programToState(level.startProgram));
   const state = useRef<WorkspaceState>(initialState);
   const saveTimer = useRef<number | undefined>(undefined);
   const [running, setRunning] = useState(false);
-  const [feedback, setFeedback] = useState<Feedback>(null);
+  const boopButton = useRef<HTMLButtonElement>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [fails, setFails] = useState(0);
+  const [wins, setWins] = useState(0);
   const [hintsShown, setHintsShown] = useState(0);
   const [pythonOpen, setPythonOpen] = useState(false);
   const [python, setPython] = useState('');
+  const done = useRef({ wasCompleted, hadStar });
+  done.current = { wasCompleted, hadStar };
 
   const target = useMemo(() => run(level.target, level.start).segments, [level]);
 
   useEffect(() => () => window.clearTimeout(saveTimer.current), []);
   useEffect(() => {
-    if (feedback?.result.ok) nextButton.current?.focus();
+    if (feedback?.result.ok) nextButton.current?.focus({ preventScroll: true });
   }, [feedback]);
 
   const onChange = (s: WorkspaceState) => {
@@ -127,6 +190,8 @@ function LevelView({ game, level, index, savedState, onSave, onComplete, onNext 
       setFeedback(null);
       return;
     }
+    sound.boop();
+    bounce(boopButton.current, settings.effects);
     const program = stateToProgram(state.current);
     const result = run(program, level.start);
     setFeedback(null);
@@ -135,11 +200,29 @@ function LevelView({ game, level, index, savedState, onSave, onComplete, onNext 
       setRunning(false);
       const r = check(level.check, result, program, target);
       if (r.ok) {
-        onComplete();
-        setFeedback({ result: r, text: fill(level.success, game, r) });
+        const bonusOk = !!level.bonus && bonusAchieved(level.bonus, program, r);
+        const newBadge = !done.current.wasCompleted;
+        const newStar = bonusOk && !done.current.hadStar;
+        onComplete(bonusOk);
+        stage.current?.celebrate(newStar || newBadge);
+        confettiFrom(stageFrame.current, { count: newBadge ? 140 : 70 });
+        if (newStar) window.setTimeout(() => confettiFrom(stageFrame.current, { gold: true, stars: true, count: 60, spread: 180, power: 600 }), 450);
+        sound.success();
+        if (newBadge || newStar) sound.sparkle();
+        setWins((w) => w + 1);
+        setFeedback({
+          result: r,
+          title: `Klart! ${pick(game.cheers, wins + index)}`,
+          text: fill(level.success, game, r),
+          newBadge,
+          bonusOk,
+          newStar,
+        });
       } else {
+        stage.current?.setMood('thinking');
+        sound.hmm();
         setFails((f) => f + 1);
-        setFeedback({ result: r, text: fill(game.feedback[r.code], game, r) });
+        setFeedback({ result: r, title: pick(game.tryAgainTitles, fails), text: fill(game.feedback[r.code], game, r) });
       }
     });
   };
@@ -169,26 +252,41 @@ function LevelView({ game, level, index, savedState, onSave, onComplete, onNext 
         <p className="level-meta">
           Nivå {index + 1} av {game.levels.length} · {level.concept}
         </p>
-        <h1 id="level-title" tabIndex={-1}>{level.title}</h1>
+        <h1 id="level-title" tabIndex={-1}>
+          {level.title}
+          {wasCompleted && level.badge && (
+            <span className="title-badge" title={`Märket ${level.badge.name}`}>
+              <span aria-hidden="true">{level.badge.icon}</span>
+              <span className="visually-hidden"> – klar, märket {level.badge.name}</span>
+            </span>
+          )}
+        </h1>
         <p className="task-text">{level.task}</p>
+        {wasCompleted && level.bonus && !feedback?.result.ok && (
+          <p className={`bonus-note${hadStar ? ' got' : ''}`}>
+            <span aria-hidden="true">{hadStar ? '★' : '☆'}</span>{' '}
+            <strong>Extrautmaning{hadStar ? ' – klarad!' : ' (frivillig)'}:</strong> {level.bonus.text}
+          </p>
+        )}
       </section>
 
       <div className="workarea">
         <div className="stage-col">
-          <div className="stage-frame">
+          <div className="stage-frame" ref={stageFrame}>
             <Stage
               ref={stage}
               width={game.stage_size.width}
               height={game.stage_size.height}
               start={level.start}
               target={target}
+              effects={settings.effects}
               label={`Ritytan. ${game.character.description} Målfiguren visas svagt i bakgrunden.`}
             />
           </div>
           {level.targetLabel && <p className="target-label">{level.targetLabel}</p>}
 
           <div className="controls">
-            <button type="button" className={`button boop${running ? ' running' : ''}`} onClick={boop}>
+            <button ref={boopButton} type="button" className={`button boop${running ? ' running' : ''}`} onClick={boop}>
               {running ? 'Stoppa' : 'Boop!'}
             </button>
             <button type="button" className="button" onClick={showPython}>
@@ -201,9 +299,34 @@ function LevelView({ game, level, index, savedState, onSave, onComplete, onNext 
 
           <div className="feedback-region" aria-live="polite" role="status">
             {feedback && (
-              <div className={`feedback ${feedback.result.ok ? 'ok' : 'try'}`}>
-                <p className="feedback-title">{feedback.result.ok ? 'Klart!' : 'Inte riktigt än'}</p>
+              <div className={`feedback ${feedback.result.ok ? 'ok' : 'try'}${settings.effects ? ' pop' : ''}`}>
+                <p className="feedback-title">{feedback.title}</p>
                 <p>{feedback.text}</p>
+
+                {feedback.result.ok && feedback.newBadge && level.badge && (
+                  <div className="new-badge">
+                    <BadgeMedal badge={level.badge} earned isNew size="large" star={feedback.bonusOk} />
+                    <p>
+                      <strong>Nytt märke!</strong> Du fick märket {level.badge.name}.
+                    </p>
+                  </div>
+                )}
+
+                {feedback.result.ok && level.bonus && (
+                  <p className={`bonus-note${feedback.bonusOk ? ' got' : ''}`}>
+                    <span aria-hidden="true">{feedback.bonusOk ? '★' : '☆'}</span>{' '}
+                    {feedback.bonusOk ? (
+                      <>
+                        <strong>{feedback.newStar ? 'Guldstjärna! ' : ''}Extrautmaningen klarad:</strong> {level.bonus.text}
+                      </>
+                    ) : (
+                      <>
+                        <strong>Vill du ha en guldstjärna? Extrautmaning (frivillig):</strong> {level.bonus.text}
+                      </>
+                    )}
+                  </p>
+                )}
+
                 {!feedback.result.ok && fails >= 2 && hintsShown < level.hints.length && (
                   <p className="muted">Du kan ta en ledtråd längre ner om du vill.</p>
                 )}
@@ -213,7 +336,12 @@ function LevelView({ game, level, index, savedState, onSave, onComplete, onNext 
                       Nästa nivå →
                     </button>
                   ) : (
-                    isLast && <p><strong>Du har klarat alla nivåer i {game.title}!</strong></p>
+                    isLast &&
+                    allDone && (
+                      <button ref={nextButton} type="button" className="button primary" onClick={onShowFinish}>
+                        Se alla dina märken 🏆
+                      </button>
+                    )
                   ))}
               </div>
             )}

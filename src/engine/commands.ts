@@ -47,3 +47,13 @@ function isCommand(v: unknown): v is Command {
       return false;
   }
 }
+
+/** Antal block i programmet (ett "upprepa" räknas som ett block plus blocken inuti). */
+export function countBlocks(program: Program): number {
+  return program.reduce((n, c) => n + 1 + (c.op === 'repeat' ? countBlocks(c.body) : 0), 0);
+}
+
+/** Alla svängar i programmet (även inuti loopar). */
+export function turnsIn(program: Program): Extract<Command, { op: 'turn' }>[] {
+  return program.flatMap((c) => (c.op === 'turn' ? [c] : c.op === 'repeat' ? turnsIn(c.body) : []));
+}

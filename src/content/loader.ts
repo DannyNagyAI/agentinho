@@ -41,6 +41,8 @@ function loadGames(): Game[] {
       if (level.id !== levelId) fail(levelFile, `id "${level.id}" matchar inte filnamnet`);
       return level;
     });
+    if (g.freeDraw && g.freeDraw.toolbox.some((b) => !TOOLBOX_BLOCKS.includes(b))) fail(file, 'okänt block i "freeDraw.toolbox"');
+    if (!Array.isArray(g.cheers) || g.cheers.length === 0) fail(file, 'saknar "cheers"');
     return { ...g, levels };
   });
 }

@@ -101,6 +101,13 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         </section>
       )}
 
+      {lesson.rewards && (
+        <section aria-labelledby="rewards-title">
+          <h2 id="rewards-title">Märken, stjärnor och diplom</h2>
+          <p>{lesson.rewards}</p>
+        </section>
+      )}
+
       <section aria-labelledby="mistakes-title">
         <h2 id="mistakes-title">Vanliga fel och hur man löser dem</h2>
         <dl className="mistakes">

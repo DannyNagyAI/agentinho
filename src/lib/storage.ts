@@ -33,17 +33,23 @@ export function remove(key: string): void {
 
 export interface GameProgress {
   completed: string[];
+  /** Nivåer där extrautmaningen är klarad (guldstjärna). */
+  bonus: string[];
+  /** Sant när eleven har sett firandet för att alla nivåer är klara. */
+  finished?: boolean;
   current?: string;
   /** Sparade arbetsytor per nivå (Blocklys JSON). */
   programs: Record<string, unknown>;
 }
 
-const emptyProgress = (): GameProgress => ({ completed: [], programs: {} });
+const emptyProgress = (): GameProgress => ({ completed: [], bonus: [], programs: {} });
 
 export function loadProgress(gameId: string): GameProgress {
   const p = load<Partial<GameProgress>>(`progress.${gameId}`, {});
   return {
     completed: Array.isArray(p.completed) ? p.completed.filter((x) => typeof x === 'string') : [],
+    bonus: Array.isArray(p.bonus) ? p.bonus.filter((x) => typeof x === 'string') : [],
+    finished: p.finished === true,
     current: typeof p.current === 'string' ? p.current : undefined,
     programs: p.programs && typeof p.programs === 'object' ? p.programs : {},
   };
