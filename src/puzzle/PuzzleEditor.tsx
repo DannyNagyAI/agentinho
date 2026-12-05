@@ -23,6 +23,28 @@ interface Props {
   valueHint?: boolean;
   /** Bitar som är nya på den här nivån: de hamnar först i lådan med en "Ny!"-etikett. */
   newPieces?: ToolboxBlock[];
+  /** Eleven drar i ett tal (true) eller har släppt (false). Medan man drar ritas bilden om direkt. */
+  onScrub?: (active: boolean) => void;
+}
+
+/** Hur mycket talet ändras när man drar i det: så här många pixlar per steg, och så här stora steg. */
+const SCRUB: Record<string, { px: number; step: number }> = {
+  forward: { px: 4, step: 5 },
+  turn: { px: 3, step: 1 },
+  repeat: { px: 16, step: 1 },
+};
+
+interface Scrub {
+  id: string;
+  key: string;
+  op: string;
+  x: number;
+  start: number;
+  last: number;
+  min: number;
+  max: number;
+  base: Program;
+  active: boolean;
 }
 
 type Kind = 'move' | 'turn' | 'loop' | 'pen';
@@ -141,7 +163,7 @@ function reduceMotion(): boolean {
  * där det lysande hålet är. Bitar kan också dras. Allt går med tangentbord.
  * Programmet är data (Command[]) – inget körs med eval.
  */
-export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label, valueHint = true, newPieces = [] }, ref) {
+export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function PuzzleEditor({ toolbox, initialState, onChange, label, valueHint = true, newPieces = [], onScrub }, ref) {
   const [program, setProgram] = useState<Program>(() => ensureIds(stateToProgram(initialState)));
   const [past, setPast] = useState<Program[]>([]);
   const [future, setFuture] = useState<Program[]>([]);
@@ -180,6 +202,63 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
   }, []);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  const onScrubRef = useRef(onScrub);
+  onScrubRef.current = onScrub;
+
+  // Dra i ett tal: fingret (eller musen) åt höger gör talet större, åt vänster mindre.
+  // Ett vanligt tryck öppnar fortfarande väljaren.
+  const scrub = useRef<Scrub | null>(null);
+  const justScrubbed = useRef(false);
+  const [scrubbing, setScrubbing] = useState<string | null>(null);
+  const startScrub = (e: ReactPointerEvent, c: Command, value: number, spec: NumberSpec) => {
+    if (locked || e.button > 0) return;
+    scrub.current = { id: c.id!, key: spec.key, op: c.op, x: e.clientX, start: value, last: value, min: spec.min, max: spec.max, base: program, active: false };
+    const moveTo = (ev: PointerEvent) => {
+      const s = scrub.current;
+      if (!s) return;
+      const dx = ev.clientX - s.x;
+      if (!s.active) {
+        if (Math.abs(dx) < 8) return;
+        s.active = true;
+        s.x = ev.clientX;
+        dragging.current = true;
+        setScrubbing(s.id);
+        setEditing(null);
+        onScrubRef.current?.(true);
+        return;
+      }
+      const cfg = SCRUB[s.op] ?? { px: 6, step: 1 };
+      const v = Math.max(s.min, Math.min(s.max, s.start + Math.round(dx / cfg.px) * cfg.step));
+      if (v === s.last) return;
+      s.last = v;
+      setProgram(update(s.base, s.id, { [s.key]: v } as Partial<Command>));
+    };
+    const end = () => {
+      window.removeEventListener('pointermove', moveTo);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      const s = scrub.current;
+      scrub.current = null;
+      if (!s?.active) return;
+      dragging.current = false;
+      justScrubbed.current = true;
+      window.setTimeout(() => (justScrubbed.current = false), 50);
+      setScrubbing(null);
+      if (s.last !== s.start) {
+        setPast((p) => [...p.slice(-49), s.base]);
+        setFuture([]);
+        sound.snap();
+      }
+      if (!hintDone) {
+        setHintDone(true);
+        save(VALUE_HINT_KEY, true);
+      }
+      onScrubRef.current?.(false);
+    };
+    window.addEventListener('pointermove', moveTo);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  };
 
   // Finns det fler bitar att svepa fram i lådan? Då tonas kanten ut, så att man ser att det finns mer.
   const trayRef = useRef<HTMLDivElement>(null);
@@ -497,10 +576,12 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
           {v !== null && (
             <button
               type="button"
-              className={`piece-value${hintId === id ? ' hint' : ''}`}
+              className={`piece-value${hintId === id ? ' hint' : ''}${scrubbing === id ? ' scrubbing' : ''}`}
               aria-expanded={isEdit}
               aria-label={`${d.text}: ${v} ${d.unit}. Ändra talet.`}
-              onClick={() => openEditor(isEdit ? null : id)}
+              title="Tryck för att välja – eller dra åt sidan"
+              onPointerDown={(e) => spec && startScrub(e, c, v, spec)}
+              onClick={() => !justScrubbed.current && openEditor(isEdit ? null : id)}
               disabled={locked}
             >
               {v}
@@ -517,7 +598,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
           )}
           {hintId === id && !isEdit && (
             <span className="value-hint" aria-hidden="true">
-              👆 Tryck på talet för att ändra
+              👆 Tryck eller dra i talet
             </span>
           )}
           {c.op === 'color' && (
@@ -581,7 +662,7 @@ export const PuzzleEditor = forwardRef<PuzzleEditorHandle, Props>(function Puzzl
 
   const n = count(program);
   // Visa en gång var man ändrar talen: på den senast lagda biten med ett tal.
-  const hintId = valueHint && !hintDone && !locked && !drag && n >= 3 ? lastValuePiece(program) : null;
+  const hintId = valueHint && !hintDone && !locked && !drag && !scrubbing && n >= 3 ? lastValuePiece(program) : null;
 
   return (
     <div ref={root} className={`puzzle${locked ? ' locked' : ''}${drag ? ' is-dragging' : ''}`}>

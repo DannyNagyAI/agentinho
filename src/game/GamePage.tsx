@@ -29,6 +29,7 @@ import { HintPanel } from './HintPanel';
 import { Modal } from '../lib/Modal';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
+import { TimeTravel } from './TimeTravel';
 
 interface Props {
   game: Game;
@@ -195,6 +196,9 @@ function LevelView(props: LevelProps) {
   const [editorKey, setEditorKey] = useState(0);
   const [initialState, setInitialState] = useState<WorkspaceState>(() => savedState ?? programToState(level.startProgram));
   const state = useRef<WorkspaceState>(initialState);
+  // Programmet som data, för tidsresan och för att rita om direkt när eleven drar i ett tal.
+  const [program, setProgram] = useState<Program>(() => stateToProgram(initialState));
+  const [scrubbing, setScrubbing] = useState(false);
   const saveTimer = useRef<number | undefined>(undefined);
   const boopButton = useRef<HTMLButtonElement>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -242,6 +246,7 @@ function LevelView(props: LevelProps) {
 
   const onChange = (s: WorkspaceState) => {
     state.current = s;
+    setProgram(stateToProgram(s));
     if (!coachDone) setBlockCount(countBlocks(stateToProgram(s)));
     window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => onSave(s), 400);
@@ -327,6 +332,7 @@ function LevelView(props: LevelProps) {
     setFeedback(null);
     const fresh = programToState(level.startProgram);
     state.current = fresh;
+    setProgram(stateToProgram(fresh));
     setInitialState(fresh);
     setEditorKey((k) => k + 1);
     onSave(fresh);
@@ -386,6 +392,7 @@ function LevelView(props: LevelProps) {
               label={`Ritytan. ${game.character.description} Målfiguren visas svagt i bakgrunden.`}
             />
           </div>
+          <TimeTravel stage={stage} editor={editor} program={program} start={level.start} hidden={player.running || index < 2} scrubbing={scrubbing} />
           {level.targetLabel && <p className="target-label">{level.targetLabel}</p>}
 
           <PlayControls
@@ -527,6 +534,7 @@ function LevelView(props: LevelProps) {
             label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
             valueHint={needsNewValues(level.target)}
             newPieces={newPieces}
+            onScrub={setScrubbing}
           />
         </div>
       </div>

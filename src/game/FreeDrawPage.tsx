@@ -4,6 +4,7 @@ import type { Game } from '../content/types';
 import type { BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { PuzzleEditor } from '../puzzle/PuzzleEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
+import type { Program } from '../engine/commands';
 import type { WorkspaceState } from '../blockly/types';
 import { run, type DrawnSegment, type RunResult, type StartPosition } from '../engine/interpreter';
 import { secretFound } from '../engine/secrets';
@@ -17,6 +18,7 @@ import { ImageDialog } from './ImageDialog';
 import { PlayControls } from './PlayControls';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
+import { TimeTravel } from './TimeTravel';
 import { BadgeMedal } from './BadgeMedal';
 import { usePlayer } from './usePlayer';
 import { Modal } from '../lib/Modal';
@@ -37,6 +39,8 @@ export function FreeDrawPage({ game }: { game: Game }) {
     () => (progress.programs[FREE_KEY] as WorkspaceState | undefined) ?? programToState([]),
   );
   const state = useRef<WorkspaceState>(initialState);
+  const [program, setProgram] = useState<Program>(() => stateToProgram(initialState));
+  const [scrubbing, setScrubbing] = useState(false);
   const saveTimer = useRef<number | undefined>(undefined);
   const [drawn, setDrawn] = useState(0);
   const [status, setStatus] = useState('');
@@ -61,6 +65,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
 
   const onChange = (s: WorkspaceState) => {
     state.current = s;
+    setProgram(stateToProgram(s));
     window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => update((p) => ({ ...p, programs: { ...p.programs, [FREE_KEY]: s } })), 400);
     window.clearTimeout(previewTimer.current);
@@ -172,6 +177,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
                 label={`Ritytan i fritt läge. ${game.character.description}`}
               />
             </div>
+            <TimeTravel stage={stage} editor={editor} program={program} start={free.start} hidden={player.running} scrubbing={scrubbing} />
             <PlayControls
               running={player.running}
               stepping={player.stepping}
@@ -225,6 +231,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
               toolbox={free.toolbox}
               initialState={initialState}
               onChange={onChange}
+              onScrub={setScrubbing}
               label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
             />
           </div>

@@ -27,6 +27,11 @@ export interface StageHandle {
   showDiff(missing: Segment[], extra: Segment[]): void;
   /** Bilden utan rutnät och mål, som PNG (data-URL). */
   snapshot(): string | null;
+  /**
+   * Tidsresa: visa programmet som det ser ut efter `k` steg – direkt, utan animation.
+   * Används när eleven spolar med reglaget eller drar i ett tal.
+   */
+  showAt(result: RunResult, k: number): void;
 }
 
 interface Props {
@@ -526,6 +531,28 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
     showDiff(missing, extra) {
       diff.current = missing.length || extra.length ? { missing, extra, t0: performance.now() } : null;
       kick();
+    },
+    showAt(result, k) {
+      const n = Math.max(0, Math.min(result.steps.length, Math.round(k)));
+      playback.current = null;
+      partial.current = null;
+      diff.current = null;
+      celebrateAt.current = null;
+      const segs: DrawnSegment[] = [];
+      for (let i = 0; i < n; i++) {
+        const s = result.steps[i];
+        if (s.kind === 'move' && s.drawn) segs.push({ from: { x: s.before.x, y: s.before.y }, to: { x: s.after.x, y: s.after.y }, color: s.after.color });
+      }
+      segments.current = segs;
+      const last = n > 0 ? result.steps[n - 1] : null;
+      turtle.current = last ? { ...last.after } : startState();
+      // Står vi på en sväng? Visa bågen, så att man ser hur mycket Sigge svängde.
+      arc.current =
+        last && last.kind === 'turn'
+          ? { x: last.before.x, y: last.before.y, from: last.before.heading, delta: last.delta, total: Math.abs(last.delta), alpha: 1 }
+          : null;
+      mood.current = 'normal';
+      if (raf.current === null) paint(performance.now());
     },
     snapshot() {
       const c = canvas.current;
