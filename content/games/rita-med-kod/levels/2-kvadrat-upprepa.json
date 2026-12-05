@@ -52,5 +52,6 @@
   "bonus": {
     "text": "Kan du rita kvadraten med bara 3 block (startblocket räknas inte)?",
     "maxBlocks": 3
-  }
+  },
+  "roleModel": "margaret-hamilton"
 }

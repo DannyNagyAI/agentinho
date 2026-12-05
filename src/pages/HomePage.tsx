@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { games, stages } from '../content/loader';
+import { games, roleModels, stages } from '../content/loader';
+import { RoleAvatar } from './RoleModelsPage';
 import { href } from '../router';
 import { loadProgress } from '../lib/storage';
 import { Logo } from './Logo';
@@ -18,6 +19,7 @@ export function HomePage() {
         <Logo />
         <nav aria-label="Huvudmeny" className="home-nav">
           <FunToggles />
+          <a className="button ghost" href={href('/forebilder')}>Förebilder</a>
           <a className="button ghost" href={href('/larare')}>För lärare</a>
         </nav>
       </header>
@@ -92,6 +94,19 @@ export function HomePage() {
           </section>
         );
       })}
+
+      <section className="role-teaser" aria-labelledby="role-teaser-title">
+        <div className="faces" aria-hidden="true">
+          {roleModels.people.slice(0, 6).map((p) => (
+            <RoleAvatar key={p.id} person={p} size={56} />
+          ))}
+        </div>
+        <h2 id="role-teaser-title">De lärde sig koda – och byggde coola saker</h2>
+        <p>Från månlandningen och GPS till Spotify. Läs om {roleModels.people.length} förebilder som började precis som du.</p>
+        <a className="button primary" href={href('/forebilder')}>
+          Möt förebilderna →
+        </a>
+      </section>
 
       <footer className="site-footer">
         <p>bygga. sparar inga personuppgifter. Framsteg sparas bara i den här webbläsaren.</p>

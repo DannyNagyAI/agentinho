@@ -56,5 +56,6 @@
   "bonus": {
     "text": "Rita en månghörning med minst 10 hörn. Vad liknar den?",
     "minSides": 10
-  }
+  },
+  "roleModel": "gladys-west"
 }

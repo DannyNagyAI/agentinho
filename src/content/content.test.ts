@@ -3,7 +3,7 @@ import { check } from '../engine/checker';
 import { bonusAchieved } from '../engine/bonus';
 import type { Program } from '../engine/commands';
 import { run } from '../engine/interpreter';
-import { games, getLesson, getLgr, lessons, lgrRows } from './loader';
+import { games, getLesson, getLgr, getRoleModel, lessons, lgrRows, roleModels } from './loader';
 
 describe('innehållet i /content', () => {
   it('har Lgr-rader som är markerade som ej verifierade', () => {
@@ -17,6 +17,20 @@ describe('innehållet i /content', () => {
       expect(getLesson(g.lesson)).toBeDefined();
     }
     for (const l of lessons) for (const id of l.lgr) expect(getLgr(id), id).toBeDefined();
+  });
+
+  it('förebilderna är kompletta, unika och markerade som ej verifierade', () => {
+    expect(roleModels.verified).toBe(false);
+    const ids = roleModels.people.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const p of roleModels.people) {
+      for (const k of ['name', 'years', 'from', 'headline', 'story', 'link', 'concept'] as const) expect(p[k], `${p.id}.${k}`).toBeTruthy();
+      expect(p.color).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+
+  it('nivåer hänvisar bara till förebilder som finns', () => {
+    for (const g of games) for (const l of g.levels) if (l.roleModel) expect(getRoleModel(l.roleModel), l.roleModel).toBeDefined();
   });
 
   it('lektionsplanen är 40 minuter', () => {

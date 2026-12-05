@@ -27,6 +27,8 @@ export interface Level {
   id: string;
   title: string;
   concept: string;
+  /** Id för en förebild (content/rolemodels.json) som visas när nivån är klar. */
+  roleModel?: string;
   task: string;
   start: StartPosition;
   target: Program;
@@ -114,4 +116,28 @@ export interface AngleLab {
   growing: string;
   presets: AngleLabPreset[];
   ideas: string[];
+}
+
+export interface RoleModel {
+  id: string;
+  name: string;
+  years: string;
+  from: string;
+  color: string;
+  icon: string;
+  headline: string;
+  story: string;
+  /** Kopplingen till det eleven gör i spelet. */
+  link: string;
+  concept: string;
+  tags: string[];
+}
+
+export interface RoleModels {
+  verified: boolean;
+  note: string;
+  title: string;
+  lead: string;
+  outro: { title: string; text: string; button: string };
+  people: RoleModel[];
 }

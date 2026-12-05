@@ -1,0 +1,143 @@
+{
+  "verified": false,
+  "note": "Fakta är kontrollerade mot uppslagsverk (2026) men bör granskas av en lärare innan materialet används. Inga citat är tillskrivna personerna. Inga bilder används – bara illustrerade initialer.",
+  "title": "Förebilder",
+  "lead": "De lärde sig programmera – och byggde saker som förändrade världen. Alla började med något litet. Precis som du.",
+  "outro": {
+    "title": "Nästa förebild?",
+    "text": "Ingen av dem kunde allt från början. De testade, gjorde fel, ändrade och testade igen. Det är exakt det du gör när du trycker Boop!.",
+    "button": "Fortsätt bygga"
+  },
+  "people": [
+    {
+      "id": "ada-lovelace",
+      "name": "Ada Lovelace",
+      "years": "1815–1852",
+      "from": "England",
+      "color": "#6a1b9a",
+      "icon": "📜",
+      "headline": "Skrev ett av världens första datorprogram",
+      "story": "År 1843 skrev Ada en lista med steg som en maskin skulle kunna följa för att räkna ut en talföljd. Maskinen, Charles Babbages analytiska maskin, byggdes aldrig färdigt – men hennes steg räknas som ett av de första datorprogrammen. Hon förstod också att en sådan maskin skulle kunna arbeta med mer än tal, till exempel musik.",
+      "link": "Du gör samma sak på nivå 1: en algoritm är steg i rätt ordning.",
+      "concept": "Sekvens",
+      "tags": ["Historia"]
+    },
+    {
+      "id": "grace-hopper",
+      "name": "Grace Hopper",
+      "years": "1906–1992",
+      "from": "USA",
+      "color": "#2f5fb3",
+      "icon": "🐞",
+      "headline": "Gjorde det lättare att skriva program",
+      "story": "Grace var matematiker och arbetade i USA:s flotta. Hon byggde ett av de första programmen som översätter ord till maskinkod – en så kallad kompilator – och var med och tog fram språket COBOL. Hennes team hittade en gång en riktig mal i en dator och tejpade in den i loggboken. Historien gjorde ordet ”bugg” känt.",
+      "link": "På nivå 5 letar du buggar i koden – precis som Grace.",
+      "concept": "Felsökning",
+      "tags": ["Historia"]
+    },
+    {
+      "id": "katherine-johnson",
+      "name": "Katherine Johnson",
+      "years": "1918–2020",
+      "from": "USA",
+      "color": "#b35400",
+      "icon": "🚀",
+      "headline": "Räknade banor för rymdfärder",
+      "story": "Katherine var matematiker på NASA och räknade ut banor och vinklar för rymdfärder. När astronauten John Glenn skulle åka runt jorden 1962 räknade en dator ut hans bana – men han ville att Katherine skulle kontrollera siffrorna först.",
+      "link": "Vinklar styr vart Sigge går – precis som vinklar styr en raket.",
+      "concept": "Vinklar",
+      "tags": ["Rymden"]
+    },
+    {
+      "id": "elsa-karin-boestad-nilsson",
+      "name": "Elsa-Karin Boestad-Nilsson",
+      "years": "1925–2020",
+      "from": "Sverige",
+      "color": "#1e7b4a",
+      "icon": "🇸🇪",
+      "headline": "En av Sveriges första programmerare",
+      "story": "Elsa-Karin läste matematik vid Stockholms universitet och var en av de första som programmerade BESK, Sveriges första elektroniska dator, som började användas 1954. Senare blev hon chef för en grupp som gjorde vetenskapliga beräkningar med datorer.",
+      "link": "Hon skrev program när datorer fyllde ett helt rum. Du gör det i webbläsaren.",
+      "concept": "Algoritmer",
+      "tags": ["Sverige", "Historia"]
+    },
+    {
+      "id": "margaret-hamilton",
+      "name": "Margaret Hamilton",
+      "years": "född 1936",
+      "from": "USA",
+      "color": "#c2185b",
+      "icon": "🌕",
+      "headline": "Ledde arbetet med programmen som tog människor till månen",
+      "story": "Margaret ledde gruppen som skrev programmen för styrdatorerna i Apollo-rymdfärderna. 1969 landade Apollo 11 på månen. Programmen var byggda för att klara problem – och det behövdes under landningen.",
+      "link": "Med upprepa (loopar) slipper du skriva samma sak om och om igen – som i riktiga program.",
+      "concept": "Loopar",
+      "tags": ["Rymden"]
+    },
+    {
+      "id": "gladys-west",
+      "name": "Gladys West",
+      "years": "1930–2026",
+      "from": "USA",
+      "color": "#00695c",
+      "icon": "🛰️",
+      "headline": "Hennes beräkningar finns i varje GPS",
+      "story": "Gladys var matematiker och programmerare i USA:s flotta i 42 år. Hon programmerade datorer att räkna fram en mycket exakt modell av jordens form. Den sortens modell behövs för att GPS ska kunna visa var du är.",
+      "link": "Hon gjorde en regel som fungerar överallt på jorden. Du gör en regel som fungerar för alla månghörningar: 360 / n.",
+      "concept": "Generalisera",
+      "tags": ["Rymden"]
+    },
+    {
+      "id": "linus-torvalds",
+      "name": "Linus Torvalds",
+      "years": "född 1969",
+      "from": "Finland",
+      "color": "#37474f",
+      "icon": "🐧",
+      "headline": "Började ett hobbyprojekt som nu finns i miljarder enheter",
+      "story": "Linus växte upp i Helsingfors och har svenska som modersmål. 1991, när han var 21 år och studerade, började han bygga ett operativsystem på fritiden: Linux. I dag finns Linux bland annat i Android-telefoner och i de flesta servrar på internet. Han byggde också Git, ett verktyg som programmerare använder varje dag.",
+      "link": "Allt stort börjar som något litet som man testar.",
+      "concept": "Bygga vidare",
+      "tags": ["Norden"]
+    },
+    {
+      "id": "tim-berners-lee",
+      "name": "Tim Berners-Lee",
+      "years": "född 1955",
+      "from": "England",
+      "color": "#4527a0",
+      "icon": "🌐",
+      "headline": "Uppfann webben – och gav bort den",
+      "story": "Tim arbetade på forskningscentret CERN när han 1989 föreslog ett sätt att länka ihop dokument mellan datorer. Det blev webben. Han valde att inte ta patent, så att alla fick använda den gratis.",
+      "link": "Den här sidan finns på webben – tack vare Tim.",
+      "concept": "Dela",
+      "tags": ["Webben"]
+    },
+    {
+      "id": "fei-fei-li",
+      "name": "Fei-Fei Li",
+      "years": "född 1976",
+      "from": "Kina och USA",
+      "color": "#ad1457",
+      "icon": "🤖",
+      "headline": "Hjälpte datorer att känna igen bilder",
+      "story": "Fei-Fei flyttade från Kina till USA som tonåring och kunde knappt engelska. Hon blev forskare i AI och ledde arbetet med ImageNet – en enorm samling bilder som hjälpte datorer att lära sig känna igen saker. Hon var också med och startade AI4ALL, som vill få fler unga att lära sig AI.",
+      "link": "AI är också program – och alla program börjar med block av steg.",
+      "concept": "AI",
+      "tags": ["AI"]
+    },
+    {
+      "id": "daniel-ek",
+      "name": "Daniel Ek",
+      "years": "född 1983",
+      "from": "Sverige",
+      "color": "#1b5e20",
+      "icon": "🎧",
+      "headline": "Byggde Spotify",
+      "story": "Daniel växte upp i Rågsved i Stockholm och började programmera som barn. Som tonåring byggde han webbsidor åt företag. 2006 startade han Spotify tillsammans med Martin Lorentzon – i dag lyssnar hundratals miljoner människor på musik med den.",
+      "link": "Han började också med att testa och bygga små saker.",
+      "concept": "Bygga vidare",
+      "tags": ["Sverige", "Musik"]
+    }
+  ]
+}

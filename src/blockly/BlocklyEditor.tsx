@@ -1,6 +1,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as Blockly from 'blockly/core';
 import { byggaTheme, defineBlocks, toolboxFor } from './blocks';
+import { confetti } from '../fun/confetti';
+import { sound } from '../fun/sound';
 import { BLOCK, type ToolboxBlock, type WorkspaceState } from './types';
 
 interface Props {
@@ -91,6 +93,19 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
 
     // Block som inte sitter fast under startblocket blir grå (körs inte).
     ws.addChangeListener(Blockly.Events.disableOrphans);
+    // Liten gnista och ett klick när ett block fäster – det ska kännas att det satt.
+    let ready = false;
+    window.setTimeout(() => (ready = true), 0);
+    ws.addChangeListener((e: Blockly.Events.Abstract) => {
+      if (!ready || e.type !== Blockly.Events.BLOCK_MOVE) return;
+      const m = e as Blockly.Events.BlockMove;
+      if (!m.newParentId || m.oldParentId === m.newParentId || !m.blockId) return;
+      const svg = ws.getBlockById(m.blockId) as Blockly.BlockSvg | null;
+      const r = svg?.getSvgRoot().getBoundingClientRect();
+      if (!r) return;
+      sound.snap();
+      confetti({ x: r.left + 18, y: r.top + 4, count: 10, spread: 160, power: 260, stars: true });
+    });
     ws.addChangeListener((e: Blockly.Events.Abstract) => {
       if (e.isUiEvent) return;
       setCanUndo(ws.getUndoStack().length > 0);

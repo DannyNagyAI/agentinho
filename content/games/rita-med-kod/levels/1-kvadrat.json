@@ -64,5 +64,6 @@
   "bonus": {
     "text": "Kan du rita kvadraten med bara ”sväng vänster”? Hur många grader blir det då?",
     "turnDir": "left"
-  }
+  },
+  "roleModel": "ada-lovelace"
 }

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { href, matchRoute, usePath } from './router';
 import { HomePage } from './pages/HomePage';
+import { RoleModelsPage } from './pages/RoleModelsPage';
+import { SiggeAvatar } from './game/SiggeAvatar';
 import { TeacherOverview } from './teacher/TeacherOverview';
 import { LessonPage } from './teacher/LessonPage';
 import { DiplomaPage } from './game/DiplomaPage';
@@ -16,6 +18,8 @@ export function App() {
   const route = matchRoute(path);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+  // En förebild öppnas som ruta ovanpå listan – det räknas inte som sidbyte.
+  const pageKey = path.startsWith('/forebilder') ? '/forebilder' : path;
 
   // Vid sidbyte: flytta fokus till sidans rubrik så att skärmläsare och tangentbord hänger med.
   useEffect(() => {
@@ -25,7 +29,7 @@ export function App() {
     }
     window.scrollTo(0, 0);
     main.current?.querySelector<HTMLElement>('h1')?.focus();
-  }, [path]);
+  }, [pageKey]);
 
   let page: React.ReactNode;
   switch (route.name) {
@@ -52,6 +56,9 @@ export function App() {
       page = game ? <DiplomaPage game={game} /> : <NotFound />;
       break;
     }
+    case 'roleModels':
+      page = <RoleModelsPage personId={route.personId} />;
+      break;
     case 'teacher':
       page = <TeacherOverview />;
       break;
@@ -70,7 +77,14 @@ export function App() {
         Hoppa till innehållet
       </a>
       <main id="main" ref={main} tabIndex={-1}>
-        <Suspense fallback={<p className="page" role="status">Laddar …</p>}>{page}</Suspense>
+        <Suspense
+          fallback={
+            <div className="loading" role="status">
+              <SiggeAvatar size={96} mood="happy" />
+              <p>Sigge gör sig redo …</p>
+            </div>
+          }
+        >{page}</Suspense>
       </main>
     </>
   );

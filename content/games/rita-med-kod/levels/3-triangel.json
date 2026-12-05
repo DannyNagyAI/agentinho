@@ -49,5 +49,6 @@
   "bonus": {
     "text": "Kan du rita triangeln med bara ”sväng vänster”? Tänk: ett varv är 360°.",
     "turnDir": "left"
-  }
+  },
+  "roleModel": "katherine-johnson"
 }

@@ -1,8 +1,9 @@
 import { isProgram } from '../engine/commands';
 import { TOOLBOX_BLOCKS } from '../blockly/types';
-import type { Game, Lesson, Level, LgrRow, Stage } from './types';
+import type { Game, Lesson, Level, LgrRow, RoleModels, Stage } from './types';
 import lgrJson from '../../content/lgr.json';
 import stagesJson from '../../content/stages.json';
+import roleModelsJson from '../../content/rolemodels.json';
 
 /**
  * Läser in allt innehåll från /content. Nya spel, nivåer och lektioner
@@ -46,6 +47,12 @@ function loadGames(): Game[] {
     if (!Array.isArray(g.cheers) || g.cheers.length === 0) fail(file, 'saknar "cheers"');
     return { ...g, levels };
   });
+}
+
+export const roleModels: RoleModels = roleModelsJson as RoleModels;
+
+export function getRoleModel(id: string | undefined) {
+  return id ? roleModels.people.find((p) => p.id === id) : undefined;
 }
 
 export const lgrRows: LgrRow[] = (lgrJson as { rows: LgrRow[] }).rows;

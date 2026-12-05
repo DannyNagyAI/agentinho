@@ -61,6 +61,10 @@ export const sound = {
     notes.forEach(([f, s, d]) => tone(f, s, d, { type: 'square', vol: 0.06 }));
     this.sparkle();
   },
+  /** Ett block klickar fast. */
+  snap() {
+    tone(660, 0, 0.06, { to: 990, vol: 0.06 });
+  },
   pop() {
     tone(880, 0, 0.08, { to: 1400, vol: 0.08 });
   },

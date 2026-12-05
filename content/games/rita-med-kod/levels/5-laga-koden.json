@@ -75,5 +75,6 @@
   "bonus": {
     "text": "Behövs alla block? Laga koden så att den bara har 3 block.",
     "maxBlocks": 3
-  }
+  },
+  "roleModel": "grace-hopper"
 }

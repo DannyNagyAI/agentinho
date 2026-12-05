@@ -10,10 +10,12 @@ import { run, type RunResult } from '../engine/interpreter';
 import { countBlocks, type Program } from '../engine/commands';
 import { toPython } from '../engine/python';
 import { confettiFrom, fireworks } from '../fun/confetti';
-import { SPEED_FACTOR, useSettings } from '../fun/settings';
+import { getSettings, SPEED_FACTOR, useSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
 import { load, loadProgress, save, saveProgress, type GameProgress } from '../lib/storage';
-import { navigate } from '../router';
+import { href, navigate } from '../router';
+import { getRoleModel } from '../content/loader';
+import { RoleAvatar } from '../pages/RoleModelsPage';
 import { BadgeMedal } from './BadgeMedal';
 import { FinishDialog } from './FinishDialog';
 import { GameShell, IntroOpenContext } from './GameShell';
@@ -178,10 +180,15 @@ function LevelView(props: LevelProps) {
   done.current = { wasCompleted, hadStar };
 
   const target = useMemo(() => run(level.target, level.start).segments, [level]);
+  const roleModel = getRoleModel(level.roleModel);
 
   useEffect(() => () => window.clearTimeout(saveTimer.current), []);
   useEffect(() => {
     if (feedback?.result.ok) nextButton.current?.focus({ preventScroll: true });
+    if (feedback?.newBadge) {
+      const t = window.setTimeout(flyMedalToDots, 900);
+      return () => window.clearTimeout(t);
+    }
   }, [feedback]);
 
   // Guidad start: bara på första nivån, första gången, när introduktionen är stängd.
@@ -356,6 +363,15 @@ function LevelView(props: LevelProps) {
                   </p>
                 )}
 
+                {feedback.result.ok && roleModel && (
+                  <a className="did-you-know" href={href(`/forebilder/${roleModel.id}`)}>
+                    <RoleAvatar person={roleModel} size={48} />
+                    <span>
+                      <small>Visste du?</small>
+                      {roleModel.name}: {roleModel.headline.charAt(0).toLowerCase() + roleModel.headline.slice(1)}. <strong>Läs mer →</strong>
+                    </span>
+                  </a>
+                )}
                 {feedback.result.ok && feedback.newBadge && level.badge && (
                   <div className="new-badge">
                     <BadgeMedal badge={level.badge} earned isNew size="large" star={feedback.bonusOk} />
@@ -459,4 +475,48 @@ function firstToolboxBlock(): Element | null {
     }
   }
   return best;
+}
+
+/** Det nya märket flyger upp till nivåns prick i huvudet – man ser var belöningen hamnar. */
+function flyMedalToDots() {
+  const from = document.querySelector('.new-badge .medal');
+  const dot = document.querySelector('.dot-button.current');
+  if (!from || !dot || !getSettings().effects) return;
+  let reduce = false;
+  try {
+    reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    /* ignorera */
+  }
+  const a = from.getBoundingClientRect();
+  const b = dot.getBoundingClientRect();
+  if (b.width === 0 || reduce || typeof (from as HTMLElement).animate !== 'function') {
+    dot.classList.add('got-it');
+    window.setTimeout(() => dot.classList.remove('got-it'), 800);
+    return;
+  }
+  const clone = from.cloneNode(true) as HTMLElement;
+  clone.setAttribute('aria-hidden', 'true');
+  Object.assign(clone.style, {
+    position: 'fixed', left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`,
+    margin: '0', zIndex: '60', pointerEvents: 'none',
+  });
+  document.body.appendChild(clone);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const anim = clone.animate(
+    [
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(0.8) rotate(-12deg)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.25) rotate(8deg)`, opacity: 0.6 },
+    ],
+    { duration: 850, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
+  );
+  anim.onfinish = () => {
+    clone.remove();
+    dot.classList.add('got-it');
+    sound.pop();
+    confettiFrom(dot, { count: 18, spread: 180, power: 320, stars: true, gold: true });
+    window.setTimeout(() => dot.classList.remove('got-it'), 800);
+  };
 }
