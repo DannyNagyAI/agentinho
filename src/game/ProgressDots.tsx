@@ -9,12 +9,12 @@ interface Props {
   /** Länk till fritt läge, som en extra prick efter nivåerna. */
   freeHref?: string;
   freeCurrent?: boolean;
-  /** Länk till Spiralverkstan. */
-  spiralHref?: string;
-  spiralCurrent?: boolean;
+  /** Länk till Vinkellabbet. */
+  labHref?: string;
+  labCurrent?: boolean;
 }
 
-export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect, freeHref, freeCurrent, spiralHref, spiralCurrent }: Props) {
+export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect, freeHref, freeCurrent, labHref, labCurrent }: Props) {
   return (
     <nav aria-label="Nivåer">
       <ol className="dots">
@@ -49,16 +49,16 @@ export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect,
             </a>
           </li>
         )}
-        {spiralHref && (
+        {labHref && (
           <li className="dot-free">
             <a
-              href={spiralHref}
-              className={`dot-button${spiralCurrent ? ' current' : ''}`}
-              aria-current={spiralCurrent ? 'page' : undefined}
-              aria-label="Spiralverkstan"
-              title="Spiralverkstan"
+              href={labHref}
+              className={`dot-button${labCurrent ? ' current' : ''}`}
+              aria-current={labCurrent ? 'page' : undefined}
+              aria-label="Vinkellabbet"
+              title="Vinkellabbet"
             >
-              <span className="dot palette" aria-hidden="true">🌀</span>
+              <span className="dot palette" aria-hidden="true">🧪</span>
             </a>
           </li>
         )}

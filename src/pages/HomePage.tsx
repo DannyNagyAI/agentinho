@@ -80,7 +80,7 @@ export function HomePage() {
                         />
                         <p className="card-links">
                           {g.freeDraw && <a href={href(`/spel/${g.id}/fritt`)}>🎨 {g.freeDraw.title}</a>}
-                          {g.spiral && <a href={href(`/spel/${g.id}/spiral`)}>🌀 {g.spiral.title}</a>}
+                          {g.angleLab && <a href={href(`/spel/${g.id}/vinkellabbet`)}>🧪 {g.angleLab.title}</a>}
                           <a href={href(`/spel/${g.id}/diplom`)}>📜 Mitt diplom</a>
                         </p>
                       </div>

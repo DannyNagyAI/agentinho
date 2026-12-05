@@ -1,3 +1,5 @@
+import { SpeakButton } from '../fun/SpeakButton';
+
 interface Props {
   hints: string[];
   shown: number;
@@ -13,7 +15,7 @@ export function HintPanel({ hints, shown, onShowNext, headingId = 'hints-title' 
         <ol className="hint-list">
           {hints.slice(0, shown).map((h, i) => (
             <li key={i}>
-              <span className="hint-number">Ledtråd {i + 1}</span> {h}
+              <span className="hint-number">Ledtråd {i + 1}</span> {h} <SpeakButton text={h} what={`ledtråd ${i + 1}`} />
             </li>
           ))}
         </ol>

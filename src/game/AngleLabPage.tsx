@@ -1,10 +1,11 @@
+import { SpeakButton } from '../fun/SpeakButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Game, SpiralPreset } from '../content/types';
+import type { Game, AngleLabPreset } from '../content/types';
 import type { BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { run, type RunResult } from '../engine/interpreter';
 import type { Program } from '../engine/commands';
 import { secretFound } from '../engine/secrets';
-import { closesAfter, normalizeSpiral, spiralProgram, spiralPython, SPIRAL_LIMITS, type SpiralSettings } from '../engine/spiral';
+import { closesAfter, normalizePattern, patternProgram, patternPython, PATTERN_LIMITS, type PatternSettings } from '../engine/pattern';
 import { confettiFrom, fireworks } from '../fun/confetti';
 import { SPEED_FACTOR, useSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
@@ -17,7 +18,7 @@ import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
 import { usePlayer } from './usePlayer';
 
-const SPIRAL_KEY = 'spiral';
+const LAB_KEY = 'vinkellabbet';
 const NO_TARGET: never[] = [];
 
 type NumKey = 'angle' | 'repeats' | 'length' | 'grow';
@@ -26,18 +27,18 @@ function fill(text: string, values: Record<string, string | number>): string {
   return text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''));
 }
 
-/** Spiralverkstan: reglage i stället för block – figuren ritas om medan man drar. */
-export function SpiralPage({ game }: { game: Game }) {
-  const sp = game.spiral!;
+/** Vinkellabbet: reglage i stället för block – figuren ritas om medan man drar. */
+export function AngleLabPage({ game }: { game: Game }) {
+  const lab = game.angleLab!;
   const settings = useSettings();
   const [progress, update] = useGameProgress(game.id);
   const stage = useRef<StageHandle>(null);
   const editor = useRef<BlocklyEditorHandle>(null); // ingen blockyta här
   const stageFrame = useRef<HTMLDivElement>(null);
   const boopButton = useRef<HTMLButtonElement>(null);
-  const [s, setS] = useState<SpiralSettings>(() => {
-    const saved = progress.programs[SPIRAL_KEY] as Partial<SpiralSettings> | undefined;
-    return normalizeSpiral(saved ?? { ...sp.presets[0], dir: 'right' });
+  const [s, setS] = useState<PatternSettings>(() => {
+    const saved = progress.programs[LAB_KEY] as Partial<PatternSettings> | undefined;
+    return normalizePattern(saved ?? { ...lab.presets[0], dir: 'right' });
   });
   const [status, setStatus] = useState('');
   const [secret, setSecret] = useState<Game['secrets'][number] | null>(null);
@@ -49,28 +50,28 @@ export function SpiralPage({ game }: { game: Game }) {
   found.current = progress.secrets;
 
   useEffect(() => {
-    document.title = `${sp.title} – ${game.title} – bygga.`;
+    document.title = `${lab.title} – ${game.title} – bygga.`;
     return () => window.clearTimeout(saveTimer.current);
-  }, [sp.title, game.title]);
+  }, [lab.title, game.title]);
 
-  const program = useMemo(() => spiralProgram(s), [s]);
+  const program = useMemo(() => patternProgram(s), [s]);
   // Flytta startpunkten så att hela figuren hamnar mitt på ritytan.
-  const fit = useMemo(() => centeredStart(program, game.stage_size, sp.start.heading), [program, game.stage_size, sp.start.heading]);
-  const start = useMemo(() => ({ x: fit.x, y: fit.y, heading: sp.start.heading }), [fit.x, fit.y, sp.start.heading]);
+  const fit = useMemo(() => centeredStart(program, game.stage_size, lab.start.heading), [program, game.stage_size, lab.start.heading]);
+  const start = useMemo(() => ({ x: fit.x, y: fit.y, heading: lab.start.heading }), [fit.x, fit.y, lab.start.heading]);
   const preview = useMemo(() => run(program, start).segments, [program, start]);
 
-  const change = (patch: Partial<SpiralSettings>) => {
-    const next = normalizeSpiral({ ...s, ...patch });
+  const change = (patch: Partial<PatternSettings>) => {
+    const next = normalizePattern({ ...s, ...patch });
     setS(next);
     setStatus('');
     setSecret(null);
     setDrawn(false);
     stage.current?.reset();
     window.clearTimeout(saveTimer.current);
-    saveTimer.current = window.setTimeout(() => update((p) => ({ ...p, programs: { ...p.programs, [SPIRAL_KEY]: next } })), 400);
+    saveTimer.current = window.setTimeout(() => update((p) => ({ ...p, programs: { ...p.programs, [LAB_KEY]: next } })), 400);
   };
 
-  const applyPreset = (p: SpiralPreset) => {
+  const applyPreset = (p: AngleLabPreset) => {
     sound.pop();
     change({ angle: p.angle, repeats: p.repeats, length: p.length, grow: p.grow, rainbow: p.rainbow });
   };
@@ -80,7 +81,7 @@ export function SpiralPage({ game }: { game: Game }) {
     const n = result.segments.length;
     setStatus(`Sigge ritade ${n} ${n === 1 ? 'linje' : 'linjer'}. Snyggt!`);
     // Hemliga märken räknas bara för egna figurer – inte för de färdiga knapparna.
-    const own = !sp.presets.some(
+    const own = !lab.presets.some(
       (p) => p.angle === s.angle && p.repeats === s.repeats && p.length === s.length && p.grow === s.grow && p.rainbow === s.rainbow,
     );
     const newSecret = own ? game.secrets.find((x) => !found.current.includes(x.id) && secretFound(x.rule, result)) : undefined;
@@ -114,29 +115,29 @@ export function SpiralPage({ game }: { game: Game }) {
   const { turns, laps } = closesAfter(s.angle);
   const insight =
     s.grow > 0
-      ? fill(sp.growing, { grow: s.grow })
-      : fill(sp.closes, {
+      ? fill(lab.growing, { grow: s.grow })
+      : fill(lab.closes, {
           angle: s.angle,
           turns,
           total: turns * s.angle,
-          laps: laps === 1 ? sp.lapsOne : fill(sp.lapsMany, { laps }),
+          laps: laps === 1 ? lab.lapsOne : fill(lab.lapsMany, { laps }),
         });
 
   const slider = (key: NumKey) => {
-    const [min, max] = SPIRAL_LIMITS[key];
-    const id = `spiral-${key}`;
+    const [min, max] = PATTERN_LIMITS[key];
+    const id = `lab-${key}`;
     const unit = key === 'angle' ? '°' : '';
     return (
-      <div className="spiral-field">
+      <div className="lab-field">
         <label htmlFor={id}>
-          {sp.labels[key]} <output htmlFor={id}>{s[key]}{unit}</output>
+          {lab.labels[key]} <output htmlFor={id}>{s[key]}{unit}</output>
         </label>
-        <div className="spiral-slider">
-          <button type="button" className="nudge" aria-label={`${sp.labels[key]} minus 1`} onClick={() => change({ [key]: s[key] - 1 })} disabled={s[key] <= min}>
+        <div className="lab-slider">
+          <button type="button" className="nudge" aria-label={`${lab.labels[key]} minus 1`} onClick={() => change({ [key]: s[key] - 1 })} disabled={s[key] <= min}>
             −
           </button>
           <input id={id} type="range" min={min} max={max} step={1} value={s[key]} onChange={(e) => change({ [key]: Number(e.target.value) })} />
-          <button type="button" className="nudge" aria-label={`${sp.labels[key]} plus 1`} onClick={() => change({ [key]: s[key] + 1 })} disabled={s[key] >= max}>
+          <button type="button" className="nudge" aria-label={`${lab.labels[key]} plus 1`} onClick={() => change({ [key]: s[key] + 1 })} disabled={s[key] >= max}>
             +
           </button>
         </div>
@@ -147,12 +148,14 @@ export function SpiralPage({ game }: { game: Game }) {
   return (
     <GameShell game={game} progress={progress} update={update} currentIndex={-2}>
       <div className="level">
-        <section className="task" aria-labelledby="spiral-title">
-          <p className="level-meta">Spiralverkstan</p>
-          <h1 id="spiral-title" tabIndex={-1}>
-            {sp.title} <span aria-hidden="true">🌀</span>
+        <section className="task" aria-labelledby="lab-title">
+          <p className="level-meta">Vinkellabbet</p>
+          <h1 id="lab-title" tabIndex={-1}>
+            {lab.title} <span aria-hidden="true">🧪</span>
           </h1>
-          <p className="task-text">{sp.task}</p>
+          <p className="task-text">
+            {lab.task} <SpeakButton text={lab.task} what="uppgiften" />
+          </p>
         </section>
         <div className="workarea">
           <div className="stage-col">
@@ -169,7 +172,7 @@ export function SpiralPage({ game }: { game: Game }) {
                 lights={progress.completed.length}
                 preview={drawn || player.running ? null : preview}
                 previewSolid
-                label={`Ritytan i Spiralverkstan: vinkel ${s.angle} grader, ${s.repeats} varv, längd ${s.length}, växer ${s.grow}. ${game.character.description}`}
+                label={`Ritytan i Vinkellabbet: vinkel ${s.angle} grader, ${s.repeats} varv, längd ${s.length}, växer ${s.grow}. ${game.character.description}`}
               />
             </div>
             <PlayControls
@@ -218,11 +221,11 @@ export function SpiralPage({ game }: { game: Game }) {
             </div>
           </div>
 
-          <div className="blocks-col spiral-col">
-            <fieldset className="spiral-panel" disabled={player.running}>
+          <div className="blocks-col lab-col">
+            <fieldset className="lab-panel" disabled={player.running}>
               <legend className="visually-hidden">Inställningar för figuren</legend>
               <div className="preset-row" role="group" aria-label="Färdiga figurer">
-                {sp.presets.map((p) => (
+                {lab.presets.map((p) => (
                   <button key={p.name} type="button" className="preset" onClick={() => applyPreset(p)}>
                     <span aria-hidden="true">{p.icon}</span> {p.name}
                   </button>
@@ -234,33 +237,33 @@ export function SpiralPage({ game }: { game: Game }) {
               {slider('length')}
               {slider('grow')}
 
-              <div className="spiral-options">
-                <div className="seg" role="radiogroup" aria-label={sp.labels.dir}>
-                  <span className="seg-label" aria-hidden="true">{sp.labels.dir}</span>
+              <div className="lab-options">
+                <div className="seg" role="radiogroup" aria-label={lab.labels.dir}>
+                  <span className="seg-label" aria-hidden="true">{lab.labels.dir}</span>
                   {(['right', 'left'] as const).map((d) => (
                     <button key={d} type="button" role="radio" aria-checked={s.dir === d} className="seg-option" onClick={() => change({ dir: d })}>
-                      {sp.labels[d]}
+                      {lab.labels[d]}
                     </button>
                   ))}
                 </div>
                 <button type="button" className={`seg-option rainbow${s.rainbow ? ' on' : ''}`} aria-pressed={s.rainbow} onClick={() => change({ rainbow: !s.rainbow })}>
-                  <span aria-hidden="true">🌈</span> {sp.labels.rainbow}
+                  <span aria-hidden="true">🌈</span> {lab.labels.rainbow}
                 </button>
               </div>
 
               <p className="insight">
                 <span aria-hidden="true">💡 </span>
-                {insight}
+                {insight} <SpeakButton text={insight} what="förklaringen" />
               </p>
 
-              <pre className="spiral-code" aria-label="Programmet som block">
-                {`upprepa ${s.repeats} gånger\n  ${s.rainbow ? 'byt färg\n  ' : ''}gå fram ${s.grow ? `${s.length} + varv · ${s.grow}` : s.length} steg\n  sväng ${sp.labels[s.dir]} ${s.angle}°`}
+              <pre className="lab-code" aria-label="Programmet som block">
+                {`upprepa ${s.repeats} gånger\n  ${s.rainbow ? 'byt färg\n  ' : ''}gå fram ${s.grow ? `${s.length} + varv · ${s.grow}` : s.length} steg\n  sväng ${lab.labels[s.dir]} ${s.angle}°`}
               </pre>
 
-              <details className="spiral-ideas">
+              <details className="lab-ideas">
                 <summary>Idéer att testa</summary>
                 <ul className="idea-list">
-                  {sp.ideas.map((idea, i) => (
+                  {lab.ideas.map((idea, i) => (
                     <li key={i}>{idea}</li>
                   ))}
                 </ul>
@@ -269,7 +272,7 @@ export function SpiralPage({ game }: { game: Game }) {
           </div>
         </div>
       </div>
-      <PythonDialog open={pythonOpen} code={spiralPython(s)} onClose={() => setPythonOpen(false)} />
+      <PythonDialog open={pythonOpen} code={patternPython(s)} onClose={() => setPythonOpen(false)} />
       <ImageDialog open={image !== null} url={image} onClose={() => setImage(null)} />
     </GameShell>
   );

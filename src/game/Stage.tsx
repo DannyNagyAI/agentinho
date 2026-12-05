@@ -23,6 +23,8 @@ export interface StageHandle {
   setMood(mood: Mood): void;
   /** Sigge hoppar, snurrar och strör stjärnor. */
   celebrate(big?: boolean): void;
+  /** Visar på ritytan var figuren skiljer sig från målet: saknas (orange, blinkar) och i onödan (rött). */
+  showDiff(missing: Segment[], extra: Segment[]): void;
   /** Bilden utan rutnät och mål, som PNG (data-URL). */
   snapshot(): string | null;
 }
@@ -43,7 +45,7 @@ interface Props {
   lights?: number;
   /** Förhandsvisning: vägen programmet kommer att rita, som en streckad skugga. */
   preview?: DrawnSegment[] | null;
-  /** Rita förhandsvisningen heldragen (Spiralverkstan) i stället för streckad. */
+  /** Rita förhandsvisningen heldragen (Vinkellabbet) i stället för streckad. */
   previewSolid?: boolean;
 }
 
@@ -81,6 +83,7 @@ const MOVE_SPEED = 260; // steg per sekund
 const TURN_SPEED = 540; // grader per sekund
 const MAX_TOTAL_MS = 8000; // långa program spelas upp snabbare
 const CELEBRATE_MS = 1400;
+const DIFF_PULSE_MS = 3200;
 const SPARKLE = ['#ffd23f', '#ffb703', '#ff8a3d', '#c2185b', '#6a5acd'];
 
 function prefersReducedMotion(): boolean {
@@ -155,6 +158,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
   const solidRef = useRef(previewSolid);
   solidRef.current = previewSolid;
   const arc = useRef<Arc | null>(null);
+  const diff = useRef<{ missing: Segment[]; extra: Segment[]; t0: number } | null>(null);
 
   const paint = useCallback(
     (now: number, opts: { clean?: boolean } = {}) => {
@@ -228,6 +232,37 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
         ctx.stroke();
       }
       if (opts.clean) return;
+
+      // Skillnad mot målet
+      const d = diff.current;
+      if (d) {
+        const age = now - d.t0;
+        const pulse = age < DIFF_PULSE_MS && !prefersReducedMotion() ? 0.55 + 0.45 * Math.sin(age / 160) : 1;
+        ctx.save();
+        ctx.lineWidth = 9;
+        ctx.globalAlpha = 0.85 * pulse;
+        ctx.strokeStyle = '#ff8a3d';
+        ctx.shadowColor = '#ffb703';
+        ctx.shadowBlur = 10;
+        for (const s of d.missing) {
+          ctx.beginPath();
+          ctx.moveTo(s.from.x, s.from.y);
+          ctx.lineTo(s.to.x, s.to.y);
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#d32f2f';
+        ctx.setLineDash([2, 7]);
+        for (const s of d.extra) {
+          ctx.beginPath();
+          ctx.moveTo(s.from.x, s.from.y);
+          ctx.lineTo(s.to.x, s.to.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       // Glitter
       const dt = Math.min(0.05, Math.max(0, (now - lastT.current) / 1000));
@@ -381,7 +416,8 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
       }
       paint(now);
       const animating = playback.current && !(playback.current.stepping && playback.current.vt >= playback.current.limit);
-      const busy = animating || particles.current.length > 0 || celebrateAt.current || now < blinkUntil.current;
+      const pulsing = diff.current !== null && now - diff.current.t0 < DIFF_PULSE_MS;
+      const busy = animating || pulsing || particles.current.length > 0 || celebrateAt.current || now < blinkUntil.current;
       raf.current = busy ? requestAnimationFrame(loop) : null;
       if (!busy && blinkUntil.current > 0) {
         blinkUntil.current = 0;
@@ -405,6 +441,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
 
   useImperativeHandle(ref, () => ({
     play(result, onDone, opts = {}) {
+      diff.current = null;
       segments.current = [];
       partial.current = null;
       arc.current = null;
@@ -452,6 +489,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
       paint(performance.now());
     },
     reset() {
+      diff.current = null;
       playback.current = null;
       arc.current = null;
       segments.current = [];
@@ -483,6 +521,10 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
           life: 1.1, max: 1.1, size: 3 + Math.random() * 4, color: SPARKLE[i % SPARKLE.length], star: true,
         });
       }
+      kick();
+    },
+    showDiff(missing, extra) {
+      diff.current = missing.length || extra.length ? { missing, extra, t0: performance.now() } : null;
       kick();
     },
     snapshot() {

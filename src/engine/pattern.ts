@@ -1,11 +1,11 @@
 import type { Program } from './commands';
 
 /**
- * Spiralverkstan: ett program byggt från reglage i stället för block.
+ * Vinkellabbet: ett program byggt från reglage i stället för block.
  * upprepa N gånger: gå fram (längd + i · ökning), sväng (vinkel).
  * Allt blir vanliga kommandon som spelas upp av samma tolk – ingen eval.
  */
-export interface SpiralSettings {
+export interface PatternSettings {
   /** Hur många grader Sigge svänger varje gång (1–180). */
   angle: number;
   /** Antal varv i loopen (1–360). */
@@ -19,7 +19,7 @@ export interface SpiralSettings {
   rainbow: boolean;
 }
 
-export const SPIRAL_LIMITS = {
+export const PATTERN_LIMITS = {
   angle: [1, 180],
   repeats: [1, 360],
   length: [2, 200],
@@ -34,19 +34,19 @@ function clamp(v: number, [lo, hi]: readonly [number, number]): number {
 }
 
 /** Rensar värden (t.ex. från sparad data) så att de ligger inom gränserna. */
-export function normalizeSpiral(s: Partial<SpiralSettings>): SpiralSettings {
+export function normalizePattern(s: Partial<PatternSettings>): PatternSettings {
   return {
-    angle: clamp(s.angle ?? 90, SPIRAL_LIMITS.angle),
-    repeats: clamp(s.repeats ?? 4, SPIRAL_LIMITS.repeats),
-    length: clamp(s.length ?? 100, SPIRAL_LIMITS.length),
-    grow: clamp(s.grow ?? 0, SPIRAL_LIMITS.grow),
+    angle: clamp(s.angle ?? 90, PATTERN_LIMITS.angle),
+    repeats: clamp(s.repeats ?? 4, PATTERN_LIMITS.repeats),
+    length: clamp(s.length ?? 100, PATTERN_LIMITS.length),
+    grow: clamp(s.grow ?? 0, PATTERN_LIMITS.grow),
     dir: s.dir === 'left' ? 'left' : 'right',
     rainbow: !!s.rainbow,
   };
 }
 
-export function spiralProgram(input: SpiralSettings): Program {
-  const s = normalizeSpiral(input);
+export function patternProgram(input: PatternSettings): Program {
+  const s = normalizePattern(input);
   const program: Program = [];
   for (let i = 0; i < s.repeats; i++) {
     if (s.rainbow) program.push({ op: 'color', color: RAINBOW[i % RAINBOW.length] });
@@ -57,8 +57,8 @@ export function spiralProgram(input: SpiralSettings): Program {
 }
 
 /** Samma program som Python med en riktig loop (bara för visning). */
-export function spiralPython(input: SpiralSettings): string {
-  const s = normalizeSpiral(input);
+export function patternPython(input: PatternSettings): string {
+  const s = normalizePattern(input);
   const step = s.grow === 0 ? `${s.length}` : `${s.length} + i * ${s.grow}`;
   const lines = ['from turtle import *', ''];
   if (s.rainbow) lines.push(`farger = [${RAINBOW.map((c) => `"${c}"`).join(', ')}]`, '');
@@ -77,7 +77,7 @@ function gcd(a: number, b: number): number {
  * turns · angle = laps · 360. Med lika långa sidor sluts figuren då.
  */
 export function closesAfter(angle: number): { turns: number; laps: number } {
-  const a = clamp(angle, SPIRAL_LIMITS.angle);
+  const a = clamp(angle, PATTERN_LIMITS.angle);
   const turns = 360 / gcd(a, 360);
   return { turns, laps: (turns * a) / 360 };
 }

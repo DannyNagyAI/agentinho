@@ -52,6 +52,8 @@ export interface Game {
   stage_size: { width: number; height: number };
   blockNames: Record<string, string>;
   feedback: Record<FeedbackCode, string>;
+  /** Förklaring till färgerna när ritytan visar skillnaden mot målet. */
+  diffLegend?: { missing: string; extra: string };
   cheers: string[];
   tryAgainTitles: string[];
   finish: { title: string; text: string };
@@ -62,10 +64,14 @@ export interface Game {
     toolbox: ToolboxBlock[];
     ideas: string[];
   };
-  spiral?: SpiralWorkshop;
+  angleLab?: AngleLab;
   hats: { id: string; name: string; unlockBadges: number }[];
   secrets: { id: string; name: string; icon: string; teaser: string; rule: SecretRule }[];
   intro: { title: string; text: string }[];
+  /** Kort hälsning första gången (ersätter introduktionen i tre steg). */
+  welcome?: { title: string; text: string; button: string };
+  /** Guidad start på nivå 1: pratbubblor som pekar ut blocket och Boop!. */
+  coach?: { block: string; boop: string };
   levels: Level[];
 }
 
@@ -86,7 +92,7 @@ export interface Lesson {
   rewards?: string;
 }
 
-export interface SpiralPreset {
+export interface AngleLabPreset {
   name: string;
   icon: string;
   angle: number;
@@ -96,8 +102,8 @@ export interface SpiralPreset {
   rainbow: boolean;
 }
 
-/** Spiralverkstan: reglage i stället för block. Texterna har platshållare som {angle}. */
-export interface SpiralWorkshop {
+/** Vinkellabbet: reglage i stället för block. Texterna har platshållare som {angle}. */
+export interface AngleLab {
   title: string;
   task: string;
   start: StartPosition;
@@ -106,6 +112,6 @@ export interface SpiralWorkshop {
   lapsOne: string;
   lapsMany: string;
   growing: string;
-  presets: SpiralPreset[];
+  presets: AngleLabPreset[];
   ideas: string[];
 }

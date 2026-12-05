@@ -8,7 +8,7 @@ import { getGame, getLesson } from './content/loader';
 
 // Spelet (med Blockly) laddas först när det behövs – lärarsidorna blir snabba.
 const GamePage = lazy(() => import('./game/GamePage').then((m) => ({ default: m.GamePage })));
-const SpiralPage = lazy(() => import('./game/SpiralPage').then((m) => ({ default: m.SpiralPage })));
+const AngleLabPage = lazy(() => import('./game/AngleLabPage').then((m) => ({ default: m.AngleLabPage })));
 const FreeDrawPage = lazy(() => import('./game/FreeDrawPage').then((m) => ({ default: m.FreeDrawPage })));
 
 export function App() {
@@ -42,9 +42,9 @@ export function App() {
       page = game?.freeDraw ? <FreeDrawPage key={game.id} game={game} /> : <NotFound />;
       break;
     }
-    case 'spiral': {
+    case 'angleLab': {
       const game = getGame(route.gameId);
-      page = game?.spiral ? <SpiralPage key={game.id} game={game} /> : <NotFound />;
+      page = game?.angleLab ? <AngleLabPage key={game.id} game={game} /> : <NotFound />;
       break;
     }
     case 'diploma': {

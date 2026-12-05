@@ -1,21 +1,23 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SpeakButton } from '../fun/SpeakButton';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game, Level } from '../content/types';
 import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
 import { bonusAchieved } from '../engine/bonus';
-import { check, type CheckResult } from '../engine/checker';
+import { check, uncoveredParts, type CheckResult } from '../engine/checker';
 import { run, type RunResult } from '../engine/interpreter';
-import type { Program } from '../engine/commands';
+import { countBlocks, type Program } from '../engine/commands';
 import { toPython } from '../engine/python';
 import { confettiFrom, fireworks } from '../fun/confetti';
 import { SPEED_FACTOR, useSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
-import { loadProgress, saveProgress, type GameProgress } from '../lib/storage';
+import { load, loadProgress, save, saveProgress, type GameProgress } from '../lib/storage';
 import { navigate } from '../router';
 import { BadgeMedal } from './BadgeMedal';
 import { FinishDialog } from './FinishDialog';
-import { GameShell } from './GameShell';
+import { GameShell, IntroOpenContext } from './GameShell';
+import { Coach } from './Coach';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PlayControls } from './PlayControls';
 import { usePlayer } from './usePlayer';
@@ -138,6 +140,8 @@ interface Feedback {
   newBadge?: boolean;
   bonusOk?: boolean;
   newStar?: boolean;
+  /** Förklaring till färgerna på ritytan. */
+  legend?: string;
 }
 
 function fill(text: string, game: Game, r: CheckResult): string {
@@ -180,13 +184,25 @@ function LevelView(props: LevelProps) {
     if (feedback?.result.ok) nextButton.current?.focus({ preventScroll: true });
   }, [feedback]);
 
+  // Guidad start: bara på första nivån, första gången, när introduktionen är stängd.
+  const introOpen = useContext(IntroOpenContext);
+  const coachKey = `coachDone.${game.id}`;
+  const [coachDone, setCoachDone] = useState(() => wasCompleted || index !== 0 || !game.coach || load<boolean>(coachKey, false));
+  const [blockCount, setBlockCount] = useState(() => countBlocks(stateToProgram(initialState)));
+  const endCoach = () => {
+    setCoachDone(true);
+    save(coachKey, true);
+  };
+
   const onChange = (s: WorkspaceState) => {
     state.current = s;
+    if (!coachDone) setBlockCount(countBlocks(stateToProgram(s)));
     window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => onSave(s), 400);
   };
 
   const finished = (result: RunResult, program: Program) => {
+    if (!coachDone) endCoach();
     const r = check(level.check, result, program, target);
     if (r.ok) {
       const bonusOk = !!level.bonus && bonusAchieved(level.bonus, program, r);
@@ -211,7 +227,23 @@ function LevelView(props: LevelProps) {
       stage.current?.setMood('thinking');
       sound.hmm();
       setFails((f) => f + 1);
-      setFeedback({ result: r, title: pick(game.tryAgainTitles, fails), text: fill(game.feedback[r.code], game, r) });
+      // Visa på ritytan var det skiljer sig – mycket tydligare än text, särskilt för yngre elever.
+      let legend = '';
+      if (level.check.mode === 'match' && (r.code === 'missing' || r.code === 'extra' || r.code === 'missingAndExtra')) {
+        const drawn = result.segments;
+        const missing = uncoveredParts(target, drawn);
+        const extra = uncoveredParts(drawn, target);
+        stage.current?.showDiff(missing, extra);
+        if (game.diffLegend) {
+          legend = [missing.length ? game.diffLegend.missing : '', extra.length ? game.diffLegend.extra : ''].filter(Boolean).join(' ');
+        }
+      }
+      setFeedback({
+        result: r,
+        title: pick(game.tryAgainTitles, fails),
+        text: fill(game.feedback[r.code], game, r),
+        legend,
+      });
     }
   };
 
@@ -259,7 +291,9 @@ function LevelView(props: LevelProps) {
             </span>
           )}
         </h1>
-        <p className="task-text">{level.task}</p>
+        <p className="task-text">
+          {level.task} <SpeakButton text={`${level.title}. ${level.task}`} what="uppgiften" />
+        </p>
         {wasCompleted && level.bonus && !feedback?.result.ok && (
           <p className={`bonus-note${hadStar ? ' got' : ''}`}>
             <span aria-hidden="true">{hadStar ? '★' : '☆'}</span>{' '}
@@ -311,8 +345,16 @@ function LevelView(props: LevelProps) {
                 <button type="button" className="sheet-close mobile-only" onClick={() => setFeedback(null)} aria-label="Stäng">
                   ✕
                 </button>
-                <p className="feedback-title">{feedback.title}</p>
+                <p className="feedback-title">
+                  {feedback.title}{' '}
+                  <SpeakButton text={`${feedback.title}. ${feedback.text} ${feedback.legend ?? ''}`} what="svaret" />
+                </p>
                 <p>{feedback.text}</p>
+                {feedback.legend && (
+                  <p className="diff-legend">
+                    <span className="swatch missing" aria-hidden="true" /> {feedback.legend}
+                  </p>
+                )}
 
                 {feedback.result.ok && feedback.newBadge && level.badge && (
                   <div className="new-badge">
@@ -375,6 +417,13 @@ function LevelView(props: LevelProps) {
         </div>
       </div>
 
+      {!coachDone && !introOpen && !running && game.coach && (
+        <Coach
+          target={blockCount === 0 ? firstToolboxBlock : () => boopButton.current}
+          text={blockCount === 0 ? game.coach.block : game.coach.boop}
+          onSkip={endCoach}
+        />
+      )}
       <PythonDialog open={pythonOpen} code={python} onClose={() => setPythonOpen(false)} />
       <Modal open={hintsOpen} onClose={() => setHintsOpen(false)} labelledBy="hints-modal-title" className="hints-modal">
         <HintPanel headingId="hints-modal-title" hints={level.hints} shown={hintsShown} onShowNext={() => setHintsShown((n) => n + 1)} />
@@ -394,4 +443,20 @@ function LevelView(props: LevelProps) {
       />
     </div>
   );
+}
+
+/** Översta blocket i blocklistan (DOM-ordningen ändras när block väljs, så vi sorterar på position). */
+function firstToolboxBlock(): Element | null {
+  const blocks = Array.from(document.querySelectorAll('.blocklyFlyout .blocklyDraggable'));
+  let best: Element | null = null;
+  let bestKey = Infinity;
+  for (const b of blocks) {
+    const r = b.getBoundingClientRect();
+    const key = r.top * 10000 + r.left;
+    if (r.width > 0 && key < bestKey) {
+      best = b;
+      bestKey = key;
+    }
+  }
+  return best;
 }

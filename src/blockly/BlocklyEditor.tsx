@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as Blockly from 'blockly/core';
 import { byggaTheme, defineBlocks, toolboxFor } from './blocks';
 import { BLOCK, type ToolboxBlock, type WorkspaceState } from './types';
@@ -28,6 +28,9 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
   const host = useRef<HTMLDivElement>(null);
   const wsRef = useRef<Blockly.WorkspaceSvg | null>(null);
   const lastHighlight = useRef<string | null>(null);
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+  const [locked, setLockedState] = useState(false);
 
   useImperativeHandle(ref, () => ({
     highlight(id) {
@@ -41,8 +44,9 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
         /* blocket kan ha tagits bort */
       }
     },
-    setLocked(locked) {
-      host.current?.classList.toggle('locked', locked);
+    setLocked(isLocked) {
+      host.current?.classList.toggle('locked', isLocked);
+      setLockedState(isLocked);
     },
   }));
   const onChangeRef = useRef(onChange);
@@ -68,12 +72,13 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
       toolboxPosition: narrow || phone ? 'end' : 'start',
       renderer: 'zelos',
       theme: byggaTheme(),
-      trashcan: true,
+      // På telefon: ingen soptunna (dra blocket tillbaka till listan för att ta bort det) – där sitter Ångra/Gör om.
+      trashcan: !phone,
       sounds: false,
       // Lokala filer – inga anrop till tredje part (Blockly hämtar annars från static.blockly.com).
       media: `${import.meta.env.BASE_URL}blockly-media/`,
       move: { scrollbars: true, drag: true, wheel: false },
-      zoom: { controls: true, wheel: false, startScale: phone ? 0.68 : 0.85, maxScale: 1.6, minScale: 0.5, scaleSpeed: 1.15 },
+      zoom: { controls: !phone, pinch: true, wheel: false, startScale: phone ? 0.68 : 0.85, maxScale: 1.6, minScale: 0.5, scaleSpeed: 1.15 },
       grid: { spacing: 24, length: 2, colour: '#e6e1d8', snap: false },
     });
 
@@ -88,6 +93,8 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
     ws.addChangeListener(Blockly.Events.disableOrphans);
     ws.addChangeListener((e: Blockly.Events.Abstract) => {
       if (e.isUiEvent) return;
+      setCanUndo(ws.getUndoStack().length > 0);
+      setCanRedo(ws.getRedoStack().length > 0);
       onChangeRef.current(Blockly.serialization.workspaces.save(ws) as WorkspaceState);
     });
 
@@ -116,7 +123,27 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div ref={host} className="blockly-host" role="region" aria-label={label} />;
+  const undo = (redo: boolean) => {
+    const ws = wsRef.current;
+    if (!ws || locked) return;
+    ws.undo(redo);
+    setCanUndo(ws.getUndoStack().length > 0);
+    setCanRedo(ws.getRedoStack().length > 0);
+  };
+
+  return (
+    <div className="editor-wrap">
+      <div className="editor-tools" role="toolbar" aria-label="Ändra programmet">
+        <button type="button" className="tool-button" onClick={() => undo(false)} disabled={!canUndo || locked} title="Ångra (Ctrl + Z)" aria-label="Ångra">
+          <span aria-hidden="true">↶</span> <span className="tool-text">Ångra</span>
+        </button>
+        <button type="button" className="tool-button" onClick={() => undo(true)} disabled={!canRedo || locked} title="Gör om (Ctrl + Y)" aria-label="Gör om">
+          <span aria-hidden="true">↷</span> <span className="tool-text">Gör om</span>
+        </button>
+      </div>
+      <div ref={host} className="blockly-host" role="region" aria-label={label} />
+    </div>
+  );
 });
 
 /** Lägger en kopia av `template` sist i kedjan under startblocket. */
@@ -130,7 +157,7 @@ function appendToProgram(ws: Blockly.WorkspaceSvg, template: Blockly.Block | nul
   if (!json) return;
   Blockly.Events.setGroup(true);
   try {
-    const block = Blockly.serialization.blocks.append(json, ws) as Blockly.BlockSvg;
+    const block = Blockly.serialization.blocks.append(json, ws, { recordUndo: true }) as Blockly.BlockSvg;
     if (last.nextConnection && block.previousConnection) last.nextConnection.connect(block.previousConnection);
     block.select();
     ws.scrollBoundsIntoView(block.getBoundingRectangle());

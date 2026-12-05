@@ -1,3 +1,4 @@
+import { SpeakButton } from '../fun/SpeakButton';
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../content/types';
 import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
@@ -149,7 +150,9 @@ export function FreeDrawPage({ game }: { game: Game }) {
           <h1 id="free-title" tabIndex={-1}>
             {free.title} <span aria-hidden="true">🎨</span>
           </h1>
-          <p className="task-text">{free.task}</p>
+          <p className="task-text">
+            {free.task} <SpeakButton text={free.task} what="uppgiften" />
+          </p>
         </section>
         <div className="workarea">
           <div className="stage-col">

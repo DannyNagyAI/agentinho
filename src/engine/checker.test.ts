@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Program } from './commands';
-import { check, checkRegularPolygon, compareShapes, mergeStraight, type CheckConfig } from './checker';
+import { check, checkRegularPolygon, compareShapes, mergeStraight, uncoveredParts, type CheckConfig } from './checker';
 import { run, type StartPosition } from './interpreter';
 
 const START: StartPosition = { x: 150, y: 300, heading: 0 };
@@ -179,5 +179,27 @@ describe('compareShapes', () => {
 
   it('ger 1 i saknat när inget ritats', () => {
     expect(compareShapes([], target).missing).toBe(1);
+  });
+});
+
+describe('uncoveredParts', () => {
+  const sq = [
+    { from: { x: 0, y: 0 }, to: { x: 100, y: 0 } },
+    { from: { x: 100, y: 0 }, to: { x: 100, y: 100 } },
+  ];
+  it('hittar sidan som saknas', () => {
+    const parts = uncoveredParts(sq, [sq[0]]);
+    expect(parts).toHaveLength(1);
+    expect(parts[0].from.x).toBeCloseTo(100);
+    expect(parts[0].to.y).toBeGreaterThan(90);
+  });
+  it('är tom när allt är ritat', () => {
+    expect(uncoveredParts(sq, sq)).toEqual([]);
+  });
+  it('hittar en halv sida', () => {
+    const half = [{ from: { x: 0, y: 0 }, to: { x: 50, y: 0 } }];
+    const parts = uncoveredParts([sq[0]], half);
+    expect(parts).toHaveLength(1);
+    expect(parts[0].from.x).toBeGreaterThan(50);
   });
 });

@@ -59,6 +59,36 @@ export function uncoveredFraction(a: Segment[], b: Segment[], tolerance = TOLERA
   return outside / pts.length;
 }
 
+/**
+ * Delarna av `a` som inte täcks av `b`, som sammanhängande bitar.
+ * Används för att visa på ritytan var figuren skiljer sig från målet.
+ * Mycket korta bitar (under `minLength`) hoppas över – de är bara avrundning.
+ */
+export function uncoveredParts(a: Segment[], b: Segment[], tolerance = TOLERANCE, minLength = 8): Segment[] {
+  const parts: Segment[] = [];
+  for (const s of a) {
+    if (segLength(s) === 0) continue;
+    const pts = samplePoints(s, SAMPLE_STEP);
+    let runStart: Point | null = null;
+    let last: Point | null = null;
+    const flush = () => {
+      if (runStart && last && dist(runStart, last) >= minLength) parts.push({ from: runStart, to: last });
+      runStart = null;
+    };
+    for (const p of pts) {
+      const covered = b.some((t) => distToSegment(p, t) <= tolerance);
+      if (!covered) {
+        if (!runStart) runStart = p;
+        last = p;
+      } else {
+        flush();
+      }
+    }
+    flush();
+  }
+  return parts;
+}
+
 export function compareShapes(drawn: Segment[], target: Segment[]) {
   return {
     missing: uncoveredFraction(target, drawn),

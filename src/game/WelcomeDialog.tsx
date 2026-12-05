@@ -1,3 +1,4 @@
+import { SpeakButton } from '../fun/SpeakButton';
 import { useState } from 'react';
 import type { Game } from '../content/types';
 import { Modal } from '../lib/Modal';
@@ -7,18 +8,39 @@ interface Props {
   open: boolean;
   game: Game;
   onClose: () => void;
+  /** Första besöket: visa bara den korta hälsningen. */
+  firstTime?: boolean;
 }
 
 /** Kort introduktion i tre steg. Visas första gången och via Hjälp-knappen. */
-export function WelcomeDialog({ open, game, onClose }: Props) {
+export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props) {
   const [i, setI] = useState(0);
-  const steps = game.intro;
-  const step = steps[i];
-  const last = i === steps.length - 1;
   const close = () => {
     setI(0);
     onClose();
   };
+  if (firstTime && game.welcome) {
+    const w = game.welcome;
+    return (
+      <Modal open={open} onClose={close} labelledBy="welcome-title" className="welcome">
+        <div className="welcome-art" aria-hidden="true">
+          <SiggeAvatar size={140} mood="happy" />
+        </div>
+        <h2 id="welcome-title">{w.title}</h2>
+        <p className="welcome-lead">
+          {w.text} <SpeakButton text={`${w.title} ${w.text}`} what="hälsningen" />
+        </p>
+        <div className="dialog-actions">
+          <button type="button" className="button primary big" onClick={close} autoFocus>
+            {w.button}
+          </button>
+        </div>
+      </Modal>
+    );
+  }
+  const steps = game.intro;
+  const step = steps[i];
+  const last = i === steps.length - 1;
 
   return (
     <Modal open={open} onClose={close} labelledBy="welcome-title" className="welcome">
@@ -40,7 +62,9 @@ export function WelcomeDialog({ open, game, onClose }: Props) {
       </div>
       <p className="welcome-count">Steg {i + 1} av {steps.length}</p>
       <h2 id="welcome-title">{step.title}</h2>
-      <p>{step.text}</p>
+      <p>
+        {step.text} <SpeakButton text={`${step.title} ${step.text}`} what="texten" />
+      </p>
       <div className="dialog-actions">
         {i > 0 && (
           <button type="button" className="button ghost" onClick={() => setI(i - 1)}>
