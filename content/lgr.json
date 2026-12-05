@@ -1,0 +1,19 @@
+{
+  "_kommentar": "Formuleringarna nedan ska VERIFIERAS ordagrant mot Skolverkets kursplan (Lgr22) innan lansering. Sätt då \"verified\": true. Hitta inte på egna formuleringar.",
+  "rows": [
+    {
+      "id": "ma-79-algoritmer-miljoer",
+      "subject": "Matematik",
+      "stage": "7-9",
+      "text": "Hur algoritmer kan skapas och användas vid programmering. Programmering i olika programmeringsmiljöer.",
+      "verified": false
+    },
+    {
+      "id": "ma-79-algoritmer-problemlosning",
+      "subject": "Matematik",
+      "stage": "7-9",
+      "text": "Hur algoritmer kan skapas, testas och förbättras vid programmering för matematisk problemlösning.",
+      "verified": false
+    }
+  ]
+}

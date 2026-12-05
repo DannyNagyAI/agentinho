@@ -1,0 +1,20 @@
+{
+  "id": "3-triangel",
+  "title": "Rita en liksidig triangel",
+  "concept": "Yttervinkel",
+  "task": "Rita den liksidiga triangeln. Varje sida är 140 steg. Vilken vinkel måste Dutt svänga i hörnen?",
+  "start": { "x": 150, "y": 320, "heading": 0 },
+  "target": [
+    { "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 140 }, { "op": "turn", "dir": "right", "deg": 120 }] }
+  ],
+  "targetLabel": null,
+  "startProgram": [],
+  "toolbox": ["forward", "turnRight", "turnLeft", "repeat"],
+  "check": { "mode": "match" },
+  "hints": [
+    "Vinklarna inuti en liksidig triangel är 60°. Prova att svänga 60 – vad händer?",
+    "Dutt svänger inte innervinkeln utan hur mycket riktningen ändras. Ställ dig upp och gå triangeln på golvet!",
+    "Under ett helt varv svänger Dutt 360°. Det fördelas på 3 hörn: 360 / 3 = 120. Upprepa 3 gånger: gå fram 140, sväng höger 120."
+  ],
+  "success": "Rätt! Dutt svänger yttervinkeln: 180° − 60° = 120°. Tre hörn gånger 120° blir ett helt varv, 360°."
+}

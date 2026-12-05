@@ -1,0 +1,84 @@
+# bygga.
+
+**Programmering som är kul, för svenska skolan.**
+
+Det här är en MVP. Elever i åk 7–9 lär sig programmering genom att bygga med block, och lärare får färdiga lektioner som täcker programmeringen i matematik (Lgr22). Läraren behöver ingen förberedelse och inga konton.
+
+- **Spel 1: Rita med kod.** Figuren Dutt ritar på en yta och styrs med block. Det finns fem nivåer: sekvens, loop, yttervinkel, att generalisera algoritmen och att laga kod.
+- **Lärarsidor.** `#/larare/rita-med-kod` är en lektion på 40 minuter med manus. `#/larare` är en Lgr-översikt som går att skriva ut som underlag till rektorn.
+
+## Integritet
+- Inga konton, ingen spårning, ingen analys och inga personuppgifter.
+- Framstegen sparas bara i elevens webbläsare (`localStorage`, nycklar som börjar på `bygga.v1.`).
+- Appen hämtar inget från tredje part. Typsnittet (Lexend) och Blocklys bilder ligger i bygget. `public/_headers` sätter en CSP som stoppar alla externa anrop.
+
+## Köra lokalt
+Kräver Node 20 eller senare (testat med Node 22).
+
+```bash
+npm install
+npm run dev        # utvecklingsserver på http://localhost:5173
+npm test           # testerna (kontroll, tolk, generatorer, innehåll)
+npm run build      # typkontroll och statiskt bygge i dist/
+npm run preview    # visa bygget lokalt på http://localhost:4173
+```
+
+## Publicera statiskt
+Bygget i `dist/` är helt statiskt. Appen använder hash-routing (`/#/larare`), så det behövs inga omskrivningsregler.
+
+**Netlify**
+1. Koppla repot under *Add new site → Import an existing project*.
+2. `netlify.toml` sätter redan byggkommandot (`npm ci && npm test && npm run build`) och mappen `dist`.
+3. Alternativ utan Git: kör `npm run build` och dra mappen `dist/` till Netlify Drop.
+
+**Cloudflare Pages**
+1. Välj *Workers & Pages → Create → Pages → Connect to Git*.
+2. Ställ in byggkommandot `npm run build`, utdatamappen `dist` och miljövariabeln `NODE_VERSION=22`.
+3. Alternativ utan Git: `npx wrangler pages deploy dist`.
+
+`public/_headers` följer med i bygget. Både Netlify och Cloudflare Pages läser den filen.
+
+## Hur det fungerar
+```
+Block (Blockly) ──► stateToProgram() ──► JSON-kommandon ──► run() ──► steg och linjer ──► animation på canvas
+                                              │                                │
+                                              └► toPython() (bara visning)     └► check() mot målfiguren
+```
+- **Ingen elevkod körs med `eval`.** `src/blockly/generator.ts` läser Blocklys JSON-tillstånd och gör om det till kommandon som `{ "op": "forward", "n": 100 }`. `src/engine/interpreter.ts` spelar upp kommandona. Tolken har ett tak på 5 000 steg så att en loop inte kan hänga sidan.
+- **Kontrollen** (`src/engine/checker.ts`) provtar de ritade linjerna och målets linjer med 3 enheters mellanrum. Sedan jämför den åt båda hållen: hur stor del av målet som saknas och hur stor del av det ritade som hamnar utanför, med 6 enheters tolerans. Ordning, ritriktning och linjer som ritas två gånger spelar ingen roll. Nivå 4 använder läget `regularPolygon`. Där kontrolleras att figuren är sluten, att sidorna är lika långa, att svängarna är lika stora och att figuren går exakt ett varv.
+- **Python-vyn** (`src/engine/python.ts`) visar samma program som `turtle`-kod och är skrivskyddad.
+
+### Filstruktur
+```
+content/               Allt innehåll som data (se content/README.md)
+  lgr.json             Lgr-rader, "verified": false
+  stages.json          Stadier (lägg till 1-3 och 4-6 här senare)
+  games/rita-med-kod/  game.json och levels/*.json
+  lessons/             Lärarlektioner
+src/
+  engine/              Kommandon, tolk, kontroll, Python – ren TypeScript och testad
+  blockly/             Blockdefinitioner (svenska), generator, editor
+  game/                Spelsidan: ritytan, Dutt, prickar, ledtrådar, Python-dialog
+  teacher/             Lgr-översikt och lektionssida
+  pages/               Startsida
+  lib/storage.ts       localStorage (allt i try/catch)
+public/
+  _headers             CSP och säkerhetshuvuden
+  blockly-media/       Blocklys bilder, lokalt (Apache-2.0, se LICENSE i mappen)
+```
+
+### Lägga till innehåll
+Nya nivåer, spel, lektioner och stadier läggs till som JSON i `content/` och kräver ingen kodändring. Se [content/README.md](content/README.md). Kör `npm test` efteråt. Testerna kontrollerar till exempel att varje nivås målfigur klarar sin egen kontroll och ryms i rutan.
+
+En ny *typ* av spel, till exempel micro:bit, behöver en egen spelkomponent. Innehållsstrukturen (`games/<id>/game.json`, `stage`, `lgr`, `lesson`) är gjord för att klara det.
+
+## Tillgänglighet
+- Typsnittet är Lexend, klickytor är minst 44 px, kontrasten följer WCAG AA (kontrollerat med axe) och fokusmarkeringen syns.
+- Layouten är densamma på varje nivå. Det finns ingen tidspress och inga minuspoäng.
+- Svaren efter Boop! läses upp för skärmläsare (`aria-live`). Om webbläsaren är inställd på *minskad rörelse* spelas animationen upp snabbare.
+- Blockly 13 har inbyggd tangentbordsstyrning. Tabba in i blocklistan eller arbetsytan och använd piltangenterna för att flytta mellan block. Enter väljer ett block och sätter in det, Esc avbryter.
+
+## Innan lansering
+- [ ] **Verifiera Lgr-raderna** i `content/lgr.json` ordagrant mot Skolverkets kursplan och sätt `"verified": true`.
+- [ ] Testa på riktiga Chromebooks och iPads som skolan använder, med pek, mus och tangentbord.
+- [ ] Låt en lärare och några elever prova lektionen.

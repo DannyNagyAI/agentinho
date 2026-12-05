@@ -1,0 +1,96 @@
+{
+  "id": "rita-med-kod",
+  "title": "Rita med kod",
+  "gameId": "rita-med-kod",
+  "stage": "7-9",
+  "subject": "Matematik",
+  "durationMinutes": 40,
+  "summary": "Eleverna styr figuren Dutt med block och ritar kvadrater, trianglar och månghörningar. De upptäcker att Dutt svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
+  "lgr": ["ma-79-algoritmer-miljoer", "ma-79-algoritmer-problemlosning"],
+  "preparation": [
+    "Ingen förberedelse behövs. Inga konton, ingen inloggning.",
+    "Eleverna öppnar sidan i webbläsaren på Chromebook, iPad eller dator och väljer ”Rita med kod”.",
+    "Visa gärna nivå 1 på projektorn under introduktionen."
+  ],
+  "goals": [
+    "Skapa en algoritm som en sekvens av steg.",
+    "Använda en loop (upprepa) för att göra en algoritm kortare.",
+    "Förstå varför figuren svänger yttervinkeln och att svängarna tillsammans blir 360°.",
+    "Generalisera: regelbunden n-hörning = upprepa n gånger, sväng 360/n.",
+    "Testa ett program, hitta felet och förbättra det."
+  ],
+  "plan": [
+    {
+      "minutes": 5,
+      "title": "Intro",
+      "description": "Visa nivå 1 på projektorn. Låt en elev ”vara Dutt” och gå en kvadrat på golvet medan klassen säger instruktionerna.",
+      "say": [
+        "Idag ska vi programmera. Ett program är en lista med instruktioner – en algoritm – som en dator följer exakt.",
+        "Det här är Dutt. Dutt kan bara göra det vi säger: gå fram, svänga och lyfta pennan.",
+        "Kan någon vara Dutt? Vi andra säger vad du ska göra för att gå en kvadrat. Hur långt? Åt vilket håll?",
+        "Ni jobbar i er egen takt. Om ni fastnar finns det ledtrådar. Det finns inga minuspoäng – testa så mycket ni vill."
+      ]
+    },
+    {
+      "minutes": 25,
+      "title": "Arbete",
+      "description": "Eleverna arbetar med nivå 1–5, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
+      "say": [
+        "Vad tror du händer när du trycker Boop!? Testa och se om du hade rätt.",
+        "Läs ditt program högt för din kompis. Gör Dutt det du säger?",
+        "Triangeln: hur mycket svänger du själv om du går runt hela figuren och kommer tillbaka?",
+        "Månghörningen: kvadraten var 4 och 90, triangeln var 3 och 120. Vad är mönstret?",
+        "Tryck på ”Visa som text”. Hittar du upprepa-blocket i Python-koden?"
+      ]
+    },
+    {
+      "minutes": 10,
+      "title": "Reflektion",
+      "description": "Samla klassen. Visa en elevs månghörning och skriv algoritmen på tavlan. Koppla till yttervinkel och vinkelsumma.",
+      "say": [
+        "Vilken vinkel svängde Dutt i triangeln? Varför blev det inte 60°?",
+        "Om figuren har n hörn – hur mycket ska Dutt svänga varje gång? Skriv det som en formel.",
+        "Hur hittade ni felet i nivå 5? Vad gjorde ni först?",
+        "Block och text: vad är likt och vad är olikt med Python-koden?",
+        "Var i vardagen finns algoritmer som upprepar samma steg?"
+      ]
+    }
+  ],
+  "commonMistakes": [
+    {
+      "problem": "Svänger 60° i triangeln (innervinkeln) och får en sexhörningsbit.",
+      "solution": "Låt eleven gå triangeln på golvet. Fråga: hur mycket vrider du dig i hörnet? Peka ut att svängen är 180° − 60° = 120°."
+    },
+    {
+      "problem": "Blocken ligger löst bredvid och blir gråa – inget händer.",
+      "solution": "Bara block som sitter fast under ”när jag trycker Boop!” körs. Dra blocket tills det klickar fast."
+    },
+    {
+      "problem": "Bara ”gå fram” ligger inuti ”upprepa”, svängen ligger utanför.",
+      "solution": "Fråga: vad ska hända varje gång? Både gå fram och sväng ska ligga inuti upprepa."
+    },
+    {
+      "problem": "Figuren hamnar åt fel håll (svänger vänster i stället för höger).",
+      "solution": "Jämför med den svaga målfiguren. Åt vilket håll går den första svängen?"
+    },
+    {
+      "problem": "Månghörningen blir för stor och går utanför rutan.",
+      "solution": "Fler hörn ger större figur. Gör sidorna kortare, t.ex. 40 steg för en åttahörning."
+    },
+    {
+      "problem": "360/n blir inte ett heltal (t.ex. n = 7).",
+      "solution": "Det går bra med decimaler, t.ex. 51.43. Prata om avrundning – är 51.4 tillräckligt nära?"
+    },
+    {
+      "problem": "”Penna upp” är kvar och Dutt ritar inget.",
+      "solution": "Lägg ”penna ner” före det som ska ritas, eller ta bort ”penna upp”."
+    }
+  ],
+  "whenDone": [
+    "Rita en stjärna: upprepa 5 gånger, gå fram 150, sväng höger 144. Varför blir det en stjärna?",
+    "Rita en ”cirkel”: upprepa 360 gånger, gå fram 1, sväng 1. Är det en riktig cirkel?",
+    "Rita två kvadrater bredvid varandra med ”penna upp” och ”penna ner” emellan.",
+    "Skriv algoritmen för en n-hörning på papper som Python-kod (titta på ”Visa som text”).",
+    "Hjälp en kompis – utan att ta över tangentbordet. Ställ en fråga i stället för att visa svaret."
+  ]
+}

@@ -1,0 +1,16 @@
+@media print {
+  @page { margin: 16mm; }
+  :root { background: #fff; font-size: 11pt; }
+  body { font-size: 11pt; }
+  .no-print, .skip-link, .button, .lesson-actions, .actions { display: none !important; }
+  .print-only { display: block !important; }
+  .page { max-width: none; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  .phase, .mistake, .say, .notice, tr { break-inside: avoid; }
+  .phase, .mistake, .lgr-table, .game-card { border-color: #999; }
+  .lgr-table thead th { background: #eee; }
+  .table-wrap { overflow: visible; }
+  .say { background: #fff; }
+  .print-meta { margin: 12px 0 20px; }
+  h2 { break-after: avoid; }
+}

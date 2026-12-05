@@ -1,0 +1,44 @@
+{
+  "id": "rita-med-kod",
+  "title": "Rita med kod",
+  "subject": "Matematik",
+  "stage": "7-9",
+  "tagline": "Styr Dutt med block och rita figurer. Hur mycket måste Dutt svänga?",
+  "lgr": ["ma-79-algoritmer-miljoer", "ma-79-algoritmer-problemlosning"],
+  "lesson": "rita-med-kod",
+  "character": {
+    "name": "Dutt",
+    "description": "Dutt är en liten rund figur med en penna. Dutt ritar en linje där den går."
+  },
+  "stage_size": { "width": 400, "height": 400 },
+  "levels": [
+    "1-kvadrat",
+    "2-kvadrat-upprepa",
+    "3-triangel",
+    "4-manghorning",
+    "5-laga-koden"
+  ],
+  "blockNames": {
+    "forward": "gå fram",
+    "turn": "sväng",
+    "repeat": "upprepa",
+    "penUp": "penna upp",
+    "penDown": "penna ner",
+    "color": "välj färg"
+  },
+  "feedback": {
+    "success": "Klart! Dutt ritade precis rätt.",
+    "empty": "Dutt har inte ritat något än. Sätt ett ”gå fram”-block under ”när jag trycker Boop!”.",
+    "tooLong": "Programmet blev väldigt långt, så Dutt stannade. Titta på talen i ”upprepa”-blocken.",
+    "missing": "Bra början! En del av figuren saknas fortfarande. Jämför med den svaga figuren i bakgrunden.",
+    "extra": "Någon linje hamnar utanför målet. Titta på var Dutt svänger och hur långt Dutt går.",
+    "missingAndExtra": "Dutt tog en annan väg än målet. Jämför med den svaga figuren: var börjar linjerna skilja sig åt? Titta på svängarna och hur långt Dutt går.",
+    "mustUse": "Figuren är rätt! Men den här gången ska du använda blocket ”{op}”. Kan du göra programmet kortare?",
+    "notConnected": "Linjerna hänger inte ihop. En månghörning ritas utan att lyfta pennan.",
+    "tooFewSides": "Dutt ritade {sides} sidor. En månghörning behöver fler.",
+    "notClosed": "Figuren blev inte sluten – Dutt kom inte tillbaka till starten. Hur många grader ska Dutt svänga varje gång?",
+    "unequalSides": "Sidorna är olika långa. I en regelbunden månghörning är alla sidor lika långa.",
+    "unequalTurns": "Dutt svänger olika mycket i hörnen. I en regelbunden månghörning är alla hörn likadana.",
+    "notOneLap": "Dutt svängde inte exakt ett varv totalt. Ett helt varv är 360 grader."
+  }
+}

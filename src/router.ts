@@ -1,0 +1,47 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * Enkel hash-routing (#/larare/rita-med-kod). Fungerar på alla statiska
+ * hostar utan omskrivningsregler.
+ */
+export function currentPath(): string {
+  const h = window.location.hash.replace(/^#/, '');
+  return h.startsWith('/') ? h : '/' + h;
+}
+
+export function href(path: string): string {
+  return '#' + path;
+}
+
+export function navigate(path: string): void {
+  window.location.hash = path;
+}
+
+export function usePath(): string {
+  const [path, setPath] = useState(currentPath);
+  useEffect(() => {
+    const on = () => setPath(currentPath());
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  return path;
+}
+
+export type Route =
+  | { name: 'home' }
+  | { name: 'game'; gameId: string; level?: number }
+  | { name: 'teacher' }
+  | { name: 'lesson'; lessonId: string }
+  | { name: 'notFound' };
+
+export function matchRoute(path: string): Route {
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  if (parts.length === 0) return { name: 'home' };
+  if (parts[0] === 'spel' && parts[1]) {
+    const level = parts[2] ? Number(parts[2]) : undefined;
+    return { name: 'game', gameId: parts[1], level: Number.isInteger(level) ? level : undefined };
+  }
+  if (parts[0] === 'larare' && parts.length === 1) return { name: 'teacher' };
+  if (parts[0] === 'larare' && parts[1]) return { name: 'lesson', lessonId: parts[1] };
+  return { name: 'notFound' };
+}
