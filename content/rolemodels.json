@@ -18,7 +18,7 @@
       "icon": "📜",
       "headline": "Skrev ett av världens första datorprogram",
       "story": "År 1843 skrev Ada en lista med steg som en maskin skulle kunna följa för att räkna ut en talföljd. Maskinen, Charles Babbages analytiska maskin, byggdes aldrig färdigt – men hennes steg räknas som ett av de första datorprogrammen. Hon förstod också att en sådan maskin skulle kunna arbeta med mer än tal, till exempel musik.",
-      "link": "Du gör samma sak på nivå 1: en algoritm är steg i rätt ordning.",
+      "link": "Du gör samma sak på nivå 2: en algoritm är steg i rätt ordning.",
       "concept": "Sekvens",
       "tags": [
         "Historia"

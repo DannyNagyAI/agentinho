@@ -32,7 +32,7 @@ export function GameHeader({ game, currentIndex, progress, onSelect, onHelp, onW
         labCurrent={currentIndex === -2}
       />
       <div className="header-tools">
-        <button type="button" className="toggle icon" onClick={onHelp} title="Hjälp: så funkar det">
+        <button type="button" className="toggle icon help-button" onClick={onHelp} title="Hjälp: så funkar det">
           <span aria-hidden="true">❓</span>
           <span className="visually-hidden">Hjälp</span>
         </button>

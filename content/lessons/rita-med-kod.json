@@ -13,7 +13,7 @@
   "preparation": [
     "Ingen förberedelse behövs. Inga konton, ingen inloggning.",
     "Eleverna öppnar sidan i webbläsaren på Chromebook, iPad eller dator och väljer ”Rita med kod”.",
-    "Visa gärna nivå 1 på projektorn under introduktionen.",
+    "Visa gärna nivå 1–2 på projektorn under introduktionen.",
     "Ljud är avstängt från början. Effekter som konfetti följer enhetens inställning för minskad rörelse och kan stängas av i spelet."
   ],
   "goals": [
@@ -27,7 +27,7 @@
     {
       "minutes": 5,
       "title": "Intro",
-      "description": "Visa nivå 1 på projektorn. Låt en elev ”vara Sigge” och gå en kvadrat på golvet medan klassen säger instruktionerna.",
+      "description": "Visa nivå 1 på projektorn – den klaras med en enda bit. Låt sedan en elev ”vara Sigge” och gå en kvadrat på golvet medan klassen säger instruktionerna.",
       "say": [
         "Idag ska vi programmera. Ett program är en lista med instruktioner – en algoritm – som en dator följer exakt.",
         "Det här är Sigge. Sigge kan bara göra det vi säger: gå fram, svänga och lyfta pennan.",
@@ -39,7 +39,7 @@
     {
       "minutes": 25,
       "title": "Arbete",
-      "description": "Eleverna arbetar med nivå 1–5, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
+      "description": "Eleverna arbetar med nivå 1–6, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
       "say": [
         "Vad tror du händer när du trycker på Kör? Testa och se om du hade rätt.",
         "Fastnat? Tryck ”Steg” och följ Sigge en bit i taget. Biten som körs lyser upp. Var blir det fel?",
@@ -56,7 +56,7 @@
       "say": [
         "Vilken vinkel svängde Sigge i triangeln? Varför blev det inte 60°?",
         "Om figuren har n hörn – hur mycket ska Sigge svänga varje gång? Skriv det som en formel.",
-        "Hur hittade ni felet i nivå 5? Vad gjorde ni först?",
+        "Hur hittade ni felet i nivå 6? Vad gjorde ni först?",
         "Pusselbitar och text: vad är likt och vad är olikt med Python-koden?",
         "Var i vardagen finns algoritmer som upprepar samma steg?"
       ]

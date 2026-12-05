@@ -39,7 +39,7 @@ describe('innehållet i /content', () => {
 
   for (const game of games) {
     describe(game.title, () => {
-      it('har fem nivåer', () => expect(game.levels).toHaveLength(5));
+      it('har sex nivåer', () => expect(game.levels).toHaveLength(6));
 
       for (const level of game.levels) {
         it(`${level.id}: målfiguren klarar sin egen kontroll och ryms i rutan`, () => {
@@ -57,7 +57,7 @@ describe('innehållet i /content', () => {
         });
       }
 
-      it('varje nivå har ett märke och en extrautmaning som går att klara', () => {
+      it('varje nivå har ett märke, och alla utom startnivån en extrautmaning som går att klara', () => {
         const rep = (n: number, f: number, dir: 'left' | 'right', deg: number): Program => [
           { op: 'repeat', n, body: [{ op: 'forward', n: f }, { op: 'turn', dir, deg }] },
         ];
@@ -70,6 +70,13 @@ describe('innehållet i /content', () => {
         };
         for (const level of game.levels) {
           expect(level.badge?.name, level.id).toBeTruthy();
+          if (level === game.levels[0]) {
+            // Startnivån: en enda bit räcker – snabb första vinst.
+            const r0 = run(level.target, level.start);
+            expect(check(level.check, r0, level.target, r0.segments).ok).toBe(true);
+            expect(level.target).toHaveLength(1);
+            continue;
+          }
           expect(level.bonus, level.id).toBeDefined();
           const p = solutions[level.id];
           const r = run(p, level.start);

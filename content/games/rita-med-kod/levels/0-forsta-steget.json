@@ -1,0 +1,35 @@
+{
+  "id": "0-forsta-steget",
+  "title": "Första steget",
+  "concept": "Instruktion",
+  "task": "Få Sigge att gå fram och rita linjen.",
+  "start": {
+    "x": 200,
+    "y": 260,
+    "heading": 0
+  },
+  "target": [
+    {
+      "op": "forward",
+      "n": 100
+    }
+  ],
+  "targetLabel": null,
+  "startProgram": [],
+  "toolbox": [
+    "forward"
+  ],
+  "check": {
+    "mode": "match"
+  },
+  "hints": [
+    "Tryck på den blå biten ”gå fram”.",
+    "Biten hamnar under 🏁-biten. Tryck sedan på Kör.",
+    "Programmet är bara en bit: gå fram 100. Tryck på Kör!"
+  ],
+  "success": "Du gav Sigge en instruktion och Sigge gjorde exakt det. Det är programmering!",
+  "badge": {
+    "name": "Första steget",
+    "icon": "👣"
+  }
+}

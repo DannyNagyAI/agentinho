@@ -21,6 +21,8 @@ export function FinishDialog({ open, game, completed, bonus, onClose }: Props) {
   }, [open]);
 
   const stars = bonus.length;
+  // Första nivån är en snabb startvinst utan extrautmaning.
+  const possible = game.levels.filter((l) => l.bonus).length;
   return (
     <dialog ref={ref} className="finish-dialog" aria-labelledby="finish-title" onClose={onClose}>
       <p className="finish-trophy" aria-hidden="true">🏆</p>
@@ -30,9 +32,9 @@ export function FinishDialog({ open, game, completed, bonus, onClose }: Props) {
         items={game.levels.map((l) => ({ id: l.id, badge: l.badge, earned: completed.includes(l.id), star: bonus.includes(l.id) }))}
       />
       <p className="muted">
-        {stars === game.levels.length
+        {stars >= possible
           ? `Alla ${stars} guldstjärnor! Du är en legend.`
-          : `Guldstjärnor: ${stars} av ${game.levels.length}. Extrautmaningarna finns kvar på varje nivå om du vill jaga fler.`}
+          : `Guldstjärnor: ${stars} av ${possible}. Extrautmaningarna finns kvar på varje nivå om du vill jaga fler.`}
       </p>
       <div className="dialog-actions">
         {game.freeDraw && (

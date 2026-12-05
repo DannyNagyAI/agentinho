@@ -150,6 +150,13 @@ interface Feedback {
   progress?: number;
 }
 
+/** Behöver eleven ändra något tal (inte bara standardvärdena 100, 90° och 4 varv)? */
+function needsNewValues(program: Program): boolean {
+  return program.some((c) =>
+    c.op === 'forward' ? c.n !== 100 : c.op === 'turn' ? c.deg !== 90 : c.op === 'repeat' ? c.n !== 4 || needsNewValues(c.body) : false,
+  );
+}
+
 const totalLength = (segs: Segment[]) => segs.reduce((sum, s) => sum + segLength(s), 0);
 
 function fill(text: string, game: Game, r: CheckResult): string {
@@ -477,7 +484,7 @@ function LevelView(props: LevelProps) {
             initialState={initialState}
             onChange={onChange}
             label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
-            valueHint={index > 0 || fails > 0}
+            valueHint={needsNewValues(level.target)}
           />
         </div>
       </div>

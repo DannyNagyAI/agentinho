@@ -1273,3 +1273,48 @@ html, body { overflow-x: hidden; }
   .puzzle-program .piece-row { min-height: 44px; }
   .puzzle-program .piece-value { min-height: 36px; }
 }
+
+/* ================= Tumlayout på telefon =================
+   Ritytan överst, programmet i mitten och en stor Kör-knapp längst ned – där tummen är.
+   Börja om och Ledtråd ligger som små knappar bredvid ritytan. */
+@media (max-width: 640px) {
+  .workarea { position: relative; gap: 6px; }
+  .stage-col, .play-controls { display: contents; }
+  .stage-frame {
+    order: 1; align-self: flex-start; justify-self: auto; margin: 0;
+    width: min(34dvh, 100vw - 96px); max-width: none; max-height: none;
+  }
+  .blocks-col { order: 2; }
+  .step-status { order: 3; margin: 0; text-align: center; }
+  .step-status:empty { display: none; }
+  .controls.main {
+    order: 4; flex-direction: row; gap: 8px; align-items: stretch;
+  }
+  .controls.main .button.boop { flex: 1; min-height: 60px; font-size: 1.4rem; border-radius: 999px; }
+  .controls.main .button.step {
+    flex: none; width: 72px; min-height: 60px; padding: 2px 4px; font-size: 0.8rem; line-height: 1.1;
+    border-radius: 999px; white-space: normal;
+  }
+  .controls.sub {
+    position: absolute; top: 0; right: 0; z-index: 4;
+    flex-direction: column; gap: 8px; align-items: stretch; width: 72px;
+  }
+  .controls.sub > .button { flex: none; width: 100%; min-height: 60px; }
+}
+@media (max-width: 640px) {
+  .stage-frame { width: min(30dvh, 100vw - 96px); }
+  .controls.main { margin-top: 4px; }
+}
+@media (max-width: 640px) {
+  .step-status { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.85rem; }
+  .step-count { display: inline-block; margin: 0; }
+}
+@media (max-width: 390px) {
+  .dot-button { width: 30px; }
+  .game-header { gap: 0; }
+}
+@media (max-width: 360px) {
+  /* iPhone SE: sex nivåprickar ska få plats – hjälpen finns även i Ledtråd */
+  .help-button { display: none !important; }
+  .dot-button { width: 32px; }
+}
