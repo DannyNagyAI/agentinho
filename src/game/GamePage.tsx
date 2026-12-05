@@ -65,7 +65,7 @@ export function GamePage({ game, levelNumber }: Props) {
   const level = game.levels[index];
 
   useEffect(() => {
-    document.title = `${level.title} – ${game.title} – bygga.`;
+    document.title = `${level.title} – ${game.title} – Sigge`;
     if (progress.current !== level.id) update((p) => ({ ...p, current: level.id }));
   }, [level.id, level.title, game.title, progress.current, update]);
 

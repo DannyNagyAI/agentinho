@@ -50,7 +50,7 @@ export function AngleLabPage({ game }: { game: Game }) {
   found.current = progress.secrets;
 
   useEffect(() => {
-    document.title = `${lab.title} – ${game.title} – bygga.`;
+    document.title = `${lab.title} – ${game.title} – Sigge`;
     return () => window.clearTimeout(saveTimer.current);
   }, [lab.title, game.title]);
 

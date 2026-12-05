@@ -12,7 +12,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   const game = getGame(lesson.gameId);
 
   useEffect(() => {
-    document.title = `${lesson.title} – lektion – bygga.`;
+    document.title = `${lesson.title} – lektion – Sigge`;
   }, [lesson.title]);
 
   let minute = 0;
@@ -23,10 +23,22 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
       <p className="level-meta">Lektion · {lesson.subject} · {lesson.durationMinutes} minuter</p>
       <h1 tabIndex={-1}>{lesson.title}</h1>
       <p className="lead">{lesson.summary}</p>
+      {lesson.board && (
+        <ol className="easy-steps no-print" aria-label="Så enkelt är det">
+          <li><strong>Tryck ”Visa på tavlan”</strong> och visa den på projektorn.</li>
+          <li><strong>Säg ”Kör igång!”</strong> – eleverna spelar i sin egen takt. Tavlan visar en timer.</li>
+          <li><strong>Avsluta med märkena</strong> – klicka på ett märke och låt eleverna räcka upp handen.</li>
+        </ol>
+      )}
 
       <div className="lesson-actions no-print">
+        {lesson.board && (
+          <a className="button primary big" href={href(`/larare/${lesson.id}/tavla`)}>
+            <span aria-hidden="true">▶</span> Visa på tavlan
+          </a>
+        )}
         {game && (
-          <a className="button primary" href={href(`/spel/${game.id}/1`)}>
+          <a className="button" href={href(`/spel/${game.id}/1`)}>
             Öppna spelet
           </a>
         )}

@@ -1,4 +1,4 @@
-# bygga.
+# Sigge
 
 **Programmering som är kul, för svenska skolan.**
 
@@ -8,6 +8,8 @@ Det här är en MVP. Elever i åk 7–9 lär sig programmering genom att lägga 
 - **Lära sig på riktigt.** Med knappen *Steg* körs programmet en bit i taget, och biten som körs lyser upp. En orange båge med gradtal visar hur mycket Sigge svänger, så att yttervinkeln syns. Farten kan sättas till 🐢, 🚶 eller 🚀. En introduktion i tre steg visas första gången. Ctrl/Cmd + Enter kör programmet.
 - **Belöningar.** Konfetti och en glad, hoppande Sigge när en nivå är klar. Ett märke per nivå (🧱 🔁 📐 🌀 🐞), frivilliga extrautmaningar som ger guldstjärnor, fyrverkeri och troféruta när alla nivåer är klara, ett diplom att skriva ut, hattar till Sigge som låses upp med märken, och ett fritt ritläge med fyra hemliga märken där bilden kan sparas som PNG.
 - **Vinkellabbet** (`#/spel/rita-med-kod/vinkellabbet`). Reglage för vinkel, antal varv, längd och tillväxt; figuren ritas om direkt och centreras. En ruta förklarar matten (t.ex. 5 · 144° = 720° = 2 hela varv). Programmet visas som pusselbitar och som Python.
+- **Tavelläget för läraren** (`#/larare/rita-med-kod/tavla`). Läraren visar det på projektorn och klickar sig fram i fyra steg: *Start* (tre steg för eleverna och knappen **▶ Kör igång!**), *Bygg* (stor timer som startar av sig själv och en ”Fastnat?”-ruta), *Prata* (reflektionsfrågorna en i taget) och *Märken* (läraren klickar på ett märke och klassen räcker upp handen, avsluta med fyrverkeri). ”Säg så här” visar lärarens manus när man vill. Piltangenterna och en presenterare fungerar. Texterna finns i `content/lessons/*.json` under `board`.
+- **Mina märken** (`#/spel/rita-med-kod/marken`, 🏅 i spelets huvud). Stora märken som eleven kan visa upp, med guldstjärnor, hemliga märken och diplomet.
 - **Pusselredigeraren (`src/puzzle`).** Stora bitar som släpps på plats. Tryck på en bit i lådan så hamnar den i det rosa hålet (”Nästa bit hamnar här”). En ny loop tar emot nästa bitar inuti sig. Talen ändras med snabbval (t.ex. 60, 72, 90, 120) eller −/+, så eleven behöver inte skriva. Bitar kan dras med handtaget ⠿, flyttas med ”Flytta upp/ner” (tangentbord) och tas bort med ✕ eller genom att dras till lådan. På mobilen är lådan en rad som man sveper i. Programmet sparas i samma format som tidigare, så gamla sparade program fungerar. Blockly finns kvar i `src/blockly` men används bara för formatet och laddas inte i appen.
 - **NPF-anpassat.** En sak i taget och alltid ett tydligt nästa steg (det rosa hålet). Korta meningar med konkreta tal, inga tidsgränser och inga minuspoäng. Uppläsning finns överallt, och ljud och effekter kan stängas av. Rörelser följer ”minska rörelse”. Humorn finns i Sigges repliker, inte i instruktionerna.
 - **Live-skugga i fritt läge.** Medan eleven bygger visar en streckad linje vad Sigge kommer att rita. (Inte på nivåerna – där ska eleven förutsäga först.)

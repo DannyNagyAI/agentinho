@@ -20,7 +20,7 @@ export function ImageDialog({ open, url, onClose }: Props) {
       </p>
       <div className="dialog-actions">
         {url && (
-          <a className="button" href={url} download="min-bild-bygga.png">
+          <a className="button" href={url} download="min-bild-sigge.png">
             Ladda ner
           </a>
         )}

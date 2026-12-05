@@ -17,7 +17,7 @@ function formatDate(iso: string): string {
 export function TeacherOverview() {
   const [done] = useState(loadLessonsDone);
   useEffect(() => {
-    document.title = 'Lgr-översikt – bygga. för lärare';
+    document.title = 'Lgr-översikt – Sigge för lärare';
   }, []);
 
   const today = new Date().toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -27,7 +27,7 @@ export function TeacherOverview() {
       <TeacherHeader />
       <h1 tabIndex={-1}>Programmering i matematik – översikt</h1>
       <p className="lead">
-        Alla Lgr-rader för programmering i matematik och vilka spel och lektioner i bygga. som täcker dem.
+        Alla Lgr-rader för programmering i matematik och vilka spel och lektioner i Sigge som täcker dem.
         ”Genomförd” bygger på vad du har kryssat i på lektionssidorna i den här webbläsaren.
       </p>
       <VerifyNotice />

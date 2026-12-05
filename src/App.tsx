@@ -11,6 +11,8 @@ import { getGame, getLesson } from './content/loader';
 // Spelet (med Blockly) laddas först när det behövs – lärarsidorna blir snabba.
 const GamePage = lazy(() => import('./game/GamePage').then((m) => ({ default: m.GamePage })));
 const AngleLabPage = lazy(() => import('./game/AngleLabPage').then((m) => ({ default: m.AngleLabPage })));
+const BoardPage = lazy(() => import('./teacher/BoardPage').then((m) => ({ default: m.BoardPage })));
+const MyBadgesPage = lazy(() => import('./game/MyBadgesPage').then((m) => ({ default: m.MyBadgesPage })));
 const FreeDrawPage = lazy(() => import('./game/FreeDrawPage').then((m) => ({ default: m.FreeDrawPage })));
 
 export function App() {
@@ -56,6 +58,16 @@ export function App() {
       page = game ? <DiplomaPage game={game} /> : <NotFound />;
       break;
     }
+    case 'badges': {
+      const game = getGame(route.gameId);
+      page = game ? <MyBadgesPage game={game} /> : <NotFound />;
+      break;
+    }
+    case 'board': {
+      const lesson = getLesson(route.lessonId);
+      page = lesson?.board ? <BoardPage lesson={lesson} /> : <NotFound />;
+      break;
+    }
     case 'roleModels':
       page = <RoleModelsPage personId={route.personId} />;
       break;
@@ -92,7 +104,7 @@ export function App() {
 
 function NotFound() {
   useEffect(() => {
-    document.title = 'Sidan finns inte – bygga.';
+    document.title = 'Sidan finns inte – Sigge';
   }, []);
   return (
     <div className="page narrow">

@@ -92,6 +92,17 @@ export interface Lesson {
   commonMistakes: { problem: string; solution: string }[];
   whenDone: string[];
   rewards?: string;
+  /** Tavelläget: det som visas för klassen på tavlan, steg för steg. */
+  board?: LessonBoard;
+}
+
+export interface LessonBoard {
+  start: { title: string; steps: string[]; button: string };
+  work: { title: string; stuck: string[]; levelsTitle: string; timeUp: string };
+  reflect: { title: string };
+  badges: { title: string; text: string; ask: string; after: string };
+  /** Vilken fas i planen varje bild hör till (för lärarens "Säg så här"). */
+  phases: { start: number; work: number; reflect: number };
 }
 
 export interface AngleLabPreset {

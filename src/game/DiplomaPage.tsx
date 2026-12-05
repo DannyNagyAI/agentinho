@@ -16,7 +16,7 @@ export function DiplomaPage({ game }: { game: Game }) {
   const today = new Date().toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' });
 
   useEffect(() => {
-    document.title = `Diplom – ${game.title} – bygga.`;
+    document.title = `Diplom – ${game.title} – Sigge`;
   }, [game.title]);
 
   return (
@@ -31,7 +31,7 @@ export function DiplomaPage({ game }: { game: Game }) {
       </header>
 
       <div className="diploma">
-        <p className="diploma-logo">bygga<span className="logo-dot">.</span></p>
+        <p className="diploma-logo">Sigge<span className="logo-dot">.</span></p>
         <h1 tabIndex={-1}>Diplom</h1>
         <p className="diploma-line">Det här intygar att</p>
         <p className="diploma-name"><span className="visually-hidden">Plats för ditt namn</span></p>

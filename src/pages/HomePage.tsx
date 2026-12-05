@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { games, roleModels, stages } from '../content/loader';
+import { games, lessons, roleModels, stages } from '../content/loader';
 import { RoleAvatar } from './RoleModelsPage';
 import { href } from '../router';
 import { loadProgress } from '../lib/storage';
@@ -10,7 +10,7 @@ import { HeroArt } from './HeroArt';
 
 export function HomePage() {
   useEffect(() => {
-    document.title = 'bygga. – programmering som är kul';
+    document.title = 'Sigge – programmering som är kul';
   }, []);
 
   return (
@@ -37,7 +37,7 @@ export function HomePage() {
                 Börja spela →
               </a>
             )}
-            <a className="button big" href={href('/larare')}>Jag är lärare</a>
+            <a className="button big" href={href(lessons[0] ? `/larare/${lessons[0].id}` : '/larare')}>Jag är lärare</a>
           </div>
           <ul className="hero-points">
             <li>Gratis lektioner för Lgr22</li>
@@ -109,7 +109,7 @@ export function HomePage() {
       </section>
 
       <footer className="site-footer">
-        <p>bygga. sparar inga personuppgifter. Framsteg sparas bara i den här webbläsaren.</p>
+        <p>Sigge sparar inga personuppgifter. Framsteg sparas bara i den här webbläsaren.</p>
       </footer>
     </div>
   );

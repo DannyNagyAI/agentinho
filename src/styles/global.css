@@ -83,6 +83,7 @@ main:focus { outline: none; }
 }
 .nav-list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .logo {
+  gap: 6px;
   display: inline-flex; align-items: center; min-height: var(--tap);
   font-weight: 700; font-size: 1.6rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em;
 }
@@ -996,3 +997,109 @@ html, body { overflow-x: hidden; }
   .piece-list > .piece, .piece-list > .slot.active { width: auto; min-width: 0; }
   .piece-main { flex: 1 1 auto; }
 }
+
+/* ---------- Tavelläget (lärare) ---------- */
+.board { min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); }
+.board-top { display: flex; align-items: center; gap: 16px; padding: 10px 24px; border-bottom: 2px solid var(--line); background: var(--card); flex-wrap: wrap; }
+.board-tabs { display: flex; gap: 6px; margin: 0 auto; }
+.board-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 4px 16px 4px 6px; border-radius: 999px;
+  border: 2px solid transparent; background: none; font: inherit; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+}
+.board-tab-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: var(--ink); font-size: 0.9rem; }
+.board-tab[aria-current='step'] { color: var(--ink); border-color: var(--ink); }
+.board-tab[aria-current='step'] .board-tab-n { background: var(--accent); color: #fff; }
+.board-top-tools { display: flex; gap: 6px; }
+.board-slide { flex: 1; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 56px); font-size: clamp(1.1rem, 2vw, 1.6rem); }
+.board-slide > div { width: min(1200px, 100%); animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.board h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.1; margin-bottom: 0.4em; }
+.board h2 { margin-top: 0; font-size: clamp(1.3rem, 2.4vw, 2rem); }
+.board-start { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 5vw, 64px); align-items: center; }
+.board-steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 1.2em; display: grid; gap: 0.5em; }
+.board-steps li { counter-increment: s; display: flex; gap: 0.6em; align-items: center; }
+.board-steps li::before {
+  content: counter(s); flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 0.85em;
+}
+.board-address { background: #fff3f8; color: var(--accent-dark); padding: 0 0.3em; border-radius: 8px; word-break: break-all; }
+.board-go { min-height: 72px; font-size: clamp(1.3rem, 2.4vw, 1.9rem); padding: 0.3em 1.4em; border-radius: 999px; box-shadow: 0 5px 0 var(--accent-dark); }
+.board-work { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
+.board-timer { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 0.6em; }
+.board-time { font-size: clamp(4rem, 11vw, 9rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.board-timer.up .board-time { color: var(--accent); }
+.board-timer-tools { display: flex; flex-direction: column; gap: 8px; }
+.board-banner { padding: 0.5em 0.9em; border-radius: var(--radius); background: var(--try-bg); border: 2px solid var(--try-line); font-weight: 600; }
+.board-banner.ok { background: var(--ok-bg); border-color: var(--ok); }
+.board-stuck, .board-levels { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 0.8em 1.1em; }
+.board-stuck ol { margin: 0; padding-left: 1.3em; display: grid; gap: 0.3em; }
+.board-levels ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5em; }
+.board-levels li { display: flex; gap: 0.6em; align-items: center; }
+.board-levels small { display: block; color: var(--ink-soft); font-size: 0.75em; }
+.board-level-icon { font-size: 1.6em; width: 1.5em; text-align: center; }
+.board-reflect { text-align: center; }
+.board-count { color: var(--accent-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8em; }
+.board-question { font-size: clamp(1.6rem, 3.6vw, 3rem); font-weight: 600; line-height: 1.25; max-width: 24em; margin: 0.3em auto 1em; animation: rise 0.4s both; }
+.board-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.board-badges { text-align: center; }
+.board-lead { font-size: 1.1em; }
+.board-medals { list-style: none; padding: 0; margin: 0.6em 0; display: flex; justify-content: center; gap: clamp(8px, 2vw, 28px); flex-wrap: wrap; }
+.board-medal { background: none; border: 3px solid transparent; border-radius: 24px; padding: 10px; cursor: pointer; font: inherit; transition: transform 0.15s; }
+.board-medal:hover { transform: translateY(-4px); }
+.board-medal[aria-pressed='true'] { border-color: var(--accent); background: #fff3f8; transform: scale(1.08); }
+.board-ask { font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 600; min-height: 1.5em; }
+.board-after { color: var(--ink-soft); }
+.board-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 24px; border-top: 2px solid var(--line); background: var(--card); }
+.board-bottom .button { min-height: 52px; font-size: 1.05rem; }
+.board-notes {
+  position: fixed; right: 24px; bottom: 84px; width: min(520px, calc(100vw - 48px)); max-height: 50vh; overflow: auto; z-index: 30;
+  background: var(--ink); color: #fff; border-radius: var(--radius); padding: 14px 18px; box-shadow: 0 16px 40px rgba(27, 27, 47, 0.35);
+}
+.board-notes ul { margin: 0; padding-left: 1.1em; display: grid; gap: 0.5em; }
+@media (max-width: 860px) {
+  .board-start, .board-work { grid-template-columns: 1fr; }
+  .board-start { justify-items: start; }
+  .board-tab { padding-right: 10px; }
+  .board-top { padding: 8px 12px; }
+}
+@media (max-width: 640px) {
+  .board-tab { font-size: 0; gap: 0; padding: 4px; }
+  .board-tab-n { font-size: 0.9rem; }
+  .board-top-tools .button:first-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .board-slide > div, .board-question { animation: none; } }
+
+/* Lärarsidan: tre steg */
+.easy-steps { counter-reset: e; list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.easy-steps li { counter-increment: e; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px 14px 60px; position: relative; }
+.easy-steps li::before {
+  content: counter(e); position: absolute; left: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center;
+}
+.easy-steps strong { display: block; }
+
+/* Mina märken */
+.badges-link { position: relative; text-decoration: none; }
+.badge-count {
+  position: absolute; top: 0; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; line-height: 1;
+}
+.my-badges-hero { display: flex; align-items: center; gap: 24px; margin: 12px 0 20px; flex-wrap: wrap; }
+.my-badges-hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
+.my-badges-count { font-size: 1.25rem; margin: 4px 0 0; }
+.my-badges-grid { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.my-badges-grid li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; text-align: center; animation: rise 0.45s both; }
+.my-badges-grid li.got { border-color: #e0b100; background: #fffaf0; }
+.my-badges-grid li.not { opacity: 0.6; }
+.my-badge-name { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .my-badges-grid li { animation: none; } }
+/* Tavelläget ska rymmas på en projektor (1280×720) utan att skrolla */
+.board-slide { padding-block: clamp(12px, 3vh, 40px); }
+.board-work h1, .board-badges h1, .board-reflect h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin-bottom: 0.25em; }
+.board-time { font-size: clamp(3.6rem, 9vw, 7.2rem); }
+.board-work { font-size: 0.92em; }
+.board-levels ol { gap: 0.25em; }
+.board-levels li strong { font-size: 0.95em; }
+.board-medals { margin: 0.3em 0; }
+.board-go { min-height: 64px; }
+.board-ask { margin: 0.2em 0 0.4em; }
+@media (max-height: 760px) { .board-slide { font-size: clamp(1rem, 1.7vw, 1.35rem); } }

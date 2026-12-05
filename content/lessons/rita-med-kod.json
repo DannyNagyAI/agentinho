@@ -106,5 +106,40 @@
     "Skriv algoritmen för en n-hörning på papper som Python-kod (titta på ”Visa som text”).",
     "Hjälp en kompis – utan att ta över tangentbordet. Ställ en fråga i stället för att visa svaret."
   ],
-  "rewards": "Varje klarad nivå ger ett märke och låser upp en hatt till Sigge i garderoben. Extrautmaningarna ger guldstjärnor, och i ”Rita fritt” finns fyra hemliga märken att upptäcka (t.ex. genom att rita en stjärna). Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom – namnet skrivs för hand och sparas inte."
+  "rewards": "Varje klarad nivå ger ett märke och låser upp en hatt till Sigge i garderoben. Extrautmaningarna ger guldstjärnor, och i ”Rita fritt” finns fyra hemliga märken att upptäcka (t.ex. genom att rita en stjärna). Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom – namnet skrivs för hand och sparas inte.",
+  "board": {
+    "start": {
+      "title": "Idag programmerar vi Sigge!",
+      "steps": [
+        "Öppna länken som läraren delar.",
+        "Tryck på ”Börja spela”.",
+        "Gör nivåerna i ordning – i din egen takt."
+      ],
+      "button": "Kör igång!"
+    },
+    "work": {
+      "title": "Kör! Bygg i din egen takt.",
+      "stuck": [
+        "Tryck ”Steg” och följ Sigge en bit i taget.",
+        "Ta en ledtråd 💡.",
+        "Fråga en kompis."
+      ],
+      "levelsTitle": "Nivåerna",
+      "timeUp": "Tiden är ute! Allt ni har gjort är sparat."
+    },
+    "reflect": {
+      "title": "Vad lärde vi oss?"
+    },
+    "badges": {
+      "title": "Visa era märken!",
+      "text": "Tryck på 🏅 uppe i spelet så ser du dina märken.",
+      "ask": "Räck upp handen om du har märket",
+      "after": "Klar med allt? Rita fritt 🎨 eller skriv ut ditt diplom."
+    },
+    "phases": {
+      "start": 0,
+      "work": 1,
+      "reflect": 2
+    }
+  }
 }

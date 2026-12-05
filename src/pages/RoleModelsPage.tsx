@@ -35,7 +35,7 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
   const openIndex = open ? people.indexOf(open) : -1;
 
   useEffect(() => {
-    document.title = open ? `${open.name} – ${roleModels.title} – bygga.` : `${roleModels.title} – bygga.`;
+    document.title = open ? `${open.name} – ${roleModels.title} – Sigge` : `${roleModels.title} – Sigge`;
   }, [open]);
 
   const show = (p: RoleModel) => {

@@ -36,6 +36,11 @@ export function GameHeader({ game, currentIndex, progress, onSelect, onHelp, onW
           <span aria-hidden="true">❓</span>
           <span className="visually-hidden">Hjälp</span>
         </button>
+        <a className="toggle icon badges-link" href={href(`/spel/${game.id}/marken`)} title="Mina märken">
+          <span aria-hidden="true">🏅</span>
+          <span className="visually-hidden">Mina märken</span>
+          {progress.completed.length > 0 && <span className="badge-count" aria-hidden="true">{progress.completed.length}</span>}
+        </a>
         <button type="button" className="toggle icon" onClick={onWardrobe} title="Sigges garderob">
           <span aria-hidden="true">👒</span>
           <span className="visually-hidden">Sigges garderob</span>

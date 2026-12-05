@@ -52,7 +52,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
   found.current = progress.secrets;
 
   useEffect(() => {
-    document.title = `${free.title} – ${game.title} – bygga.`;
+    document.title = `${free.title} – ${game.title} – Sigge`;
     return () => {
       window.clearTimeout(saveTimer.current);
       window.clearTimeout(previewTimer.current);
