@@ -73,7 +73,7 @@
     },
     {
       "problem": "Blocken ligger löst bredvid och blir gråa – inget händer.",
-      "solution": "Bara block som sitter fast under ”när jag trycker Boop!” körs. Dra blocket tills det klickar fast."
+      "solution": "Bara block som sitter fast under ”när jag trycker Boop!” körs. Dra blocket tills det klickar fast, eller tryck på blocket i listan så fästs det automatiskt."
     },
     {
       "problem": "Bara ”gå fram” ligger inuti ”upprepa”, svängen ligger utanför.",

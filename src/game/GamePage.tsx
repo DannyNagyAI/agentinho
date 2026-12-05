@@ -20,6 +20,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { PlayControls } from './PlayControls';
 import { usePlayer } from './usePlayer';
 import { HintPanel } from './HintPanel';
+import { Modal } from '../lib/Modal';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
 
@@ -154,6 +155,7 @@ function LevelView(props: LevelProps) {
   const nextButton = useRef<HTMLButtonElement>(null);
   const editor = useRef<BlocklyEditorHandle>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [hintsOpen, setHintsOpen] = useState(false);
   const [editorKey, setEditorKey] = useState(0);
   const [initialState, setInitialState] = useState<WorkspaceState>(() => savedState ?? programToState(level.startProgram));
   const state = useRef<WorkspaceState>(initialState);
@@ -294,11 +296,17 @@ function LevelView(props: LevelProps) {
             <button type="button" className="button ghost" onClick={() => setConfirmOpen(true)} disabled={running}>
               Börja om
             </button>
+            <button type="button" className="button mobile-only" onClick={() => setHintsOpen(true)}>
+              <span aria-hidden="true">💡</span> Ledtråd
+            </button>
           </PlayControls>
 
           <div className="feedback-region" aria-live="polite" role="status">
             {feedback && (
               <div className={`feedback ${feedback.result.ok ? 'ok' : 'try'}${settings.effects ? ' pop' : ''}`}>
+                <button type="button" className="sheet-close mobile-only" onClick={() => setFeedback(null)} aria-label="Stäng">
+                  ✕
+                </button>
                 <p className="feedback-title">{feedback.title}</p>
                 <p>{feedback.text}</p>
 
@@ -346,7 +354,9 @@ function LevelView(props: LevelProps) {
             )}
           </div>
 
-          <HintPanel hints={level.hints} shown={hintsShown} onShowNext={() => setHintsShown((n) => n + 1)} />
+          <div className="desktop-only">
+            <HintPanel hints={level.hints} shown={hintsShown} onShowNext={() => setHintsShown((n) => n + 1)} />
+          </div>
         </div>
 
         <div className="blocks-col">
@@ -356,12 +366,20 @@ function LevelView(props: LevelProps) {
             toolbox={level.toolbox}
             initialState={initialState}
             onChange={onChange}
-            label="Blockarbetsyta. Dra block från listan till vänster och fäst dem under startblocket."
+            label="Blockarbetsyta. Tryck på ett block i listan för att lägga det sist i programmet, eller dra det dit du vill."
           />
         </div>
       </div>
 
       <PythonDialog open={pythonOpen} code={python} onClose={() => setPythonOpen(false)} />
+      <Modal open={hintsOpen} onClose={() => setHintsOpen(false)} labelledBy="hints-modal-title" className="hints-modal">
+        <HintPanel headingId="hints-modal-title" hints={level.hints} shown={hintsShown} onShowNext={() => setHintsShown((n) => n + 1)} />
+        <div className="dialog-actions">
+          <button type="button" className="button primary" onClick={() => setHintsOpen(false)}>
+            Tillbaka till koden
+          </button>
+        </div>
+      </Modal>
       <ConfirmDialog
         open={confirmOpen}
         title="Börja om?"

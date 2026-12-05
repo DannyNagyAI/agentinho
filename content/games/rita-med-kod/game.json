@@ -171,7 +171,7 @@
     },
     {
       "title": "Bygg ett program med block",
-      "text": "Dra block från listan och fäst dem under ”när jag trycker Boop!”. Blocken körs uppifrån och ned, ett i taget. Löst liggande block blir gråa och körs inte."
+      "text": "Tryck på ett block i listan så hamnar det sist i programmet – eller dra det dit du vill under ”när jag trycker Boop!”. Blocken körs uppifrån och ned, ett i taget. Löst liggande block blir gråa och körs inte."
     },
     {
       "title": "Tryck Boop! och testa",

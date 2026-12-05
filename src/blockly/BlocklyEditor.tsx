@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import * as Blockly from 'blockly/core';
 import { byggaTheme, defineBlocks, toolboxFor } from './blocks';
-import type { ToolboxBlock, WorkspaceState } from './types';
+import { BLOCK, type ToolboxBlock, type WorkspaceState } from './types';
 
 interface Props {
   toolbox: ToolboxBlock[];
@@ -51,8 +51,21 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
   useEffect(() => {
     if (!host.current) return;
     defineBlocks();
+    // Smal blockyta (telefon, iPad på höjden): blocklistan längs nederkanten och mindre block,
+    // så att programmet får hela bredden.
+    const narrow = host.current.clientWidth > 0 && host.current.clientWidth < 560;
+    let phone = false;
+    try {
+      phone = window.matchMedia('(max-width: 640px)').matches;
+    } catch {
+      /* ignorera */
+    }
+    // Blockly gör rullningslisterna 25 px breda på pekskärmar – det äter upp en liten yta.
+    if (narrow || phone) Blockly.Scrollbar.scrollbarThickness = 10;
     const ws = Blockly.inject(host.current, {
       toolbox: toolboxFor(toolbox),
+      horizontalLayout: narrow || phone,
+      toolboxPosition: narrow || phone ? 'end' : 'start',
       renderer: 'zelos',
       theme: byggaTheme(),
       trashcan: true,
@@ -60,7 +73,7 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
       // Lokala filer – inga anrop till tredje part (Blockly hämtar annars från static.blockly.com).
       media: `${import.meta.env.BASE_URL}blockly-media/`,
       move: { scrollbars: true, drag: true, wheel: false },
-      zoom: { controls: true, wheel: false, startScale: 0.85, maxScale: 1.6, minScale: 0.5, scaleSpeed: 1.15 },
+      zoom: { controls: true, wheel: false, startScale: phone ? 0.68 : 0.85, maxScale: 1.6, minScale: 0.5, scaleSpeed: 1.15 },
       grid: { spacing: 24, length: 2, colour: '#e6e1d8', snap: false },
     });
 
@@ -78,6 +91,19 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
       onChangeRef.current(Blockly.serialization.workspaces.save(ws) as WorkspaceState);
     });
 
+    // Tryck på ett block i listan = fäst det sist i programmet. Mycket lättare än att dra på telefon och iPad.
+    const flyoutWs = ws.getFlyout()?.getWorkspace();
+    flyoutWs?.addChangeListener((e: Blockly.Events.Abstract) => {
+      if (e.type !== Blockly.Events.CLICK) return;
+      const id = (e as Blockly.Events.Click).blockId;
+      if (!id || host.current?.classList.contains('locked')) return;
+      try {
+        appendToProgram(ws, flyoutWs.getBlockById(id)?.getRootBlock() ?? null);
+      } catch {
+        /* om något går fel här kan eleven fortfarande dra blocket */
+      }
+    });
+
     const ro = new ResizeObserver(() => Blockly.svgResize(ws));
     ro.observe(host.current);
 
@@ -92,3 +118,23 @@ export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function Blo
 
   return <div ref={host} className="blockly-host" role="region" aria-label={label} />;
 });
+
+/** Lägger en kopia av `template` sist i kedjan under startblocket. */
+function appendToProgram(ws: Blockly.WorkspaceSvg, template: Blockly.Block | null) {
+  if (!template) return;
+  const start = ws.getTopBlocks(true).find((b) => b.type === BLOCK.start);
+  if (!start) return;
+  let last: Blockly.Block = start;
+  while (last.getNextBlock()) last = last.getNextBlock()!;
+  const json = Blockly.serialization.blocks.save(template, { addCoordinates: false, saveIds: false });
+  if (!json) return;
+  Blockly.Events.setGroup(true);
+  try {
+    const block = Blockly.serialization.blocks.append(json, ws) as Blockly.BlockSvg;
+    if (last.nextConnection && block.previousConnection) last.nextConnection.connect(block.previousConnection);
+    block.select();
+    ws.scrollBoundsIntoView(block.getBoundingRectangle());
+  } finally {
+    Blockly.Events.setGroup(false);
+  }
+}

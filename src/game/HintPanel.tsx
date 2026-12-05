@@ -2,12 +2,13 @@ interface Props {
   hints: string[];
   shown: number;
   onShowNext: () => void;
+  headingId?: string;
 }
 
-export function HintPanel({ hints, shown, onShowNext }: Props) {
+export function HintPanel({ hints, shown, onShowNext, headingId = 'hints-title' }: Props) {
   return (
-    <section className="hints" aria-labelledby="hints-title">
-      <h2 id="hints-title" className="small-heading">Ledtrådar</h2>
+    <section className="hints" aria-labelledby={headingId}>
+      <h2 id={headingId} className="small-heading">Ledtrådar</h2>
       {shown > 0 && (
         <ol className="hint-list">
           {hints.slice(0, shown).map((h, i) => (

@@ -17,6 +17,7 @@ import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
 import { BadgeMedal } from './BadgeMedal';
 import { usePlayer } from './usePlayer';
+import { Modal } from '../lib/Modal';
 
 const FREE_KEY = 'fritt';
 const NO_TARGET: never[] = [];
@@ -41,6 +42,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
   const [pythonOpen, setPythonOpen] = useState(false);
   const [python, setPython] = useState('');
   const [image, setImage] = useState<string | null>(null);
+  const [ideasOpen, setIdeasOpen] = useState(false);
   const found = useRef(progress.secrets);
   found.current = progress.secrets;
 
@@ -103,6 +105,34 @@ export function FreeDrawPage({ game }: { game: Game }) {
     setImage(url);
   };
 
+  const extras = (
+    <>
+            <section className="hints" >
+              <h2 className="small-heading">
+                Hemliga märken: {progress.secrets.length} av {game.secrets.length}
+              </h2>
+              <ul className="secret-list">
+                {game.secrets.map((s) => {
+                  const got = progress.secrets.includes(s.id);
+                  return (
+                    <li key={s.id} className={got ? 'got' : ''}>
+                      <span className="secret-icon" aria-hidden="true">{got ? s.icon : '?'}</span>
+                      <span>{got ? <strong>{s.name}</strong> : s.teaser}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
+            <section className="hints" >
+              <h2 className="small-heading">Idéer att testa</h2>
+              <ul className="idea-list">
+                {free.ideas.map((idea, i) => <li key={i}>{idea}</li>)}
+              </ul>
+            </section>
+    </>
+  );
+
   return (
     <GameShell game={game} progress={progress} update={update} currentIndex={-1}>
       <div className="level">
@@ -149,11 +179,17 @@ export function FreeDrawPage({ game }: { game: Game }) {
               >
                 Visa som text
               </button>
+              <button type="button" className="button mobile-only" onClick={() => setIdeasOpen(true)}>
+                <span aria-hidden="true">💡</span> Idéer
+              </button>
             </PlayControls>
 
             <div className="feedback-region" role="status" aria-live="polite">
               {secret ? (
                 <div className={`feedback ok secret${settings.effects ? ' pop' : ''}`}>
+                  <button type="button" className="sheet-close mobile-only" onClick={() => setSecret(null)} aria-label="Stäng">
+                    ✕
+                  </button>
                   <p className="feedback-title">Hemligt märke upptäckt!</p>
                   <div className="new-badge">
                     <BadgeMedal badge={secret} earned isNew size="large" />
@@ -167,29 +203,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
               )}
             </div>
 
-            <section className="hints" aria-labelledby="secrets-title">
-              <h2 id="secrets-title" className="small-heading">
-                Hemliga märken: {progress.secrets.length} av {game.secrets.length}
-              </h2>
-              <ul className="secret-list">
-                {game.secrets.map((s) => {
-                  const got = progress.secrets.includes(s.id);
-                  return (
-                    <li key={s.id} className={got ? 'got' : ''}>
-                      <span className="secret-icon" aria-hidden="true">{got ? s.icon : '?'}</span>
-                      <span>{got ? <strong>{s.name}</strong> : s.teaser}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-
-            <section className="hints" aria-labelledby="ideas-title">
-              <h2 id="ideas-title" className="small-heading">Idéer att testa</h2>
-              <ul className="idea-list">
-                {free.ideas.map((idea, i) => <li key={i}>{idea}</li>)}
-              </ul>
-            </section>
+            <div className="desktop-only extras">{extras}</div>
           </div>
           <div className="blocks-col">
             <BlocklyEditor
@@ -197,13 +211,22 @@ export function FreeDrawPage({ game }: { game: Game }) {
               toolbox={free.toolbox}
               initialState={initialState}
               onChange={onChange}
-              label="Blockarbetsyta. Dra block från listan till vänster och fäst dem under startblocket."
+              label="Blockarbetsyta. Tryck på ett block i listan för att lägga det sist i programmet, eller dra det dit du vill."
             />
           </div>
         </div>
       </div>
       <PythonDialog open={pythonOpen} code={python} onClose={() => setPythonOpen(false)} />
       <ImageDialog open={image !== null} url={image} onClose={() => setImage(null)} />
+      <Modal open={ideasOpen} onClose={() => setIdeasOpen(false)} labelledBy="ideas-modal-title" className="hints-modal">
+        <h2 id="ideas-modal-title" className="visually-hidden">Idéer och hemliga märken</h2>
+        {extras}
+        <div className="dialog-actions">
+          <button type="button" className="button primary" onClick={() => setIdeasOpen(false)}>
+            Tillbaka till koden
+          </button>
+        </div>
+      </Modal>
     </GameShell>
   );
 }
