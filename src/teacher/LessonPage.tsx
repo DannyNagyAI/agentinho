@@ -1,3 +1,4 @@
+import { SiteFooter } from '../pages/SiteChrome';
 import { useEffect, useState } from 'react';
 import type { Lesson } from '../content/types';
 import { getGame, getLgr } from '../content/loader';
@@ -137,6 +138,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         <h2 id="done-title">När eleven är klar</h2>
         <ul>{lesson.whenDone.map((w, i) => <li key={i}>{w}</li>)}</ul>
       </section>
+      <SiteFooter />
     </div>
   );
 }

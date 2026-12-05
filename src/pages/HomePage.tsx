@@ -3,9 +3,8 @@ import { games, lessons, roleModels, stages } from '../content/loader';
 import { RoleAvatar } from './RoleModelsPage';
 import { href } from '../router';
 import { loadProgress } from '../lib/storage';
-import { Logo } from './Logo';
 import { BadgeShelf } from '../game/BadgeMedal';
-import { FunToggles } from '../fun/FunToggles';
+import { SiteFooter, SiteHeader } from './SiteChrome';
 import { HeroArt } from './HeroArt';
 
 export function HomePage() {
@@ -15,14 +14,13 @@ export function HomePage() {
 
   return (
     <div className="page">
-      <header className="site-header">
-        <Logo />
-        <nav aria-label="Huvudmeny" className="home-nav">
-          <FunToggles />
-          <a className="button ghost" href={href('/forebilder')}>Förebilder</a>
-          <a className="button ghost" href={href('/larare')}>För lärare</a>
-        </nav>
-      </header>
+      <SiteHeader
+        compactOnPhone
+        links={[
+          { href: href('/forebilder'), label: 'Förebilder' },
+          { href: href(lessons[0] ? `/larare/${lessons[0].id}` : '/larare'), label: 'För lärare' },
+        ]}
+      />
 
       <section className="hero">
         <div className="hero-text">
@@ -108,9 +106,7 @@ export function HomePage() {
         </a>
       </section>
 
-      <footer className="site-footer">
-        <p>Sigge sparar inga personuppgifter. Framsteg sparas bara i den här webbläsaren.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

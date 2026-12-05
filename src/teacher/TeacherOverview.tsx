@@ -1,3 +1,4 @@
+import { SiteFooter } from '../pages/SiteChrome';
 import { useEffect, useState } from 'react';
 import { games, lessons, lgrRows, stages } from '../content/loader';
 import { loadLessonsDone } from '../lib/storage';
@@ -125,6 +126,7 @@ export function TeacherOverview() {
           ))}
         </ul>
       </section>
+      <SiteFooter />
     </div>
   );
 }

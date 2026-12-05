@@ -1,3 +1,4 @@
+import { SiteFooter } from '../pages/SiteChrome';
 import { useEffect } from 'react';
 import type { Game } from '../content/types';
 import { confetti } from '../fun/confetti';
@@ -87,6 +88,7 @@ export function MyBadgesPage({ game }: { game: Game }) {
           Fortsätt spela
         </a>
       </div>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,18 +1,20 @@
 import { lessons } from '../content/loader';
-import { href } from '../router';
-import { Logo } from '../pages/Logo';
+import { href, usePath } from '../router';
+import { SiteHeader } from '../pages/SiteChrome';
 
 export function TeacherHeader() {
+  const path = usePath();
+  const lesson = lessons[0] ? `/larare/${lessons[0].id}` : '/larare';
   return (
-    <header className="site-header no-print">
-      <Logo />
-      <nav aria-label="Lärarmeny">
-        <ul className="nav-list">
-          <li><a className="button ghost" href={href(lessons[0] ? `/larare/${lessons[0].id}` : '/larare')}>Lektionen</a></li>
-          <li><a className="button ghost" href={href('/larare')}>Lgr-översikt</a></li>
-          <li><a className="button ghost" href={href('/')}>Elevsidan</a></li>
-        </ul>
-      </nav>
-    </header>
+    <SiteHeader
+      className="no-print"
+      label="Lärarmeny"
+      settings={false}
+      links={[
+        { href: href(lesson), label: 'Lektionen', current: path === lesson },
+        { href: href('/larare'), label: 'Lgr-översikt', current: path === '/larare' },
+        { href: href('/'), label: 'Elevsidan' },
+      ]}
+    />
   );
 }

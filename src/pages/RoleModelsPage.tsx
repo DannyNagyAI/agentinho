@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { RoleModel } from '../content/types';
-import { games, roleModels } from '../content/loader';
-import { FunToggles } from '../fun/FunToggles';
+import { games, lessons, roleModels } from '../content/loader';
+import { SiteFooter, SiteHeader } from './SiteChrome';
 import { SpeakButton } from '../fun/SpeakButton';
 import { sound } from '../fun/sound';
 import { Modal } from '../lib/Modal';
 import { href, navigate } from '../router';
 import { SiggeAvatar } from '../game/SiggeAvatar';
-import { Logo } from './Logo';
 
 export function initials(name: string): string {
   const parts = name.replace(/-/g, ' ').split(/\s+/).filter(Boolean);
@@ -45,15 +44,13 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
 
   return (
     <div className="page role-page">
-      <header className="site-header">
-        <Logo />
-        <nav aria-label="Huvudmeny" className="home-nav">
-          <FunToggles />
-          <a className="button ghost" href={href('/larare')}>
-            För lärare
-          </a>
-        </nav>
-      </header>
+      <SiteHeader
+        compactOnPhone
+        links={[
+          { href: href('/forebilder'), label: 'Förebilder', current: true },
+          { href: href(lessons[0] ? `/larare/${lessons[0].id}` : '/larare'), label: 'För lärare' },
+        ]}
+      />
 
       <section className="role-hero">
         <p className="eyebrow">Inspiration</p>
@@ -128,6 +125,7 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
           </article>
         )}
       </Modal>
+      <SiteFooter />
     </div>
   );
 }
