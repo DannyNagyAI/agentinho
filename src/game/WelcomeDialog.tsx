@@ -28,7 +28,7 @@ export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props)
         </div>
         <h2 id="welcome-title">{w.title}</h2>
         <p className="welcome-lead">
-          {w.text} <SpeakButton text={`${w.title} ${w.text}`} what="hälsningen" />
+          {w.text} <SpeakButton text={`${w.title} ${w.text}`} what="hälsningen" primary />
         </p>
         <div className="dialog-actions">
           <button type="button" className="button primary big" onClick={close} autoFocus>
@@ -63,7 +63,7 @@ export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props)
       <p className="welcome-count">Steg {i + 1} av {steps.length}</p>
       <h2 id="welcome-title">{step.title}</h2>
       <p>
-        {step.text} <SpeakButton text={`${step.title} ${step.text}`} what="texten" />
+        {step.text} <SpeakButton text={`${step.title} ${step.text}`} what="texten" primary />
       </p>
       <div className="dialog-actions">
         {i > 0 && (

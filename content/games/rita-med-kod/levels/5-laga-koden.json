@@ -2,7 +2,7 @@
   "id": "5-laga-koden",
   "title": "Laga koden",
   "concept": "Testa och förbättra",
-  "task": "Programmet ska rita femhörningen men något är fel. Tryck på Kör, hitta felet och laga det.",
+  "task": "Något är fel i koden. Kör, hitta buggen och laga den!",
   "start": {
     "x": 160,
     "y": 320,
@@ -67,7 +67,7 @@
     "Sidorna är rätt långa och det är fem sidor. Titta på svängen. Hur mycket svänger Sigge under ett helt varv?",
     "360 / 5 = 72. Ändra ”sväng höger 60” till ”sväng höger 72”."
   ],
-  "success": "Du hittade felet och rättade det! Att testa, hitta fel och förbättra är precis vad programmerare gör hela tiden.",
+  "success": "Du hittade buggen! Testa, hitta fel, laga – så jobbar programmerare.",
   "badge": {
     "name": "Buggjägare",
     "icon": "🐞"

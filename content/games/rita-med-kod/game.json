@@ -35,22 +35,22 @@
   },
   "feedback": {
     "success": "Klart! Sigge ritade precis rätt.",
-    "empty": "Jag har inte ritat något än. Lägg en ”gå fram”-bit under ”när jag trycker på Kör”.",
-    "tooLong": "Programmet blev jättelångt, så jag stannade. Titta på talen i ”upprepa”-bitarna.",
-    "missing": "Bra början! En del av figuren saknas fortfarande. Jämför med den svaga figuren i bakgrunden.",
-    "extra": "Någon linje hamnar utanför målet. Titta på var Sigge svänger och hur långt Sigge går.",
-    "missingAndExtra": "Sigge tog en annan väg än målet. Jämför med den svaga figuren: var börjar linjerna skilja sig åt? Titta på svängarna och hur långt Sigge går.",
-    "mustUse": "Figuren är rätt! Men den här gången ska du använda biten ”{op}”. Kan du göra programmet kortare?",
-    "notConnected": "Linjerna hänger inte ihop. En månghörning ritas utan att lyfta pennan.",
-    "tooFewSides": "Sigge ritade {sides} sidor. En månghörning behöver fler.",
-    "notClosed": "Figuren blev inte sluten – Sigge kom inte tillbaka till starten. Hur många grader ska Sigge svänga varje gång?",
-    "unequalSides": "Sidorna är olika långa. I en regelbunden månghörning är alla sidor lika långa.",
-    "unequalTurns": "Sigge svänger olika mycket i hörnen. I en regelbunden månghörning är alla hörn likadana.",
-    "notOneLap": "Sigge svängde inte exakt ett varv totalt. Ett helt varv är 360 grader."
+    "empty": "Jag har inga bitar än. Tryck på en bit i lådan!",
+    "tooLong": "Oj, programmet tog aldrig slut! Kolla talen i ”upprepa”.",
+    "missing": "Fortsätt bygga – du är på god väg!",
+    "extra": "Jag ritade lite för mycket.",
+    "missingAndExtra": "Jag tog en annan väg. Kolla svängarna och talen.",
+    "mustUse": "Figuren är rätt! Men använd biten ”{op}” den här gången.",
+    "notConnected": "Linjerna hänger inte ihop. Rita utan att lyfta pennan.",
+    "tooFewSides": "Jag ritade {sides} sidor. Det behövs fler!",
+    "notClosed": "Jag kom inte tillbaka till starten. Hur mycket ska jag svänga?",
+    "unequalSides": "Sidorna är olika långa. Gör dem lika!",
+    "unequalTurns": "Jag svänger olika mycket i hörnen. Gör alla lika!",
+    "notOneLap": "Jag svängde inte exakt ett helt varv (360°)."
   },
   "diffLegend": {
-    "missing": "Det som blinkar orange saknas.",
-    "extra": "Det röda prickade ritade Sigge i onödan."
+    "missing": "Det orange saknas.",
+    "extra": "Det röda är för mycket."
   },
   "cheers": [
     "Snyggt!",

@@ -154,7 +154,7 @@ export function AngleLabPage({ game }: { game: Game }) {
             {lab.title} <span aria-hidden="true">🧪</span>
           </h1>
           <p className="task-text">
-            {lab.task} <SpeakButton text={lab.task} what="uppgiften" />
+            {lab.task} <SpeakButton text={lab.task} what="uppgiften" primary />
           </p>
         </section>
         <div className="workarea">

@@ -14,6 +14,8 @@ export interface FunSettings {
   sound: boolean;
   effects: boolean;
   speed: Speed;
+  /** Läs upp: Sigge läser själv upp svar och tips. Slås på första gången eleven trycker på 🔊. */
+  readAloud: boolean;
 }
 
 function reducedMotion(): boolean {
@@ -34,6 +36,7 @@ export function getSettings(): FunSettings {
       sound: typeof saved.sound === 'boolean' ? saved.sound : false,
       effects: typeof saved.effects === 'boolean' ? saved.effects : !reducedMotion(),
       speed: saved.speed === 'slow' || saved.speed === 'fast' ? saved.speed : 'normal',
+      readAloud: saved.readAloud === true,
     };
   }
   return current;

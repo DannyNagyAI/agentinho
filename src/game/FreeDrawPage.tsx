@@ -152,7 +152,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
             {free.title} <span aria-hidden="true">🎨</span>
           </h1>
           <p className="task-text">
-            {free.task} <SpeakButton text={free.task} what="uppgiften" />
+            {free.task} <SpeakButton text={free.task} what="uppgiften" primary />
           </p>
         </section>
         <div className="workarea">

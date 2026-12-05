@@ -1318,3 +1318,24 @@ html, body { overflow-x: hidden; }
   .help-button { display: none !important; }
   .dot-button { width: 32px; }
 }
+
+/* Ingen text som bryts mitt i en knapp */
+.home-nav .button, .header-tools .toggle, .header-link, .game-name { white-space: nowrap; }
+@media (max-width: 640px) {
+  .home-nav .button { font-size: 0.9rem; padding: 0.3em 0.55em; }
+}
+/* Mellanstora skärmar: inställningarna blir bara ikoner (namnet finns kvar för skärmläsare) */
+@media (max-width: 1320px) {
+  .header-tools .toggle-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .header-tools .fun-toggles .toggle { min-width: var(--tap); padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 1100px) {
+  .game-name { display: none; }
+}
+@media (max-width: 640px) {
+  .toggle .toggle-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}

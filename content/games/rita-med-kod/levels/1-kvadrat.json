@@ -56,7 +56,7 @@
     "Efter varje sida måste Sigge svänga i hörnet. Ett hörn i en kvadrat är en rät vinkel.",
     "Programmet är: gå fram 100, sväng höger 90 – fyra gånger efter varandra."
   ],
-  "success": "Du skrev en algoritm: en lista med steg i rätt ordning. Det kallas en sekvens.",
+  "success": "Steg i rätt ordning kallas en algoritm – en sekvens.",
   "badge": {
     "name": "Sekvensproffs",
     "icon": "🧱"

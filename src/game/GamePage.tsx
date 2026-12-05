@@ -329,7 +329,7 @@ function LevelView(props: LevelProps) {
           )}
         </h1>
         <p className="task-text">
-          {level.task} <SpeakButton text={`${level.title}. ${level.task}`} what="uppgiften" />
+          {level.task} <SpeakButton text={`${level.title}. ${level.task}`} what="uppgiften" primary auto />
         </p>
         {wasCompleted && level.bonus && !feedback?.result.ok && (
           <p className={`bonus-note${hadStar ? ' got' : ''}`}>
@@ -369,6 +369,7 @@ function LevelView(props: LevelProps) {
             boopButton={boopButton}
             onBoop={player.boop}
             onStep={player.step}
+            showStep={index >= 2}
           >
             <button type="button" className="button show-text" onClick={showPython}>
               Visa som text
@@ -389,7 +390,7 @@ function LevelView(props: LevelProps) {
                 </button>
                 <p className="feedback-title">
                   {feedback.title}{' '}
-                  <SpeakButton text={`${feedback.title}. ${feedback.text} ${feedback.legend ?? ''}`} what="svaret" />
+                  <SpeakButton text={`${feedback.title}${/[.!?]$/.test(feedback.title) ? '' : '.'} ${feedback.text} ${feedback.legend ?? ''}`} what="svaret" auto />
                 </p>
                 {feedback.progress !== undefined && (
                   <div className="progress-meter">

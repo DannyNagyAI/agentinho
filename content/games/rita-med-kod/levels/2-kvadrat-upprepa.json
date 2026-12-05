@@ -2,7 +2,7 @@
   "id": "2-kvadrat-upprepa",
   "title": "Kvadraten igen – med upprepa",
   "concept": "Loop",
-  "task": "Rita samma kvadrat – men med biten ”upprepa”. Lägg bitarna som ska upprepas inuti den.",
+  "task": "Rita kvadraten igen – men med ”upprepa”.",
   "start": {
     "x": 150,
     "y": 300,
@@ -40,11 +40,11 @@
     ]
   },
   "hints": [
-    "Titta på förra programmet. Vilka två block kom igen och igen?",
-    "Titta på förra programmet. Vilka två bitar kom igen och igen?",
+    "Vilka två bitar kom igen och igen på förra nivån?",
+    "Lägg ”upprepa” först. Lägg sedan ”gå fram” och ”sväng höger” inuti den.",
     "upprepa 4 gånger: gå fram 100, sväng höger 90."
   ],
-  "success": "Snyggt! Med ”upprepa” blir programmet kortare. Det kallas en loop.",
+  "success": "Kortare med ”upprepa”! Det kallas en loop.",
   "badge": {
     "name": "Loopmästare",
     "icon": "🔁"

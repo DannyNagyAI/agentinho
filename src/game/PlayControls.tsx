@@ -9,6 +9,8 @@ interface Props {
   boopButton: RefObject<HTMLButtonElement | null>;
   onBoop: () => void;
   onStep: () => void;
+  /** Steg-knappen visas först när programmen blir längre (loopar) – färre knappar i början. */
+  showStep?: boolean;
   children?: ReactNode;
 }
 
@@ -19,7 +21,7 @@ const SPEEDS: { id: Speed; label: string; icon: string }[] = [
 ];
 
 /** Knapparna under ritytan. Samma ordning och plats på varje nivå. */
-export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, onStep, children }: Props) {
+export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, onStep, showStep = true, children }: Props) {
   const settings = useSettings();
   const boopLabel = running ? (stepping ? 'Kör resten' : 'Stoppa') : 'Kör';
 
@@ -36,15 +38,17 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
         >
           <span className="boop-icon" aria-hidden="true">{running ? (stepping ? '⏩' : '■') : '▶'}</span> {boopLabel}
         </button>
-        <button
-          type="button"
-          className="button step"
-          onClick={onStep}
-          disabled={running && !stepping}
-          title="Kör en bit i taget"
-        >
-          <span aria-hidden="true">⏭</span> {running && stepping ? 'Nästa steg' : 'Steg'}
-        </button>
+        {showStep && (
+          <button
+            type="button"
+            className="button step"
+            onClick={onStep}
+            disabled={running && !stepping}
+            title="Kör en bit i taget"
+          >
+            <span aria-hidden="true">⏭</span> {running && stepping ? 'Nästa steg' : 'Steg'}
+          </button>
+        )}
       </div>
 
       <div className="controls sub">

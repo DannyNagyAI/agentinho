@@ -27,7 +27,7 @@
     "Biten hamnar under 🏁-biten. Tryck sedan på Kör.",
     "Programmet är bara en bit: gå fram 100. Tryck på Kör!"
   ],
-  "success": "Du gav Sigge en instruktion och Sigge gjorde exakt det. Det är programmering!",
+  "success": "Sigge gjorde exakt det du sa. Det är programmering!",
   "badge": {
     "name": "Första steget",
     "icon": "👣"

@@ -59,7 +59,7 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
         <p className="eyebrow">Inspiration</p>
         <h1 tabIndex={-1}>{roleModels.title}</h1>
         <p className="lead">
-          {roleModels.lead} <SpeakButton text={roleModels.lead} what="texten" />
+          {roleModels.lead} <SpeakButton text={roleModels.lead} what="texten" primary />
         </p>
       </section>
 
@@ -111,7 +111,7 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
             </div>
             <p className="role-headline big">{open.headline}</p>
             <p>
-              {open.story} <SpeakButton text={`${open.name}. ${open.headline}. ${open.story} ${open.link}`} what="berättelsen" />
+              {open.story} <SpeakButton text={`${open.name}. ${open.headline}. ${open.story} ${open.link}`} what="berättelsen" primary />
             </p>
             <p className="role-link">
               <span aria-hidden="true">🐢 </span>

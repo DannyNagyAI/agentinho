@@ -71,7 +71,7 @@ export function Coach({ target, text, onSkip }: Props) {
       >
         <p>
           <span aria-hidden="true">🐢 </span>
-          {text} <SpeakButton text={text} what="tipset" />
+          {text} <SpeakButton text={text} what="tipset" auto />
         </p>
         <button type="button" className="link-button" onClick={onSkip}>
           Jag klarar mig själv

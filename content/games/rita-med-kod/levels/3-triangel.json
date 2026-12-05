@@ -2,7 +2,7 @@
   "id": "3-triangel",
   "title": "Rita en liksidig triangel",
   "concept": "Yttervinkel",
-  "task": "Rita triangeln. Varje sida är 140 steg. Hur mycket ska Sigge svänga i hörnen?",
+  "task": "Rita triangeln. Sidorna är 140. Hur mycket ska Sigge svänga?",
   "start": {
     "x": 150,
     "y": 320,
@@ -41,7 +41,7 @@
     "Sigge svänger inte innervinkeln utan hur mycket riktningen ändras. Ställ dig upp och gå triangeln på golvet!",
     "Under ett helt varv svänger Sigge 360°. Det fördelas på 3 hörn: 360 / 3 = 120. Upprepa 3 gånger: gå fram 140, sväng höger 120."
   ],
-  "success": "Rätt! Sigge svänger yttervinkeln: 180° − 60° = 120°. Tre hörn gånger 120° blir ett helt varv, 360°.",
+  "success": "Sigge svänger 120°, inte 60°. 3 × 120° = 360°, ett helt varv.",
   "badge": {
     "name": "Vinkelvinnare",
     "icon": "📐"
