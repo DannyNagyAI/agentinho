@@ -3,6 +3,7 @@ import type { CheckConfig, FeedbackCode } from '../engine/checker';
 import type { StartPosition } from '../engine/interpreter';
 import type { ToolboxBlock } from '../blockly/types';
 import type { BonusConfig } from '../engine/bonus';
+import type { SecretRule } from '../engine/secrets';
 
 export interface Badge {
   name: string;
@@ -61,6 +62,9 @@ export interface Game {
     toolbox: ToolboxBlock[];
     ideas: string[];
   };
+  hats: { id: string; name: string; unlockBadges: number }[];
+  secrets: { id: string; name: string; icon: string; teaser: string; rule: SecretRule }[];
+  intro: { title: string; text: string }[];
   levels: Level[];
 }
 

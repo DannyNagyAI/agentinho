@@ -10,10 +10,12 @@ interface Props {
   currentIndex: number;
   progress: GameProgress;
   onSelect: (i: number) => void;
+  onHelp: () => void;
+  onWardrobe: () => void;
 }
 
-/** Samma huvud på varje nivå: logga, prickar, ljud/effekter, byt spel. */
-export function GameHeader({ game, currentIndex, progress, onSelect }: Props) {
+/** Samma huvud på varje nivå: logga, prickar, hjälp, garderob, ljud/effekter, byt spel. */
+export function GameHeader({ game, currentIndex, progress, onSelect, onHelp, onWardrobe }: Props) {
   return (
     <header className="game-header">
       <Logo />
@@ -24,8 +26,20 @@ export function GameHeader({ game, currentIndex, progress, onSelect }: Props) {
         completed={progress.completed}
         bonus={progress.bonus}
         onSelect={onSelect}
+        freeHref={game.freeDraw ? href(`/spel/${game.id}/fritt`) : undefined}
+        freeCurrent={currentIndex === -1}
       />
-      <FunToggles />
+      <div className="header-tools">
+        <button type="button" className="toggle icon" onClick={onHelp} title="Hjälp: så funkar det">
+          <span aria-hidden="true">❓</span>
+          <span className="visually-hidden">Hjälp</span>
+        </button>
+        <button type="button" className="toggle icon" onClick={onWardrobe} title="Dutts garderob">
+          <span aria-hidden="true">👒</span>
+          <span className="visually-hidden">Dutts garderob</span>
+        </button>
+        <FunToggles />
+      </div>
       <a className="button ghost header-link" href={href('/')}>Byt spel</a>
     </header>
   );

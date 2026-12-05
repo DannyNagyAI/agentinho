@@ -2,13 +2,17 @@
  * Elevens program som data. Blocken översätts till den här listan av
  * kommandon och appen spelar upp den – ingen elevkod körs någonsin med eval.
  */
-export type Command =
+export type Command = (
   | { op: 'forward'; n: number }
   | { op: 'turn'; dir: 'right' | 'left'; deg: number }
   | { op: 'repeat'; n: number; body: Command[] }
   | { op: 'penUp' }
   | { op: 'penDown' }
-  | { op: 'color'; color: string };
+  | { op: 'color'; color: string }
+) & {
+  /** Id för blocket som kommandot kom från – används för att lysa upp blocket under uppspelning. */
+  id?: string;
+};
 
 export type Program = Command[];
 

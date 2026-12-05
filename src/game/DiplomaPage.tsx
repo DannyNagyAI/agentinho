@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Game } from '../content/types';
 import { loadProgress } from '../lib/storage';
 import { href } from '../router';
+import { printPage } from '../lib/print';
 import { Logo } from '../pages/Logo';
 import { BadgeShelf } from './BadgeMedal';
 
@@ -54,7 +55,7 @@ export function DiplomaPage({ game }: { game: Game }) {
       </div>
 
       <div className="actions no-print">
-        <button type="button" className="button primary" onClick={() => window.print()}>
+        <button type="button" className="button primary" onClick={printPage}>
           Skriv ut diplomet
         </button>
         <p className="muted">Skriv ditt namn på linjen när du har skrivit ut. Namnet sparas inte någonstans.</p>

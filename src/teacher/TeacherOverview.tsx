@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { games, lessons, lgrRows, stages } from '../content/loader';
 import { loadLessonsDone } from '../lib/storage';
 import { href } from '../router';
+import { printPage } from '../lib/print';
 import { TeacherHeader } from './TeacherNav';
 import { VerifyNotice } from './LgrBadge';
 
@@ -32,7 +33,7 @@ export function TeacherOverview() {
       <VerifyNotice />
 
       <div className="no-print actions">
-        <button type="button" className="button primary" onClick={() => window.print()}>
+        <button type="button" className="button primary" onClick={printPage}>
           Skriv ut underlag
         </button>
       </div>

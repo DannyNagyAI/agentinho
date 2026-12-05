@@ -1,28 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../content/types';
-import { BlocklyEditor } from '../blockly/BlocklyEditor';
+import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
-import { run } from '../engine/interpreter';
+import type { RunResult } from '../engine/interpreter';
+import { secretFound } from '../engine/secrets';
 import { toPython } from '../engine/python';
-import { confettiFrom } from '../fun/confetti';
-import { useSettings } from '../fun/settings';
+import { confettiFrom, fireworks } from '../fun/confetti';
+import { SPEED_FACTOR, useSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
-import { navigate } from '../router';
-import { bounce, useGameProgress } from './GamePage';
-import { GameHeader } from './GameHeader';
+import { useGameProgress } from './GamePage';
+import { GameShell } from './GameShell';
+import { ImageDialog } from './ImageDialog';
+import { PlayControls } from './PlayControls';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
+import { BadgeMedal } from './BadgeMedal';
+import { usePlayer } from './usePlayer';
 
 const FREE_KEY = 'fritt';
 const NO_TARGET: never[] = [];
 
-/** Fritt läge: inget facit, bara att bygga och rita. Bilden kan sparas som PNG. */
+/** Fritt läge: inget facit, bara att bygga och rita. Här finns också hemliga märken. */
 export function FreeDrawPage({ game }: { game: Game }) {
   const free = game.freeDraw!;
   const settings = useSettings();
   const [progress, update] = useGameProgress(game.id);
   const stage = useRef<StageHandle>(null);
+  const editor = useRef<BlocklyEditorHandle>(null);
   const stageFrame = useRef<HTMLDivElement>(null);
   const boopButton = useRef<HTMLButtonElement>(null);
   const [initialState] = useState<WorkspaceState>(
@@ -30,11 +35,14 @@ export function FreeDrawPage({ game }: { game: Game }) {
   );
   const state = useRef<WorkspaceState>(initialState);
   const saveTimer = useRef<number | undefined>(undefined);
-  const [running, setRunning] = useState(false);
   const [drawn, setDrawn] = useState(0);
   const [status, setStatus] = useState('');
+  const [secret, setSecret] = useState<Game['secrets'][number] | null>(null);
   const [pythonOpen, setPythonOpen] = useState(false);
   const [python, setPython] = useState('');
+  const [image, setImage] = useState<string | null>(null);
+  const found = useRef(progress.secrets);
+  found.current = progress.secrets;
 
   useEffect(() => {
     document.title = `${free.title} – ${game.title} – bygga.`;
@@ -47,54 +55,62 @@ export function FreeDrawPage({ game }: { game: Game }) {
     saveTimer.current = window.setTimeout(() => update((p) => ({ ...p, programs: { ...p.programs, [FREE_KEY]: s } })), 400);
   };
 
-  const boop = () => {
-    if (running) {
-      stage.current?.stop();
-      setRunning(false);
+  const finished = (result: RunResult) => {
+    setDrawn(result.segments.length);
+    if (result.truncated) {
+      setStatus('Programmet blev väldigt långt, så Dutt stannade. Prova färre upprepningar.');
+      stage.current?.setMood('thinking');
       return;
     }
-    sound.boop();
-    bounce(boopButton.current, settings.effects);
-    const result = run(stateToProgram(state.current), free.start);
-    setRunning(true);
-    setStatus('');
-    stage.current?.play(result, () => {
-      setRunning(false);
-      setDrawn(result.segments.length);
-      if (result.truncated) {
-        setStatus('Programmet blev väldigt långt, så Dutt stannade. Prova färre upprepningar.');
-        stage.current?.setMood('thinking');
-      } else if (result.segments.length > 0) {
-        setStatus(`Dutt ritade ${result.segments.length} ${result.segments.length === 1 ? 'linje' : 'linjer'}. Snyggt!`);
-        stage.current?.celebrate(result.segments.length > 20);
-        confettiFrom(stageFrame.current, { count: 50 });
-        sound.success();
-      } else {
-        setStatus('Dutt ritade inget den här gången. Lägg till ”gå fram”.');
-      }
-    });
+    if (result.segments.length === 0) {
+      setStatus('Dutt ritade inget den här gången. Lägg till ”gå fram”.');
+      return;
+    }
+    const n = result.segments.length;
+    setStatus(`Dutt ritade ${n} ${n === 1 ? 'linje' : 'linjer'}. Snyggt!`);
+
+    const newSecret = game.secrets.find((s) => !found.current.includes(s.id) && secretFound(s.rule, result));
+    if (newSecret) {
+      update((p) => ({ ...p, secrets: [...p.secrets, newSecret.id] }));
+      setSecret(newSecret);
+      stage.current?.celebrate(true);
+      fireworks();
+      sound.fanfare();
+    } else {
+      stage.current?.celebrate(n > 20);
+      confettiFrom(stageFrame.current, { count: 50 });
+      sound.success();
+    }
   };
 
-  const savePicture = () => {
+  const player = usePlayer({
+    stage,
+    editor,
+    boopButton,
+    getProgram: () => stateToProgram(state.current),
+    start: free.start,
+    onStart: () => {
+      setStatus('');
+      setSecret(null);
+    },
+    onFinished: finished,
+  });
+
+  const showPicture = () => {
     const url = stage.current?.snapshot();
     if (!url) return;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'min-bild-bygga.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
     sound.pop();
-    setStatus('Bilden är sparad som min-bild-bygga.png.');
+    setImage(url);
   };
 
   return (
-    <div className="game-page">
-      <GameHeader game={game} currentIndex={-1} progress={progress} onSelect={(i) => navigate(`/spel/${game.id}/${i + 1}`)} />
+    <GameShell game={game} progress={progress} update={update} currentIndex={-1}>
       <div className="level">
         <section className="task" aria-labelledby="free-title">
           <p className="level-meta">Fritt läge</p>
-          <h1 id="free-title" tabIndex={-1}>{free.title} <span aria-hidden="true">🎨</span></h1>
+          <h1 id="free-title" tabIndex={-1}>
+            {free.title} <span aria-hidden="true">🎨</span>
+          </h1>
           <p className="task-text">{free.task}</p>
         </section>
         <div className="workarea">
@@ -107,14 +123,20 @@ export function FreeDrawPage({ game }: { game: Game }) {
                 start={free.start}
                 target={NO_TARGET}
                 effects={settings.effects}
+                speed={SPEED_FACTOR[settings.speed]}
+                hat={progress.hat}
                 label={`Ritytan i fritt läge. ${game.character.description}`}
               />
             </div>
-            <div className="controls">
-              <button ref={boopButton} type="button" className={`button boop${running ? ' running' : ''}`} onClick={boop}>
-                {running ? 'Stoppa' : 'Boop!'}
-              </button>
-              <button type="button" className="button" onClick={savePicture} disabled={drawn === 0 || running}>
+            <PlayControls
+              running={player.running}
+              stepping={player.stepping}
+              stepInfo={player.stepInfo}
+              boopButton={boopButton}
+              onBoop={player.boop}
+              onStep={player.step}
+            >
+              <button type="button" className="button" onClick={showPicture} disabled={drawn === 0 || player.running}>
                 Spara bild
               </button>
               <button
@@ -127,8 +149,41 @@ export function FreeDrawPage({ game }: { game: Game }) {
               >
                 Visa som text
               </button>
+            </PlayControls>
+
+            <div className="feedback-region" role="status" aria-live="polite">
+              {secret ? (
+                <div className={`feedback ok secret${settings.effects ? ' pop' : ''}`}>
+                  <p className="feedback-title">Hemligt märke upptäckt!</p>
+                  <div className="new-badge">
+                    <BadgeMedal badge={secret} earned isNew size="large" />
+                    <p>
+                      Du hittade <strong>{secret.name}</strong>. {status}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                status && <p className="free-status">{status}</p>
+              )}
             </div>
-            <p className="free-status" role="status" aria-live="polite">{status}</p>
+
+            <section className="hints" aria-labelledby="secrets-title">
+              <h2 id="secrets-title" className="small-heading">
+                Hemliga märken: {progress.secrets.length} av {game.secrets.length}
+              </h2>
+              <ul className="secret-list">
+                {game.secrets.map((s) => {
+                  const got = progress.secrets.includes(s.id);
+                  return (
+                    <li key={s.id} className={got ? 'got' : ''}>
+                      <span className="secret-icon" aria-hidden="true">{got ? s.icon : '?'}</span>
+                      <span>{got ? <strong>{s.name}</strong> : s.teaser}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
             <section className="hints" aria-labelledby="ideas-title">
               <h2 id="ideas-title" className="small-heading">Idéer att testa</h2>
               <ul className="idea-list">
@@ -138,6 +193,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
           </div>
           <div className="blocks-col">
             <BlocklyEditor
+              ref={editor}
               toolbox={free.toolbox}
               initialState={initialState}
               onChange={onChange}
@@ -147,6 +203,7 @@ export function FreeDrawPage({ game }: { game: Game }) {
         </div>
       </div>
       <PythonDialog open={pythonOpen} code={python} onClose={() => setPythonOpen(false)} />
-    </div>
+      <ImageDialog open={image !== null} url={image} onClose={() => setImage(null)} />
+    </GameShell>
   );
 }

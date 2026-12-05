@@ -6,9 +6,14 @@ import { load, save } from '../lib/storage';
  * Ljud är AV från början (ett klassrum med 30 plattor som piper är ingen hit).
  * Effekter är PÅ, utom om enheten är inställd på minskad rörelse.
  */
+export type Speed = 'slow' | 'normal' | 'fast';
+
+export const SPEED_FACTOR: Record<Speed, number> = { slow: 0.45, normal: 1, fast: 2.6 };
+
 export interface FunSettings {
   sound: boolean;
   effects: boolean;
+  speed: Speed;
 }
 
 function reducedMotion(): boolean {
@@ -28,6 +33,7 @@ export function getSettings(): FunSettings {
     current = {
       sound: typeof saved.sound === 'boolean' ? saved.sound : false,
       effects: typeof saved.effects === 'boolean' ? saved.effects : !reducedMotion(),
+      speed: saved.speed === 'slow' || saved.speed === 'fast' ? saved.speed : 'normal',
     };
   }
   return current;

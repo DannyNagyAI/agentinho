@@ -37,12 +37,16 @@ export interface GameProgress {
   bonus: string[];
   /** Sant när eleven har sett firandet för att alla nivåer är klara. */
   finished?: boolean;
+  /** Hemliga märken som hittats i fritt läge. */
+  secrets: string[];
+  /** Dutts valda hatt. */
+  hat?: string;
   current?: string;
   /** Sparade arbetsytor per nivå (Blocklys JSON). */
   programs: Record<string, unknown>;
 }
 
-const emptyProgress = (): GameProgress => ({ completed: [], bonus: [], programs: {} });
+const emptyProgress = (): GameProgress => ({ completed: [], bonus: [], secrets: [], programs: {} });
 
 export function loadProgress(gameId: string): GameProgress {
   const p = load<Partial<GameProgress>>(`progress.${gameId}`, {});
@@ -50,6 +54,8 @@ export function loadProgress(gameId: string): GameProgress {
     completed: Array.isArray(p.completed) ? p.completed.filter((x) => typeof x === 'string') : [],
     bonus: Array.isArray(p.bonus) ? p.bonus.filter((x) => typeof x === 'string') : [],
     finished: p.finished === true,
+    secrets: Array.isArray(p.secrets) ? p.secrets.filter((x) => typeof x === 'string') : [],
+    hat: typeof p.hat === 'string' ? p.hat : undefined,
     current: typeof p.current === 'string' ? p.current : undefined,
     programs: p.programs && typeof p.programs === 'object' ? p.programs : {},
   };

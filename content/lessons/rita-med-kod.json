@@ -31,6 +31,7 @@
       "say": [
         "Idag ska vi programmera. Ett program är en lista med instruktioner – en algoritm – som en dator följer exakt.",
         "Det här är Dutt. Dutt kan bara göra det vi säger: gå fram, svänga och lyfta pennan.",
+        "Titta på den orange bågen när Dutt svänger – den visar hur många grader Dutt vrider sig.",
         "Kan någon vara Dutt? Vi andra säger vad du ska göra för att gå en kvadrat. Hur långt? Åt vilket håll?",
         "Ni jobbar i er egen takt. Om ni fastnar finns det ledtrådar. Det finns inga minuspoäng – testa så mycket ni vill."
       ]
@@ -41,6 +42,7 @@
       "description": "Eleverna arbetar med nivå 1–5, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
       "say": [
         "Vad tror du händer när du trycker Boop!? Testa och se om du hade rätt.",
+        "Fastnat? Tryck ”Steg” och följ Dutt ett block i taget. Blocket som körs lyser upp. Var blir det fel?",
         "Läs ditt program högt för din kompis. Gör Dutt det du säger?",
         "Triangeln: hur mycket svänger du själv om du går runt hela figuren och kommer tillbaka?",
         "Månghörningen: kvadraten var 4 och 90, triangeln var 3 och 120. Vad är mönstret?",
@@ -61,6 +63,10 @@
     }
   ],
   "commonMistakes": [
+    {
+      "problem": "Eleven vet inte var i programmet det blir fel.",
+      "solution": "Tryck ”Steg”. Programmet körs ett block i taget, blocket som körs lyser upp och bågen visar svängvinkeln. Sätt farten på 🐢 Långsamt."
+    },
     {
       "problem": "Svänger 60° i triangeln (innervinkeln) och får en sexhörningsbit.",
       "solution": "Låt eleven gå triangeln på golvet. Fråga: hur mycket vrider du dig i hörnet? Peka ut att svängen är 180° − 60° = 120°."
@@ -99,5 +105,5 @@
     "Skriv algoritmen för en n-hörning på papper som Python-kod (titta på ”Visa som text”).",
     "Hjälp en kompis – utan att ta över tangentbordet. Ställ en fråga i stället för att visa svaret."
   ],
-  "rewards": "Varje klarad nivå ger ett märke, och extrautmaningarna ger guldstjärnor. Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom (utan namn sparat – namnet skrivs för hand)."
+  "rewards": "Varje klarad nivå ger ett märke och låser upp en hatt till Dutt i garderoben. Extrautmaningarna ger guldstjärnor, och i ”Rita fritt” finns fyra hemliga märken att upptäcka (t.ex. genom att rita en stjärna). Det finns inga minuspoäng och ingen tidspress. När alla nivåer är klara kan eleven skriva ut ett diplom – namnet skrivs för hand och sparas inte."
 }

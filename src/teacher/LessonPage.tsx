@@ -3,6 +3,7 @@ import type { Lesson } from '../content/types';
 import { getGame, getLgr } from '../content/loader';
 import { loadLessonsDone, setLessonDone } from '../lib/storage';
 import { href } from '../router';
+import { printPage } from '../lib/print';
 import { TeacherHeader } from './TeacherNav';
 import { VerifyNotice } from './LgrBadge';
 
@@ -29,7 +30,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
             Öppna spelet
           </a>
         )}
-        <button type="button" className="button" onClick={() => window.print()}>
+        <button type="button" className="button" onClick={printPage}>
           Skriv ut lektionen
         </button>
         <label className="check">

@@ -15,10 +15,16 @@ export interface DrawnSegment extends Segment {
 }
 
 /** Ett steg i uppspelningen. `before`/`after` gör det enkelt att animera. */
-export type Step =
+export type Step = (
   | { kind: 'move'; before: TurtleState; after: TurtleState; drawn: boolean }
-  | { kind: 'turn'; before: TurtleState; after: TurtleState }
-  | { kind: 'pen'; before: TurtleState; after: TurtleState };
+  | { kind: 'turn'; before: TurtleState; after: TurtleState; delta: number }
+  | { kind: 'pen'; before: TurtleState; after: TurtleState }
+) & {
+  /** Blocket som steget kom från. */
+  id?: string;
+  /** Kort beskrivning på svenska, t.ex. "sväng höger 90°". */
+  label: string;
+};
 
 export interface RunResult {
   steps: Step[];
@@ -43,6 +49,10 @@ export const MAX_DISTANCE = 2000;
 function round(v: number): number {
   // Undvik flyttalsbrus som 99.99999999 i jämförelser och utskrift.
   return Math.round(v * 1e6) / 1e6;
+}
+
+function fmt(n: number): string {
+  return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ',');
 }
 
 function normHeading(h: number): number {
@@ -76,7 +86,7 @@ export function run(program: Program, start: StartPosition, maxSteps = MAX_STEPS
           const v = headingVector(state.heading);
           const after = { ...state, x: round(state.x + v.x * n), y: round(state.y + v.y * n) };
           const before = state;
-          push({ kind: 'move', before, after, drawn: state.penDown && n !== 0 });
+          push({ kind: 'move', before, after, drawn: state.penDown && n !== 0, id: c.id, label: `gå fram ${fmt(c.n)}` });
           if (before.penDown && n !== 0) {
             const from: Point = { x: before.x, y: before.y };
             const to: Point = { x: after.x, y: after.y };
@@ -86,7 +96,14 @@ export function run(program: Program, start: StartPosition, maxSteps = MAX_STEPS
         }
         case 'turn': {
           const delta = c.dir === 'right' ? c.deg : -c.deg;
-          push({ kind: 'turn', before: state, after: { ...state, heading: normHeading(state.heading + delta) } });
+          push({
+            kind: 'turn',
+            before: state,
+            after: { ...state, heading: normHeading(state.heading + delta) },
+            delta,
+            id: c.id,
+            label: `sväng ${c.dir === 'right' ? 'höger' : 'vänster'} ${fmt(c.deg)}°`,
+          });
           break;
         }
         case 'repeat': {
@@ -95,13 +112,13 @@ export function run(program: Program, start: StartPosition, maxSteps = MAX_STEPS
           break;
         }
         case 'penUp':
-          push({ kind: 'pen', before: state, after: { ...state, penDown: false } });
+          push({ kind: 'pen', before: state, after: { ...state, penDown: false }, id: c.id, label: 'penna upp' });
           break;
         case 'penDown':
-          push({ kind: 'pen', before: state, after: { ...state, penDown: true } });
+          push({ kind: 'pen', before: state, after: { ...state, penDown: true }, id: c.id, label: 'penna ner' });
           break;
         case 'color':
-          push({ kind: 'pen', before: state, after: { ...state, color: c.color } });
+          push({ kind: 'pen', before: state, after: { ...state, color: c.color }, id: c.id, label: 'välj färg' });
           break;
       }
     }

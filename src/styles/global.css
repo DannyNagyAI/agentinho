@@ -370,3 +370,127 @@ main:focus { outline: none; }
   .toggle { font-size: 0; padding: 0; }
   .toggle span { font-size: 1.1rem; }
 }
+
+/* ================= Fenomenalt: dialoger, spelare, startsida ================= */
+.modal {
+  max-width: min(560px, calc(100vw - 32px)); width: 100%;
+  border: 3px solid var(--ink); border-radius: 22px; padding: 0; color: var(--ink); font-family: inherit;
+  box-shadow: 0 24px 60px rgba(27, 27, 47, 0.35);
+}
+.modal::backdrop { background: rgba(27, 27, 47, 0.55); }
+.modal-body { padding: 24px; }
+.modal.small { max-width: min(440px, calc(100vw - 32px)); }
+.modal h2 { margin-top: 0; }
+.modal[open] { animation: pop-in 0.25s ease-out; }
+.link-button {
+  display: block; margin: 10px auto 0; min-height: var(--tap); padding: 0 12px;
+  background: none; border: 0; font: inherit; color: var(--ink-soft); text-decoration: underline; cursor: pointer;
+}
+
+/* Introduktionen */
+.welcome { text-align: center; }
+.welcome-art {
+  height: 150px; display: grid; place-items: center; margin: -24px -24px 16px; border-radius: 19px 19px 0 0;
+  background: linear-gradient(180deg, #fff1b8, #fff7dc);
+  background-image: linear-gradient(#f3e6c4 1.5px, transparent 1.5px), linear-gradient(90deg, #f3e6c4 1.5px, #fff7dc 1.5px);
+  background-size: 25px 25px;
+}
+.welcome-count { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--accent-dark); }
+.welcome .dialog-actions { justify-content: center; }
+.fake-blocks { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.fake-block {
+  color: #fff; font-weight: 600; font-size: 0.95rem; padding: 8px 14px; border-radius: 8px; margin-top: -2px;
+}
+.fake-block b { background: #fff; color: var(--ink); border-radius: 10px; padding: 0 8px; margin: 0 2px; }
+.fake-block.start { background: #8a4b00; border-radius: 14px 14px 8px 8px; }
+.fake-block.move { background: #2f5fb3; }
+.fake-block.turn { background: #5b3fa8; }
+.fake-boop { display: flex; align-items: center; gap: 18px; }
+.fake-boop .button { pointer-events: none; }
+
+/* Garderoben */
+.hat-grid { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 10px; }
+.hat-option {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px;
+  background: #fff; border: 2px solid var(--line); border-radius: 16px; font: inherit; cursor: pointer; color: var(--ink);
+}
+.hat-option:hover:not(:disabled) { border-color: var(--ink); }
+.hat-option.selected { border: 3px solid var(--accent); background: #fdf0f5; }
+.hat-option:disabled { cursor: not-allowed; opacity: 0.75; background: #f5f2ec; }
+.hat-name { font-size: 0.85rem; font-weight: 600; }
+
+/* Bilddialog */
+.saved-image { display: block; width: 100%; max-width: 400px; margin: 0 auto 12px; border: 2px solid var(--line); border-radius: 14px; }
+.image-dialog { text-align: center; }
+.image-dialog .dialog-actions { justify-content: center; }
+
+/* Spelarkontroller */
+.play-controls { display: flex; flex-direction: column; gap: 8px; }
+.button.step { gap: 6px; }
+.speed { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.speed-label { font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); margin-right: 4px; }
+.speed-option {
+  min-height: var(--tap); padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft);
+  background: #fff; border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.speed-option[aria-checked='true'] { color: var(--ink); border-color: var(--ink); background: #f8eef3; }
+.step-status { margin: 0; min-height: 1.6em; font-weight: 600; }
+.step-count {
+  display: inline-block; padding: 1px 10px; margin-right: 6px; border-radius: 999px;
+  background: #5b3fa8; color: #fff; font-size: 0.85rem;
+}
+.blockly-host .blocklyHighlightedConnectionPath { stroke: #c2185b; }
+
+/* Huvudet */
+.header-tools { display: flex; align-items: center; gap: 2px; }
+.toggle.icon { padding: 0; width: var(--tap); font-size: 1.15rem; }
+.dot-free { margin-left: 6px; }
+.dot.palette { border: 0; background: none; font-size: 18px; width: 26px; height: 26px; }
+.dot-button.current .dot.palette { box-shadow: 0 0 0 3px #f8d3e1; border-radius: 50%; background: #fff; }
+
+/* Hemliga märken */
+.secret-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.secret-list li { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
+.secret-list li.got { color: var(--ink); }
+.secret-icon {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: #eee9df; border: 2px dashed #c9c1b2; font-weight: 700;
+}
+.secret-list li.got .secret-icon { background: #ffd23f; border: 2px solid #b37400; }
+.feedback.secret { background: linear-gradient(135deg, #fff7d6, #fde8f1); border-color: #b37400; }
+
+/* Startsidan */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center;
+  padding: 20px 0 28px;
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; text-wrap: balance; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 12px; }
+.button.big { min-height: 56px; padding: 0.5em 1.5em; font-size: 1.15rem; }
+.hero-points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
+.hero-points li::before { content: '✓ '; color: var(--ok); }
+.hero-art { width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(27, 27, 47, 0.15)); }
+.hero-star { stroke-dasharray: 800; stroke-dashoffset: 800; animation: draw-star 2.6s ease-in-out 0.3s forwards; }
+.hero-arc, .hero-label { opacity: 0; animation: fade-in 0.4s ease 1.2s forwards; }
+@keyframes draw-star { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+.hero-dutt { animation: bob 2.4s ease-in-out infinite; transform-box: fill-box; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.hero-medal { animation: bob 3s ease-in-out 0.5s infinite; }
+.hero-medal.two { animation-delay: 1.2s; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .hero-art { max-width: 420px; justify-self: center; order: -1; }
+}
+@media (max-width: 1000px) {
+  .speed-text { display: none; }
+}
+@media (max-width: 640px) {
+  .header-tools .fun-toggles { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-star { stroke-dashoffset: 0; }
+  .hero-arc, .hero-label { opacity: 1; }
+}

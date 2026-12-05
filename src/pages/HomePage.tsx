@@ -5,6 +5,7 @@ import { loadProgress } from '../lib/storage';
 import { Logo } from './Logo';
 import { BadgeShelf } from '../game/BadgeMedal';
 import { FunToggles } from '../fun/FunToggles';
+import { HeroArt } from './HeroArt';
 
 export function HomePage() {
   useEffect(() => {
@@ -22,8 +23,27 @@ export function HomePage() {
       </header>
 
       <section className="hero">
-        <h1 tabIndex={-1}>Programmering som är kul.</h1>
-        <p className="lead">Bygg med block, tryck <strong>Boop!</strong> och se vad som händer. Inga konton – bara att börja.</p>
+        <div className="hero-text">
+          <h1 tabIndex={-1}>Programmering som är kul.</h1>
+          <p className="lead">
+            Bygg med block, tryck <strong>Boop!</strong> och se Dutt rita. Lär dig algoritmer, loopar och vinklar –
+            i din egen takt. Inga konton, bara att börja.
+          </p>
+          <div className="hero-actions">
+            {games[0] && (
+              <a className="button primary big" href={href(`/spel/${games[0].id}`)}>
+                Börja spela →
+              </a>
+            )}
+            <a className="button big" href={href('/larare')}>Jag är lärare</a>
+          </div>
+          <ul className="hero-points">
+            <li>Gratis lektioner för Lgr22</li>
+            <li>Chromebook och iPad</li>
+            <li>Sparar inga personuppgifter</li>
+          </ul>
+        </div>
+        <HeroArt />
       </section>
 
       {stages.map((stage) => {
@@ -48,9 +68,15 @@ export function HomePage() {
                     </a>
                     {done > 0 && (
                       <div className="card-extras">
-                        <p className="small-heading">Dina märken {p.bonus.length > 0 && <span className="muted">· ★ {p.bonus.length}</span>}</p>
+                        <p className="small-heading">
+                          Dina märken {p.bonus.length > 0 && <span className="muted">· ★ {p.bonus.length}</span>}
+                          {g.secrets.length > 0 && <span className="muted"> · hemliga {p.secrets.length} av {g.secrets.length}</span>}
+                        </p>
                         <BadgeShelf
-                          items={g.levels.map((l) => ({ id: l.id, badge: l.badge, earned: p.completed.includes(l.id), star: p.bonus.includes(l.id) }))}
+                          items={[
+                            ...g.levels.map((l) => ({ id: l.id, badge: l.badge, earned: p.completed.includes(l.id), star: p.bonus.includes(l.id) })),
+                            ...g.secrets.filter((x) => p.secrets.includes(x.id)).map((x) => ({ id: x.id, badge: x, earned: true, star: false })),
+                          ]}
                         />
                         <p className="card-links">
                           {g.freeDraw && <a href={href(`/spel/${g.id}/fritt`)}>🎨 {g.freeDraw.title}</a>}

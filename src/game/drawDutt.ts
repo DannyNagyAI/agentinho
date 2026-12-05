@@ -12,6 +12,8 @@ export interface DuttLook {
   spin?: number;
   /** Storlek, 1 = normal. */
   scale?: number;
+  /** Hatt-id (se drawHat), t.ex. "party". */
+  hat?: string;
 }
 
 /**
@@ -119,4 +121,134 @@ export function drawDutt(ctx: CanvasRenderingContext2D, s: TurtleState, look: Du
   ctx.stroke();
 
   ctx.restore();
+
+  if (look.hat && look.hat !== 'none') {
+    ctx.save();
+    ctx.translate(s.x, s.y - hop - 10 * sc);
+    ctx.scale(sc, sc);
+    drawHat(ctx, look.hat);
+    ctx.restore();
+  }
+}
+
+/** Hattar ritas alltid upprätt ovanpå Dutt. Origo = toppen av huvudet. */
+export function drawHat(ctx: CanvasRenderingContext2D, id: string): void {
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = '#1b1b2f';
+  ctx.lineJoin = 'round';
+  const fillStroke = () => {
+    ctx.fill();
+    ctx.stroke();
+  };
+  switch (id) {
+    case 'party': {
+      ctx.fillStyle = '#c2185b';
+      ctx.beginPath();
+      ctx.moveTo(-9, 0);
+      ctx.lineTo(0, -22);
+      ctx.lineTo(9, 0);
+      ctx.closePath();
+      fillStroke();
+      ctx.strokeStyle = '#ffd23f';
+      ctx.lineWidth = 2.2;
+      for (const y of [-6, -13]) {
+        const w = (9 * (22 + y)) / 22;
+        ctx.beginPath();
+        ctx.moveTo(-w + 1, y);
+        ctx.lineTo(w - 1, y + 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#1b1b2f';
+      ctx.lineWidth = 1.6;
+      ctx.fillStyle = '#ffd23f';
+      ctx.beginPath();
+      ctx.arc(0, -23, 3.4, 0, Math.PI * 2);
+      fillStroke();
+      break;
+    }
+    case 'cap': {
+      ctx.fillStyle = '#2f5fb3';
+      ctx.beginPath();
+      ctx.arc(0, 0, 11, Math.PI, 0);
+      ctx.closePath();
+      fillStroke();
+      ctx.beginPath();
+      ctx.ellipse(10, 0, 9, 2.6, 0, 0, Math.PI * 2);
+      fillStroke();
+      ctx.fillStyle = '#ffd23f';
+      ctx.beginPath();
+      ctx.arc(0, -11, 2, 0, Math.PI * 2);
+      fillStroke();
+      break;
+    }
+    case 'flower': {
+      const flowers: [number, number, string][] = [[-10, 1, '#ff8a3d'], [0, -3, '#c2185b'], [10, 1, '#6a5acd']];
+      ctx.strokeStyle = '#1e6b45';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-13, 3);
+      ctx.quadraticCurveTo(0, -4, 13, 3);
+      ctx.stroke();
+      ctx.strokeStyle = '#1b1b2f';
+      ctx.lineWidth = 1.2;
+      for (const [fx, fy, c] of flowers) {
+        ctx.fillStyle = c;
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(fx + Math.cos(a) * 3.2, fy + Math.sin(a) * 3.2, 2.6, 0, Math.PI * 2);
+          fillStroke();
+        }
+        ctx.fillStyle = '#ffd23f';
+        ctx.beginPath();
+        ctx.arc(fx, fy, 2, 0, Math.PI * 2);
+        fillStroke();
+      }
+      break;
+    }
+    case 'wizard': {
+      ctx.fillStyle = '#5b3fa8';
+      ctx.beginPath();
+      ctx.moveTo(-12, 1);
+      ctx.quadraticCurveTo(-3, -10, 2, -30);
+      ctx.quadraticCurveTo(4, -12, 12, 1);
+      ctx.closePath();
+      fillStroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 15, 3.5, 0, 0, Math.PI * 2);
+      fillStroke();
+      ctx.fillStyle = '#ffd23f';
+      for (const [x, y, r] of [[-2, -10, 3], [3, -19, 2.2], [-5, -3, 1.8]] as const) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rr = i % 2 === 0 ? r : r * 0.45;
+          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      break;
+    }
+    case 'crown': {
+      ctx.fillStyle = '#ffc61a';
+      ctx.beginPath();
+      ctx.moveTo(-11, 1);
+      ctx.lineTo(-12, -12);
+      ctx.lineTo(-6, -6);
+      ctx.lineTo(0, -15);
+      ctx.lineTo(6, -6);
+      ctx.lineTo(12, -12);
+      ctx.lineTo(11, 1);
+      ctx.closePath();
+      fillStroke();
+      for (const [x, c] of [[-6, '#c62828'], [0, '#2f5fb3'], [6, '#1e7b4a']] as const) {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.arc(x, -2, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+  }
 }

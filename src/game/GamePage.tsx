@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game, Level } from '../content/types';
-import { BlocklyEditor } from '../blockly/BlocklyEditor';
+import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
 import { bonusAchieved } from '../engine/bonus';
 import { check, type CheckResult } from '../engine/checker';
-import { run } from '../engine/interpreter';
+import { run, type RunResult } from '../engine/interpreter';
+import type { Program } from '../engine/commands';
 import { toPython } from '../engine/python';
 import { confettiFrom, fireworks } from '../fun/confetti';
-import { useSettings } from '../fun/settings';
+import { SPEED_FACTOR, useSettings } from '../fun/settings';
 import { sound } from '../fun/sound';
 import { loadProgress, saveProgress, type GameProgress } from '../lib/storage';
 import { navigate } from '../router';
 import { BadgeMedal } from './BadgeMedal';
 import { FinishDialog } from './FinishDialog';
-import { GameHeader } from './GameHeader';
+import { GameShell } from './GameShell';
+import { ConfirmDialog } from './ConfirmDialog';
+import { PlayControls } from './PlayControls';
+import { usePlayer } from './usePlayer';
 import { HintPanel } from './HintPanel';
 import { PythonDialog } from './PythonDialog';
 import { Stage, type StageHandle } from './Stage';
@@ -81,8 +85,7 @@ export function GamePage({ game, levelNumber }: Props) {
   };
 
   return (
-    <div className="game-page">
-      <GameHeader game={game} currentIndex={index} progress={progress} onSelect={goTo} />
+    <GameShell game={game} progress={progress} update={update} currentIndex={index}>
       <LevelView
         key={level.id}
         game={game}
@@ -96,6 +99,7 @@ export function GamePage({ game, levelNumber }: Props) {
         onComplete={complete}
         onNext={index < game.levels.length - 1 ? () => goTo(index + 1) : undefined}
         onShowFinish={() => setFinishOpen(true)}
+        hat={progress.hat}
       />
       <FinishDialog
         open={finishOpen}
@@ -104,7 +108,7 @@ export function GamePage({ game, levelNumber }: Props) {
         bonus={progress.bonus}
         onClose={() => setFinishOpen(false)}
       />
-    </div>
+    </GameShell>
   );
 }
 
@@ -120,6 +124,7 @@ interface LevelProps {
   onComplete: (bonusOk: boolean) => void;
   onNext?: () => void;
   onShowFinish: () => void;
+  hat?: string;
 }
 
 interface Feedback {
@@ -137,29 +142,22 @@ function fill(text: string, game: Game, r: CheckResult): string {
     .replace('{sides}', r.sides !== undefined ? String(r.sides) : '');
 }
 
-/** Startar om studs-animationen på knappen (utan att tappa fokus). */
-export function bounce(el: HTMLElement | null, on: boolean) {
-  if (!el || !on) return;
-  el.classList.remove('boing');
-  void el.offsetWidth;
-  el.classList.add('boing');
-}
-
 function pick<T>(list: T[], i: number): T {
   return list[((i % list.length) + list.length) % list.length];
 }
 
 function LevelView(props: LevelProps) {
-  const { game, level, index, wasCompleted, hadStar, allDone, savedState, onSave, onComplete, onNext, onShowFinish } = props;
+  const { game, level, index, wasCompleted, hadStar, allDone, savedState, onSave, onComplete, onNext, onShowFinish, hat } = props;
   const settings = useSettings();
   const stage = useRef<StageHandle>(null);
   const stageFrame = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const editor = useRef<BlocklyEditorHandle>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [editorKey, setEditorKey] = useState(0);
   const [initialState, setInitialState] = useState<WorkspaceState>(() => savedState ?? programToState(level.startProgram));
   const state = useRef<WorkspaceState>(initialState);
   const saveTimer = useRef<number | undefined>(undefined);
-  const [running, setRunning] = useState(false);
   const boopButton = useRef<HTMLButtonElement>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [fails, setFails] = useState(0);
@@ -183,54 +181,49 @@ function LevelView(props: LevelProps) {
     saveTimer.current = window.setTimeout(() => onSave(s), 400);
   };
 
-  const boop = () => {
-    if (running) {
-      stage.current?.stop();
-      setRunning(false);
-      setFeedback(null);
-      return;
+  const finished = (result: RunResult, program: Program) => {
+    const r = check(level.check, result, program, target);
+    if (r.ok) {
+      const bonusOk = !!level.bonus && bonusAchieved(level.bonus, program, r);
+      const newBadge = !done.current.wasCompleted;
+      const newStar = bonusOk && !done.current.hadStar;
+      onComplete(bonusOk);
+      stage.current?.celebrate(newStar || newBadge);
+      confettiFrom(stageFrame.current, { count: newBadge ? 140 : 70 });
+      if (newStar) window.setTimeout(() => confettiFrom(stageFrame.current, { gold: true, stars: true, count: 60, spread: 180, power: 600 }), 450);
+      sound.success();
+      if (newBadge || newStar) sound.sparkle();
+      setWins((w) => w + 1);
+      setFeedback({
+        result: r,
+        title: `Klart! ${pick(game.cheers, wins + index)}`,
+        text: fill(level.success, game, r),
+        newBadge,
+        bonusOk,
+        newStar,
+      });
+    } else {
+      stage.current?.setMood('thinking');
+      sound.hmm();
+      setFails((f) => f + 1);
+      setFeedback({ result: r, title: pick(game.tryAgainTitles, fails), text: fill(game.feedback[r.code], game, r) });
     }
-    sound.boop();
-    bounce(boopButton.current, settings.effects);
-    const program = stateToProgram(state.current);
-    const result = run(program, level.start);
-    setFeedback(null);
-    setRunning(true);
-    stage.current?.play(result, () => {
-      setRunning(false);
-      const r = check(level.check, result, program, target);
-      if (r.ok) {
-        const bonusOk = !!level.bonus && bonusAchieved(level.bonus, program, r);
-        const newBadge = !done.current.wasCompleted;
-        const newStar = bonusOk && !done.current.hadStar;
-        onComplete(bonusOk);
-        stage.current?.celebrate(newStar || newBadge);
-        confettiFrom(stageFrame.current, { count: newBadge ? 140 : 70 });
-        if (newStar) window.setTimeout(() => confettiFrom(stageFrame.current, { gold: true, stars: true, count: 60, spread: 180, power: 600 }), 450);
-        sound.success();
-        if (newBadge || newStar) sound.sparkle();
-        setWins((w) => w + 1);
-        setFeedback({
-          result: r,
-          title: `Klart! ${pick(game.cheers, wins + index)}`,
-          text: fill(level.success, game, r),
-          newBadge,
-          bonusOk,
-          newStar,
-        });
-      } else {
-        stage.current?.setMood('thinking');
-        sound.hmm();
-        setFails((f) => f + 1);
-        setFeedback({ result: r, title: pick(game.tryAgainTitles, fails), text: fill(game.feedback[r.code], game, r) });
-      }
-    });
   };
 
+  const player = usePlayer({
+    stage,
+    editor,
+    boopButton,
+    getProgram: () => stateToProgram(state.current),
+    start: level.start,
+    onStart: () => setFeedback(null),
+    onFinished: finished,
+  });
+  const running = player.running;
+
   const startOver = () => {
-    if (!window.confirm('Vill du börja om? Dina block på den här nivån tas bort.')) return;
+    setConfirmOpen(false);
     stage.current?.reset();
-    setRunning(false);
     setFeedback(null);
     const fresh = programToState(level.startProgram);
     state.current = fresh;
@@ -280,22 +273,28 @@ function LevelView(props: LevelProps) {
               start={level.start}
               target={target}
               effects={settings.effects}
+              speed={SPEED_FACTOR[settings.speed]}
+              hat={hat}
               label={`Ritytan. ${game.character.description} Målfiguren visas svagt i bakgrunden.`}
             />
           </div>
           {level.targetLabel && <p className="target-label">{level.targetLabel}</p>}
 
-          <div className="controls">
-            <button ref={boopButton} type="button" className={`button boop${running ? ' running' : ''}`} onClick={boop}>
-              {running ? 'Stoppa' : 'Boop!'}
-            </button>
+          <PlayControls
+            running={player.running}
+            stepping={player.stepping}
+            stepInfo={player.stepInfo}
+            boopButton={boopButton}
+            onBoop={player.boop}
+            onStep={player.step}
+          >
             <button type="button" className="button" onClick={showPython}>
               Visa som text
             </button>
-            <button type="button" className="button ghost" onClick={startOver}>
+            <button type="button" className="button ghost" onClick={() => setConfirmOpen(true)} disabled={running}>
               Börja om
             </button>
-          </div>
+          </PlayControls>
 
           <div className="feedback-region" aria-live="polite" role="status">
             {feedback && (
@@ -352,6 +351,7 @@ function LevelView(props: LevelProps) {
 
         <div className="blocks-col">
           <BlocklyEditor
+            ref={editor}
             key={editorKey}
             toolbox={level.toolbox}
             initialState={initialState}
@@ -362,6 +362,14 @@ function LevelView(props: LevelProps) {
       </div>
 
       <PythonDialog open={pythonOpen} code={python} onClose={() => setPythonOpen(false)} />
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Börja om?"
+        text="Dina block på den här nivån tas bort och du börjar från början. Märken och stjärnor du redan har finns kvar."
+        confirmLabel="Ja, börja om"
+        onConfirm={startOver}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </div>
   );
 }

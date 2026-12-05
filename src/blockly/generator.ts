@@ -17,6 +17,12 @@ function isDisabled(block: SerializedBlock): boolean {
 }
 
 function blockToCommand(block: SerializedBlock): Command | null {
+  const cmd = blockToCommandInner(block);
+  if (cmd && block.id) cmd.id = block.id;
+  return cmd;
+}
+
+function blockToCommandInner(block: SerializedBlock): Command | null {
   switch (block.type) {
     case BLOCK.forward:
       return { op: 'forward', n: numField(block, 'N') };

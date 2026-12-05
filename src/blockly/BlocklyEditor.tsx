@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import * as Blockly from 'blockly/core';
 import { byggaTheme, defineBlocks, toolboxFor } from './blocks';
 import type { ToolboxBlock, WorkspaceState } from './types';
@@ -14,8 +14,37 @@ interface Props {
  * Blockly-arbetsytan. Komponenten monteras om (via React-`key`) när nivån byts
  * eller när eleven börjar om, så att den alltid startar från `initialState`.
  */
-export function BlocklyEditor({ toolbox, initialState, onChange, label }: Props) {
+export interface BlocklyEditorHandle {
+  /** Lyser upp blocket som körs just nu (null = inget). */
+  highlight(id: string | null): void;
+  /** Gör arbetsytan skrivskyddad under uppspelning (så att programmet inte ändras mitt i). */
+  setLocked(locked: boolean): void;
+}
+
+export const BlocklyEditor = forwardRef<BlocklyEditorHandle, Props>(function BlocklyEditor(
+  { toolbox, initialState, onChange, label },
+  ref,
+) {
   const host = useRef<HTMLDivElement>(null);
+  const wsRef = useRef<Blockly.WorkspaceSvg | null>(null);
+  const lastHighlight = useRef<string | null>(null);
+
+  useImperativeHandle(ref, () => ({
+    highlight(id) {
+      const ws = wsRef.current;
+      if (!ws) return;
+      try {
+        if (lastHighlight.current) ws.highlightBlock(lastHighlight.current, false);
+        if (id && ws.getBlockById(id)) ws.highlightBlock(id, true);
+        lastHighlight.current = id;
+      } catch {
+        /* blocket kan ha tagits bort */
+      }
+    },
+    setLocked(locked) {
+      host.current?.classList.toggle('locked', locked);
+    },
+  }));
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -35,6 +64,7 @@ export function BlocklyEditor({ toolbox, initialState, onChange, label }: Props)
       grid: { spacing: 24, length: 2, colour: '#e6e1d8', snap: false },
     });
 
+    wsRef.current = ws;
     try {
       Blockly.serialization.workspaces.load(initialState, ws);
     } catch {
@@ -53,6 +83,7 @@ export function BlocklyEditor({ toolbox, initialState, onChange, label }: Props)
 
     return () => {
       ro.disconnect();
+      wsRef.current = null;
       ws.dispose();
     };
     // initialState/toolbox läses bara vid montering – se kommentaren ovan.
@@ -60,4 +91,4 @@ export function BlocklyEditor({ toolbox, initialState, onChange, label }: Props)
   }, []);
 
   return <div ref={host} className="blockly-host" role="region" aria-label={label} />;
-}
+});

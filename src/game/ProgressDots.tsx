@@ -6,9 +6,12 @@ interface Props {
   completed: string[];
   bonus: string[];
   onSelect: (index: number) => void;
+  /** Länk till fritt läge, som en extra prick efter nivåerna. */
+  freeHref?: string;
+  freeCurrent?: boolean;
 }
 
-export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect }: Props) {
+export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect, freeHref, freeCurrent }: Props) {
   return (
     <nav aria-label="Nivåer">
       <ol className="dots">
@@ -30,6 +33,19 @@ export function ProgressDots({ levels, currentIndex, completed, bonus, onSelect 
             </li>
           );
         })}
+        {freeHref && (
+          <li className="dot-free">
+            <a
+              href={freeHref}
+              className={`dot-button${freeCurrent ? ' current' : ''}`}
+              aria-current={freeCurrent ? 'page' : undefined}
+              aria-label="Rita fritt"
+              title="Rita fritt"
+            >
+              <span className="dot palette" aria-hidden="true">🎨</span>
+            </a>
+          </li>
+        )}
       </ol>
     </nav>
   );

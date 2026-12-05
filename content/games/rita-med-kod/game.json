@@ -90,5 +90,92 @@
       "En ”cirkel”: upprepa 360 gånger: gå fram 1, sväng höger 1.",
       "Byt färg i varje varv – hur blir det?"
     ]
-  }
+  },
+  "hats": [
+    {
+      "id": "none",
+      "name": "Ingen hatt",
+      "unlockBadges": 0
+    },
+    {
+      "id": "party",
+      "name": "Partyhatt",
+      "unlockBadges": 1
+    },
+    {
+      "id": "cap",
+      "name": "Keps",
+      "unlockBadges": 2
+    },
+    {
+      "id": "flower",
+      "name": "Blomkrans",
+      "unlockBadges": 3
+    },
+    {
+      "id": "wizard",
+      "name": "Trollkarlshatt",
+      "unlockBadges": 4
+    },
+    {
+      "id": "crown",
+      "name": "Krona",
+      "unlockBadges": 5
+    }
+  ],
+  "secrets": [
+    {
+      "id": "stjarna",
+      "name": "Stjärnskådare",
+      "icon": "🌟",
+      "teaser": "Något som glittrar på natthimlen …",
+      "rule": {
+        "kind": "star"
+      }
+    },
+    {
+      "id": "cirkel",
+      "name": "Cirkelmakare",
+      "icon": "⭕",
+      "teaser": "Rund, rund, rund – men av raka streck …",
+      "rule": {
+        "kind": "polygon",
+        "minSides": 36
+      }
+    },
+    {
+      "id": "regnbage",
+      "name": "Regnbågskonstnär",
+      "icon": "🌈",
+      "teaser": "Använd många färger i samma bild …",
+      "rule": {
+        "kind": "colors",
+        "min": 5
+      }
+    },
+    {
+      "id": "monster",
+      "name": "Mönstermaskin",
+      "icon": "🌸",
+      "teaser": "Rita en bild med minst 100 linjer …",
+      "rule": {
+        "kind": "lines",
+        "min": 100
+      }
+    }
+  ],
+  "intro": [
+    {
+      "title": "Hej! Det här är Dutt.",
+      "text": "Dutt är en liten figur med en penna. Där Dutt går blir det en linje. Dutt gör exakt det du säger – inget mer, inget mindre."
+    },
+    {
+      "title": "Bygg ett program med block",
+      "text": "Dra block från listan och fäst dem under ”när jag trycker Boop!”. Blocken körs uppifrån och ned, ett i taget. Löst liggande block blir gråa och körs inte."
+    },
+    {
+      "title": "Tryck Boop! och testa",
+      "text": "Se om Dutt ritar som den svaga figuren i bakgrunden. Blev det fel? Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” kan du köra programmet ett block i taget."
+    }
+  ]
 }
