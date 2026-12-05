@@ -7,7 +7,7 @@ interface Props {
   mood?: Mood;
   hat?: string;
   label?: string;
-  /** Tända lampor på skalet. */
+  /** Antal guldfjäll på skalet (ett per märke). */
   lights?: number;
 }
 

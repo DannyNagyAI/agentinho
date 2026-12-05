@@ -41,7 +41,7 @@ interface Props {
   speed?: number;
   /** Sigges hatt. */
   hat?: string;
-  /** Tända lampor på Sigges skal (ett per märke). */
+  /** Antal guldfjäll på Sigges skal (ett per märke). */
   lights?: number;
   /** Förhandsvisning: vägen programmet kommer att rita, som en streckad skugga. */
   preview?: DrawnSegment[] | null;
@@ -537,7 +537,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(
     },
   }));
 
-  // Hatt, lampor eller förhandsvisning ändras: rita om.
+  // Hatt, guldfjäll eller förhandsvisning ändras: rita om.
   useEffect(() => {
     if (raf.current === null) paint(performance.now());
   }, [hat, lights, preview, paint]);

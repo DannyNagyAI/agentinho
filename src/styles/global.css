@@ -785,3 +785,177 @@ html, body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #main > *, .loading .sigge-avatar, .dot-button.got-it .dot { animation: none; }
 }
+
+/* ---------- Pusselredigeraren ---------- */
+.puzzle {
+  --move: #2f5fb3; --turn: #5b3fa8; --loop: #a3367a; --pen: #1e6b45; --start: #8a4b00;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0;
+  height: min(78vh, 720px); min-height: 440px;
+}
+.puzzle .editor-tools { position: static; }
+.puzzle-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.puzzle-count { margin: 0; font-weight: 600; color: var(--ink-soft); }
+.puzzle-program {
+  flex: 1; min-height: 0; overflow: auto; padding: 14px 14px 24px; border-radius: var(--radius);
+  border: 2px solid var(--line); background: #fff radial-gradient(#e9e2d5 1.2px, transparent 1.3px) 0 0 / 22px 22px;
+  overscroll-behavior: contain;
+}
+.puzzle-program:focus-within { border-color: var(--ink); }
+.piece-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.piece-list.root { margin-top: 6px; }
+
+.piece {
+  position: relative; display: block; border-radius: 12px; color: #fff; font-weight: 600;
+  background: var(--pc); box-shadow: 0 3px 0 rgba(27, 27, 47, 0.28);
+}
+.piece.move { --pc: var(--move); }
+.piece.turn { --pc: var(--turn); }
+.piece.loop { --pc: var(--loop); }
+.piece.pen { --pc: var(--pen); }
+/* Pusselknappen som "kliver in" i biten under */
+.piece:not(.ghost):not(.tray-piece)::after {
+  content: ''; position: absolute; left: 22px; bottom: -8px; width: 26px; height: 10px; z-index: 1;
+  background: var(--pc); border-radius: 0 0 9px 9px; pointer-events: none;
+}
+.piece.start {
+  --pc: var(--start); display: flex; align-items: center; gap: 8px; width: fit-content;
+  padding: 10px 18px 10px 14px; border-radius: 22px 22px 12px 12px; min-height: 52px;
+}
+.piece.start b { font-weight: 700; background: #fff; color: var(--start); padding: 0 8px; border-radius: 999px; }
+.piece-row { display: flex; align-items: center; min-height: 54px; padding-right: 2px; }
+.grip {
+  flex: none; width: 34px; align-self: stretch; display: grid; place-items: center; font-size: 1.2rem;
+  opacity: 0.75; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.piece-main {
+  flex: 1; min-width: 0; min-height: var(--tap); display: flex; align-items: center; gap: 8px;
+  background: none; border: 0; color: inherit; font: inherit; font-weight: 600; font-size: 1.05rem;
+  text-align: left; cursor: pointer; padding: 4px 4px 4px 0; border-radius: 8px;
+}
+.piece-icon { font-size: 1.25rem; width: 1.3em; text-align: center; flex: none; }
+.piece-value {
+  min-width: 58px; min-height: var(--tap); padding: 0 10px; border-radius: 999px; border: 0;
+  background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(27, 27, 47, 0.15);
+}
+.piece-value[aria-expanded='true'] { outline: 3px solid #ffd23f; }
+.piece-value.fake { min-width: 0; min-height: 0; padding: 1px 8px; font-size: 0.9rem; pointer-events: none; }
+.swatch-button { display: grid; place-items: center; }
+.swatch-button .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); }
+.piece-unit { margin: 0 6px 0 8px; font-weight: 500; font-size: 0.95rem; opacity: 0.95; }
+.piece-remove {
+  flex: none; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: none;
+  color: #fff; font-size: 1.05rem; cursor: pointer; opacity: 0.8;
+}
+.piece-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.18); }
+.piece button:focus-visible { outline: 3px solid #ffd23f; outline-offset: 1px; }
+.piece.selected { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.piece.running { box-shadow: 0 0 0 3px #fff, 0 0 0 7px #ffc61a, 0 6px 18px rgba(255, 198, 26, 0.6); transform: scale(1.02); }
+.piece { transition: transform 0.15s, box-shadow 0.15s; }
+.piece.dragging { opacity: 0.35; }
+.piece.drop-in { animation: drop-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes drop-in {
+  0% { transform: translateY(-34px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(4px) scale(1.02); opacity: 1; }
+  100% { transform: none; }
+}
+
+.piece-actions, .piece-editor {
+  margin: 0 8px 10px; padding: 10px; border-radius: 10px; background: #fff; color: var(--ink);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 500;
+}
+.piece-editor { flex-direction: column; align-items: stretch; }
+.piece-editor .chip-row { margin: 0; gap: 6px; }
+.piece-editor .chip { min-width: 52px; }
+.picker-label { margin: 0; font-weight: 600; }
+.stepper { display: flex; gap: 8px; align-items: center; }
+.stepper input {
+  width: 6em; min-height: var(--tap); text-align: center; font: inherit; font-size: 1.25rem; font-weight: 700;
+  border: 2px solid var(--ink); border-radius: 10px; padding: 0 6px;
+}
+.stepper .button { min-width: 64px; }
+.color-chip { width: var(--tap); height: var(--tap); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); cursor: pointer; }
+.color-chip[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
+.button.small { min-height: var(--tap); padding: 0.25em 0.9em; font-size: 0.95rem; }
+
+/* Loopen: ett C som håller bitar */
+.loop-body { margin-left: 30px; padding: 6px 0 0; }
+.loop-body > .piece-list { background: #fff; border-radius: 10px 0 0 10px; padding: 8px 8px 14px; min-height: 60px; }
+.loop-foot { height: 14px; margin-left: -30px; }
+
+/* Hålet där nästa bit hamnar */
+.slot {
+  list-style: none; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border: 3px dashed #b9b0a1; border-radius: 12px; color: var(--ink-soft); font-weight: 600; background: rgba(255, 255, 255, 0.7);
+}
+.slot.active { border-color: var(--accent); color: var(--accent-dark); background: #fff3f8; animation: slot-pulse 1.6s ease-in-out infinite; }
+@keyframes slot-pulse { 50% { box-shadow: 0 0 0 6px rgba(194, 24, 91, 0.14); } }
+.slot:not(.active) { border: 0; min-height: 0; background: none; justify-content: flex-start; }
+.slot-button {
+  min-height: var(--tap); padding: 4px 12px; border-radius: 999px; border: 2px dashed #b9b0a1; background: #fff;
+  font: inherit; font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); cursor: pointer;
+}
+.slot-button:hover { border-color: var(--ink); color: var(--ink); }
+.drop-line { list-style: none; position: relative; height: 0; margin: -3px 0; }
+.drop-line::before { content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 6px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.2); }
+
+/* Lådan med bitar */
+.puzzle-tray { padding: 10px 12px 12px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); transition: background 0.15s, border-color 0.15s; }
+.puzzle-tray.trash { border-color: #c62828; background: #ffecec; }
+.tray-title { margin: 0 0 6px; font-weight: 600; font-size: 0.95rem; color: var(--ink-soft); }
+.tray-pieces { display: flex; flex-wrap: wrap; gap: 8px; }
+.tray-piece {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 50px; padding: 6px 14px 6px 10px; border: 0;
+  font: inherit; font-weight: 600; font-size: 1rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.tray-piece:hover:not(:disabled) { transform: translateY(-2px); }
+.tray-piece:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 rgba(27, 27, 47, 0.28); }
+.tray-piece:disabled, .puzzle.locked .piece-main, .puzzle.locked .slot-button { cursor: default; opacity: 0.6; }
+.tray-piece:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.piece.ghost {
+  position: fixed; z-index: 100; pointer-events: none; padding: 12px 16px; transform: translate(-24px, -50%) rotate(-3deg);
+  box-shadow: 0 12px 30px rgba(27, 27, 47, 0.35); white-space: nowrap;
+}
+.puzzle.is-dragging, .puzzle.is-dragging * { cursor: grabbing !important; }
+
+@media (max-width: 1000px) { .puzzle { height: min(70vh, 640px); } }
+@media (max-width: 860px) { .puzzle { height: 70vh; min-height: 420px; } }
+@media (max-width: 640px) {
+  .blocks-col .puzzle { flex: 1; height: auto; min-height: 0; gap: 6px; }
+  .puzzle-tools { position: absolute; right: 8px; top: 6px; z-index: 5; }
+  .blocks-col { position: relative; }
+  .puzzle-count { display: none; }
+  .puzzle-program { padding: 10px 10px 18px; border-radius: 12px; }
+  .piece-row { min-height: 48px; }
+  .piece-main { font-size: 0.98rem; }
+  .piece-unit { display: none; }
+  .tray-title { display: none; }
+  .puzzle-tray { padding: 8px; }
+  .tray-pieces { gap: 6px; }
+  .tray-piece { min-height: 46px; padding: 4px 10px 4px 8px; font-size: 0.92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece.drop-in, .slot.active { animation: none; }
+  .piece, .tray-piece { transition: none; }
+}
+@media (max-width: 640px) {
+  /* Lådan blir en rad som man sveper i sidled – programmet får mer plats */
+  .puzzle-tray { padding: 6px 0; overflow: hidden; }
+  .tray-pieces { flex-wrap: nowrap; overflow-x: auto; padding: 2px 8px 6px; scrollbar-width: thin; }
+  .tray-piece { flex: none; touch-action: pan-x; }
+  .puzzle-program .piece.start { min-height: 40px; padding: 6px 14px 6px 10px; font-size: 0.95rem; }
+  .puzzle-program { min-height: 120px; }
+}
+.tray-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.tray-head .tray-title { margin: 0; }
+.tray-head .puzzle-count { margin: 0 auto 0 0; font-size: 0.9rem; }
+.tray-head .editor-tools { position: static; }
+@media (max-width: 640px) {
+  .puzzle-tray { display: flex; align-items: center; }
+  .tray-head { flex: none; margin: 0; padding: 0 4px 0 6px; gap: 4px; border-right: 2px solid var(--line); }
+  .tray-head .tray-title, .tray-head .puzzle-count { display: none; }
+  .tray-head .editor-tools { flex-direction: column; gap: 4px; }
+  .tray-head .tool-button { width: 40px; min-width: 40px; min-height: 40px; height: 40px; }
+  .tray-pieces { flex: 1; min-width: 0; }
+  .controls .button.show-text { display: none; }
+}

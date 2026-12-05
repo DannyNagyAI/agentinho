@@ -1,7 +1,8 @@
 import { SpeakButton } from '../fun/SpeakButton';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game, Level } from '../content/types';
-import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
+import type { BlocklyEditorHandle } from '../blockly/BlocklyEditor';
+import { PuzzleEditor } from '../puzzle/PuzzleEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
 import { bonusAchieved } from '../engine/bonus';
@@ -131,7 +132,7 @@ interface LevelProps {
   onNext?: () => void;
   onShowFinish: () => void;
   hat?: string;
-  /** Antal märken – lika många lampor tänds på Sigges skal. */
+  /** Antal märken – lika många fjäll på Sigges skal blir guld. */
   lights?: number;
 }
 
@@ -335,7 +336,7 @@ function LevelView(props: LevelProps) {
             onBoop={player.boop}
             onStep={player.step}
           >
-            <button type="button" className="button" onClick={showPython}>
+            <button type="button" className="button show-text" onClick={showPython}>
               Visa som text
             </button>
             <button type="button" className="button ghost" onClick={() => setConfirmOpen(true)} disabled={running}>
@@ -422,13 +423,13 @@ function LevelView(props: LevelProps) {
         </div>
 
         <div className="blocks-col">
-          <BlocklyEditor
+          <PuzzleEditor
             ref={editor}
             key={editorKey}
             toolbox={level.toolbox}
             initialState={initialState}
             onChange={onChange}
-            label="Blockarbetsyta. Tryck på ett block i listan för att lägga det sist i programmet, eller dra det dit du vill."
+            label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
           />
         </div>
       </div>
@@ -452,7 +453,7 @@ function LevelView(props: LevelProps) {
       <ConfirmDialog
         open={confirmOpen}
         title="Börja om?"
-        text="Dina block på den här nivån tas bort och du börjar från början. Märken och stjärnor du redan har finns kvar."
+        text="Dina bitar på den här nivån tas bort och du börjar från början. Märken och stjärnor du redan har finns kvar."
         confirmLabel="Ja, börja om"
         onConfirm={startOver}
         onCancel={() => setConfirmOpen(false)}
@@ -463,7 +464,7 @@ function LevelView(props: LevelProps) {
 
 /** Översta blocket i blocklistan (DOM-ordningen ändras när block väljs, så vi sorterar på position). */
 function firstToolboxBlock(): Element | null {
-  const blocks = Array.from(document.querySelectorAll('.blocklyFlyout .blocklyDraggable'));
+  const blocks = Array.from(document.querySelectorAll('.tray-piece'));
   let best: Element | null = null;
   let bestKey = Infinity;
   for (const b of blocks) {

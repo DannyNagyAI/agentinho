@@ -3,7 +3,7 @@
   "title": "Rita med kod",
   "subject": "Matematik",
   "stage": "7-9",
-  "tagline": "Styr Sigge med block och rita figurer. Hur mycket måste Sigge svänga?",
+  "tagline": "Lägg pusselbitar och styr Sigge. Hur mycket måste hon svänga?",
   "lgr": [
     "ma-79-algoritmer-miljoer",
     "ma-79-algoritmer-problemlosning"
@@ -11,7 +11,7 @@
   "lesson": "rita-med-kod",
   "character": {
     "name": "Sigge",
-    "description": "Sigge är en sköldpadda med robotskal och en penna mitt i skalet. Sigge ritar en linje där hon går."
+    "description": "Sigge är en sköldpadda med solglasögon och en penna mitt i skalet. Sigge ritar en linje där hon går."
   },
   "stage_size": {
     "width": 400,
@@ -34,12 +34,12 @@
   },
   "feedback": {
     "success": "Klart! Sigge ritade precis rätt.",
-    "empty": "Sigge har inte ritat något än. Sätt ett ”gå fram”-block under ”när jag trycker Boop!”.",
-    "tooLong": "Programmet blev väldigt långt, så Sigge stannade. Titta på talen i ”upprepa”-blocken.",
+    "empty": "Jag har inte ritat något än. Lägg en ”gå fram”-bit under ”när jag trycker Boop!”.",
+    "tooLong": "Programmet blev jättelångt, så jag stannade. Titta på talen i ”upprepa”-bitarna.",
     "missing": "Bra början! En del av figuren saknas fortfarande. Jämför med den svaga figuren i bakgrunden.",
     "extra": "Någon linje hamnar utanför målet. Titta på var Sigge svänger och hur långt Sigge går.",
     "missingAndExtra": "Sigge tog en annan väg än målet. Jämför med den svaga figuren: var börjar linjerna skilja sig åt? Titta på svängarna och hur långt Sigge går.",
-    "mustUse": "Figuren är rätt! Men den här gången ska du använda blocket ”{op}”. Kan du göra programmet kortare?",
+    "mustUse": "Figuren är rätt! Men den här gången ska du använda biten ”{op}”. Kan du göra programmet kortare?",
     "notConnected": "Linjerna hänger inte ihop. En månghörning ritas utan att lyfta pennan.",
     "tooFewSides": "Sigge ritade {sides} sidor. En månghörning behöver fler.",
     "notClosed": "Figuren blev inte sluten – Sigge kom inte tillbaka till starten. Hur många grader ska Sigge svänga varje gång?",
@@ -53,18 +53,19 @@
   },
   "cheers": [
     "Snyggt!",
-    "Wow!",
-    "Grymt jobbat!",
     "Klockrent!",
-    "Superbra!",
-    "Sigge dansar av glädje!",
-    "Du är en riktig kodbyggare!"
+    "Grymt jobbat!",
+    "Sigge är imponerad. Och Sigge är svårimponerad.",
+    "Jag skulle applådera, men jag har jättekorta armar.",
+    "Exakt rätt!",
+    "Kodlegend!",
+    "Sigge tar av sig solglasögonen. Av respekt."
   ],
   "tryAgainTitles": [
+    "Nästan!",
+    "Oj – jag gick lite fel",
     "Inte riktigt än",
-    "Nästan där",
-    "Bra försök!",
-    "Testa igen!"
+    "Bra försök! Testa igen"
   ],
   "finish": {
     "title": "Du klarade alla nivåer!",
@@ -256,24 +257,24 @@
   "intro": [
     {
       "title": "Hej! Det här är Sigge.",
-      "text": "Sigge är en sköldpadda med robotskal. Där Sigge går blir det en linje. Sigge gör exakt det du säger – inget mer, inget mindre."
+      "text": "Sigge är en sköldpadda med solglasögon. Där hon går blir det en linje. Hon gör exakt det du säger – inget mer, inget mindre."
     },
     {
-      "title": "Bygg med block",
-      "text": "Tryck på ett block i listan så hamnar det sist i programmet. Du kan också dra blocken. De körs uppifrån och ned, ett i taget."
+      "title": "Lägg pusselbitar",
+      "text": "Tryck på en bit i lådan. Den hamnar där det rosa hålet är. Bitarna körs uppifrån och ned, en i taget. Tryck på talet i en bit för att ändra det."
     },
     {
       "title": "Tryck Boop! och testa",
-      "text": "Blev det fel? Det som saknas blinkar orange. Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” går Sigge ett block i taget."
+      "text": "Blev det fel? Det som saknas blinkar orange. Ändra och testa igen – det finns inga minuspoäng. Med ”Steg” går Sigge en bit i taget."
     }
   ],
   "welcome": {
-    "title": "Hej! Jag heter Sigge.",
-    "text": "Jag är en sköldpadda med robotskal. Där jag går ritar jag en linje. Ska vi testa?",
+    "title": "Tjena! Jag heter Sigge.",
+    "text": "Jag är en sköldpadda. Jag har solglasögon för att jag är cool. Där jag går ritar jag en linje. Ska vi testa?",
     "button": "Ja, kör!"
   },
   "coach": {
-    "block": "Tryck på det blå blocket ”gå fram”.",
-    "boop": "Bra! Tryck nu på Boop! och se vad jag gör."
+    "block": "Tryck på den blå biten ”gå fram”.",
+    "boop": "Bra! Tryck nu på Boop! så går jag."
   }
 }

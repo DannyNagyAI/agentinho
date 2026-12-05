@@ -2,7 +2,7 @@
   "id": "2-kvadrat-upprepa",
   "title": "Kvadraten igen – med upprepa",
   "concept": "Loop",
-  "task": "Rita samma kvadrat igen, men använd blocket ”upprepa”. Hur kort kan programmet bli?",
+  "task": "Rita samma kvadrat – men med biten ”upprepa”. Lägg bitarna som ska upprepas inuti den.",
   "start": {
     "x": 150,
     "y": 300,
@@ -41,7 +41,7 @@
   },
   "hints": [
     "Titta på förra programmet. Vilka två block kom igen och igen?",
-    "Lägg ”gå fram” och ”sväng” inuti ”upprepa”. Allt som ligger inuti görs flera gånger.",
+    "Titta på förra programmet. Vilka två bitar kom igen och igen?",
     "upprepa 4 gånger: gå fram 100, sväng höger 90."
   ],
   "success": "Snyggt! Med ”upprepa” blir programmet kortare. Det kallas en loop.",
@@ -50,7 +50,7 @@
     "icon": "🔁"
   },
   "bonus": {
-    "text": "Kan du rita kvadraten med bara 3 block (startblocket räknas inte)?",
+    "text": "Kan du rita kvadraten med bara 3 bitar (startbiten räknas inte)?",
     "maxBlocks": 3
   },
   "roleModel": "margaret-hamilton"

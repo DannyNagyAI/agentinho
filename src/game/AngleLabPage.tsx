@@ -256,7 +256,7 @@ export function AngleLabPage({ game }: { game: Game }) {
                 {insight} <SpeakButton text={insight} what="förklaringen" />
               </p>
 
-              <pre className="lab-code" aria-label="Programmet som block">
+              <pre className="lab-code" aria-label="Programmet som pusselbitar">
                 {`upprepa ${s.repeats} gånger\n  ${s.rainbow ? 'byt färg\n  ' : ''}gå fram ${s.grow ? `${s.length} + varv · ${s.grow}` : s.length} steg\n  sväng ${lab.labels[s.dir]} ${s.angle}°`}
               </pre>
 

@@ -16,21 +16,21 @@ export interface SiggeLook {
   hat?: string;
   /** Tid i ms när Sigge går – benen trippar. Utelämna när hon står still. */
   walk?: number;
-  /** Antal tända lampor på robotskalet (ett per märke), 0–5. */
+  /** Antal guldfjäll på skalet (ett per märke), 0–5. */
   lights?: number;
 }
 
 const INK = '#1b1b2f';
-const SKIN = '#58b36f';
-const STEEL = '#6f86a0';
-const PLATE = '#b4c6d8';
-const LAMP_ON = '#ffd23f';
-const LAMP_OFF = '#46566a';
+const SKIN = '#8fcf6a';
+const SHELL = '#2f7d4a';
+const SCUTE = '#4f9f55';
+const GOLD = '#ffc61a';
+const LENS = '#1b1b2f';
 
 /**
- * Sigge – spelets egen figur: en sköldpadda med robotskal, sedd ovanifrån.
+ * Sigge – spelets egen figur: en cool sköldpadda med solglasögon, sedd ovanifrån.
  * Huvudet pekar i färdriktningen. Pennan sitter mitt i skalet och visar vald färg när den är nere.
- * Lamporna runt skalet tänds en i taget när eleven tar märken.
+ * Fjällen runt skalet blir guld ett i taget när eleven tar märken.
  */
 export function drawSigge(ctx: CanvasRenderingContext2D, s: TurtleState, look: SiggeLook = { mood: 'normal' }): void {
   const hop = look.hop ?? 0;
@@ -86,91 +86,81 @@ export function drawSigge(ctx: CanvasRenderingContext2D, s: TurtleState, look: S
     ctx.arc(0, hy, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+    // Solglasögon – syns även när huvudet är indraget (då kikar Sigge fram under skalet).
+    ctx.fillStyle = LENS;
+    ctx.lineWidth = 1;
+    for (const ex of [-3.1, 3.1]) {
+      ctx.beginPath();
+      ctx.ellipse(ex, hy - 0.8, 2.9, 2.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = LENS;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-0.6, hy - 1.4);
+    ctx.lineTo(0.6, hy - 1.4);
+    ctx.moveTo(-5.8, hy - 0.4);
+    ctx.lineTo(-6.8, hy + 2.2);
+    ctx.moveTo(5.8, hy - 0.4);
+    ctx.lineTo(6.8, hy + 2.2);
+    ctx.stroke();
+    // Glans i glasen
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (const ex of [-3.1, 3.1]) {
+      ctx.moveTo(ex - 1.6, hy - 0.6);
+      ctx.lineTo(ex - 0.4, hy - 2);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = INK;
     if (tucked) return;
-    if (look.mood === 'happy') {
-      ctx.fillStyle = 'rgba(232, 93, 117, 0.6)';
-      for (const cx of [-4.6, 4.6]) {
-        ctx.beginPath();
-        ctx.arc(cx, hy + 2.2, 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    for (const ex of [-3, 3]) {
-      if (look.mood === 'happy' || look.blink) {
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        if (look.mood === 'happy') ctx.arc(ex, hy - 1, 2, Math.PI * 1.1, Math.PI * 1.9);
-        else {
-          ctx.moveTo(ex - 2, hy - 2);
-          ctx.lineTo(ex + 2, hy - 2);
-        }
-        ctx.stroke();
-        continue;
-      }
-      ctx.fillStyle = '#ffffff';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(ex, hy - 2, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.arc(ex, hy - 3, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    // Mun längst fram: ett brett flin när det gått bra, annars ett nöjt litet leende.
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    if (look.mood === 'happy') ctx.arc(0, hy - 4.4, 2.6, Math.PI * 1.15, Math.PI * 1.85);
+    else ctx.arc(0.8, hy - 4.6, 1.6, Math.PI * 1.25, Math.PI * 1.75);
+    ctx.stroke();
   };
   if (tucked) drawHead();
 
-  // Robotskal
+  // Skal: mörkgrön kant, ljusare fjäll. Ett fjäll per märke blir guld.
   ctx.lineWidth = 2;
-  ctx.fillStyle = STEEL;
+  ctx.fillStyle = SHELL;
   ctx.beginPath();
   ctx.ellipse(0, 0, 14, 15, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  // Sexkantig platta
-  ctx.fillStyle = PLATE;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-    ctx.lineTo(Math.cos(a) * 8.5, Math.sin(a) * 9);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  // Skarvar från plattan ut mot kanten
-  ctx.strokeStyle = 'rgba(27,27,47,0.45)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
-    ctx.moveTo(Math.cos(a) * 8.5, Math.sin(a) * 9);
-    ctx.lineTo(Math.cos(a) * 13.6, Math.sin(a) * 14.6);
-  }
-  ctx.stroke();
-
-  // Lampor (ett per märke)
   const lit = Math.max(0, Math.min(5, look.lights ?? 0));
+  ctx.lineWidth = 1.1;
   for (let i = 0; i < 5; i++) {
     const a = -Math.PI / 2 + ((i + 0.5) / 5) * Math.PI * 2;
-    const x = Math.cos(a) * 11.2;
-    const y = Math.sin(a) * 12;
-    const on = i < lit;
+    const x = Math.cos(a) * 9.4;
+    const y = Math.sin(a) * 10.2;
     ctx.save();
-    if (on) {
-      ctx.shadowColor = LAMP_ON;
-      ctx.shadowBlur = 6;
-    }
-    ctx.fillStyle = on ? LAMP_ON : LAMP_OFF;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 1;
+    ctx.translate(x, y);
+    ctx.rotate(a + Math.PI / 2);
+    ctx.fillStyle = i < lit ? GOLD : SCUTE;
     ctx.beginPath();
-    ctx.arc(x, y, 1.9, 0, Math.PI * 2);
+    ctx.moveTo(-3.6, -2.6);
+    ctx.lineTo(3.6, -2.6);
+    ctx.lineTo(4.2, 2.4);
+    ctx.lineTo(-4.2, 2.4);
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
     ctx.restore();
   }
+  // Mittfjället
+  ctx.fillStyle = SCUTE;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    ctx.lineTo(Math.cos(a) * 5.6, Math.sin(a) * 6);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
   // Penna mitt i skalet: fylld = nere (ritar), ring = uppe.
   ctx.lineWidth = 2;

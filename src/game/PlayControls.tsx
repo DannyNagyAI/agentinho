@@ -41,7 +41,7 @@ export function PlayControls({ running, stepping, stepInfo, boopButton, onBoop, 
           className="button step"
           onClick={onStep}
           disabled={running && !stepping}
-          title="Kör ett block i taget"
+          title="Kör en bit i taget"
         >
           <span aria-hidden="true">⏭</span> {running && stepping ? 'Nästa steg' : 'Steg'}
         </button>

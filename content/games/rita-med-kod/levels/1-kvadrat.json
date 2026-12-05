@@ -2,7 +2,7 @@
   "id": "1-kvadrat",
   "title": "Rita en kvadrat",
   "concept": "Sekvens",
-  "task": "Få Sigge att rita kvadraten. Varje sida är 100 steg lång. Sigge börjar nere till vänster och tittar uppåt.",
+  "task": "Rita kvadraten. Varje sida är 100 steg.",
   "start": {
     "x": 150,
     "y": 300,
@@ -52,7 +52,7 @@
     "mode": "match"
   },
   "hints": [
-    "Börja med ett block: ”gå fram 100”. Tryck Boop! och se vad som händer.",
+    "Börja med en bit: ”gå fram 100”. Tryck Boop! och se vad som händer.",
     "Efter varje sida måste Sigge svänga i hörnet. Ett hörn i en kvadrat är en rät vinkel.",
     "Programmet är: gå fram 100, sväng höger 90 – fyra gånger efter varandra."
   ],

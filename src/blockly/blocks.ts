@@ -2,16 +2,8 @@ import * as Blockly from 'blockly/core';
 import * as Sv from 'blockly/msg/sv';
 import { BLOCK, type ToolboxBlock } from './types';
 
-/** Färger på pennan. Alla har god kontrast mot vit bakgrund. */
-export const PEN_COLORS: [string, string][] = [
-  ['mörkblå', '#1d3557'],
-  ['röd', '#c62828'],
-  ['grön', '#1e7b4a'],
-  ['lila', '#6a1b9a'],
-  ['orange', '#b35400'],
-  ['rosa', '#c2185b'],
-  ['svart', '#111111'],
-];
+import { PEN_COLORS } from './colors';
+export { PEN_COLORS };
 
 /** Blockfärger med vit text – minst 4.5:1 i kontrast (WCAG AA). */
 const COLOUR = {

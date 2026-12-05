@@ -1,7 +1,8 @@
 import { SpeakButton } from '../fun/SpeakButton';
 import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../content/types';
-import { BlocklyEditor, type BlocklyEditorHandle } from '../blockly/BlocklyEditor';
+import type { BlocklyEditorHandle } from '../blockly/BlocklyEditor';
+import { PuzzleEditor } from '../puzzle/PuzzleEditor';
 import { programToState, stateToProgram } from '../blockly/generator';
 import type { WorkspaceState } from '../blockly/types';
 import { run, type DrawnSegment, type RunResult, type StartPosition } from '../engine/interpreter';
@@ -219,12 +220,12 @@ export function FreeDrawPage({ game }: { game: Game }) {
             <div className="desktop-only extras">{extras}</div>
           </div>
           <div className="blocks-col">
-            <BlocklyEditor
+            <PuzzleEditor
               ref={editor}
               toolbox={free.toolbox}
               initialState={initialState}
               onChange={onChange}
-              label="Blockarbetsyta. Tryck på ett block i listan för att lägga det sist i programmet, eller dra det dit du vill."
+              label="Ditt program. Tryck på en bit i lådan för att lägga till den, eller dra den dit du vill."
             />
           </div>
         </div>

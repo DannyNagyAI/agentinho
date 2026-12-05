@@ -2,7 +2,7 @@
   "id": "5-laga-koden",
   "title": "Laga koden",
   "concept": "Testa och förbättra",
-  "task": "Det här programmet skulle rita femhörningen, men något är fel. Tryck Boop!, titta noga, hitta felet och rätta det.",
+  "task": "Programmet ska rita femhörningen men något är fel. Tryck Boop!, hitta felet och laga det.",
   "start": {
     "x": 160,
     "y": 320,
@@ -73,7 +73,7 @@
     "icon": "🐞"
   },
   "bonus": {
-    "text": "Behövs alla block? Laga koden så att den bara har 3 block.",
+    "text": "Behövs alla bitar? Laga koden så att den bara har 3 bitar.",
     "maxBlocks": 3
   },
   "roleModel": "grace-hopper"

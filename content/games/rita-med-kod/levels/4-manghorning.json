@@ -2,7 +2,7 @@
   "id": "4-manghorning",
   "title": "Valfri regelbunden månghörning",
   "concept": "Generalisera algoritmen",
-  "task": "Välj själv hur många hörn (n) figuren ska ha. Kan du hitta en algoritm som fungerar för alla n? Den svaga sexhörningen är bara ett exempel.",
+  "task": "Rita en figur där alla sidor och hörn är lika. Du väljer hur många hörn. Kan du hitta en regel som funkar för alla?",
   "start": {
     "x": 160,
     "y": 300,

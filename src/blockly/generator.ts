@@ -88,6 +88,7 @@ function programToChain(program: Program): SerializedBlock | undefined {
   let next: SerializedBlock | undefined;
   for (let i = program.length - 1; i >= 0; i--) {
     const b = commandToBlock(program[i]);
+    if (program[i].id) b.id = program[i].id;
     if (next) b.next = { block: next };
     next = b;
   }

@@ -17,22 +17,11 @@ function starPoints(): string {
 
 export function HeroArt() {
   return (
-    <svg className="hero-art" viewBox="0 0 400 320" role="img" aria-label="Sköldpaddan Sigge med robotskal har ritat en rosa stjärna på ett rutat papper.">
+    <svg className="hero-art" viewBox="0 0 400 320" role="img" aria-label="Sköldpaddan Sigge med solglasögon har ritat en rosa stjärna på ett rutat papper.">
       <defs>
         <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
           <path d="M25 0H0V25" fill="none" stroke="#efe6d8" strokeWidth="1.5" />
         </pattern>
-        <radialGradient id="steel" cx="35%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#a9bdd2" />
-          <stop offset="1" stopColor="#5d7590" />
-        </radialGradient>
-        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="1.2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
       <rect x="8" y="8" width="384" height="304" rx="26" fill="#fff" stroke="#1b1b2f" strokeWidth="3" />
       <rect x="20" y="20" width="360" height="280" rx="16" fill="url(#grid)" />
@@ -46,28 +35,29 @@ export function HeroArt() {
         <rect x="44" y="278" width="150" height="24" rx="6" fill="#5b3fa8" />
         <text x="54" y="294">sväng höger 144°</text>
       </g>
-      {/* Sigge – sköldpadda med robotskal, sedd ovanifrån */}
+      {/* Sigge – en cool sköldpadda med solglasögon, sedd ovanifrån */}
       <g className="hero-sigge" transform="translate(150 178)">
         <ellipse cx="3" cy="8" rx="30" ry="18" fill="rgba(27,27,47,.15)" />
         <g transform="scale(1.75)" strokeLinejoin="round" strokeLinecap="round">
-          <ellipse cx="-12" cy="-7" rx="4.6" ry="3.6" transform="rotate(-29 -12 -7)" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <ellipse cx="12" cy="-7" rx="4.6" ry="3.6" transform="rotate(29 12 -7)" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <ellipse cx="-11" cy="8" rx="4.6" ry="3.6" transform="rotate(-29 -11 8)" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <ellipse cx="11" cy="8" rx="4.6" ry="3.6" transform="rotate(29 11 8)" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <path d="M-2.5 12 L0 18 L2.5 12 Z" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <ellipse rx="14" ry="15" fill="url(#steel)" stroke="#1b1b2f" strokeWidth="2" />
-          <polygon points="7.36,4.50 0.00,9.00 -7.36,4.50 -7.36,-4.50 -0.00,-9.00 7.36,-4.50" fill="#b4c6d8" stroke="#1b1b2f" strokeWidth="1.4" />
-          <path d="M7.36 4.50L11.78 7.30 M0.00 9.00L0.00 14.60 M-7.36 4.50L-11.78 7.30 M-7.36 -4.50L-11.78 -7.30 M-0.00 -9.00L-0.00 -14.60 M7.36 -4.50L11.78 -7.30" stroke="rgba(27,27,47,.45)" strokeWidth="1" />
-          <circle cx="6.58" cy="-9.71" r="1.9" fill="#ffd23f" stroke="#1b1b2f" strokeWidth="1" filter="url(#glow)" />
-          <circle cx="10.65" cy="3.71" r="1.9" fill="#ffd23f" stroke="#1b1b2f" strokeWidth="1" filter="url(#glow)" />
-          <circle cx="0.00" cy="12.00" r="1.9" fill="#ffd23f" stroke="#1b1b2f" strokeWidth="1" filter="url(#glow)" />
-          <circle cx="-10.65" cy="3.71" r="1.9" fill="#46566a" stroke="#1b1b2f" strokeWidth="1" />
-          <circle cx="-6.58" cy="-9.71" r="1.9" fill="#46566a" stroke="#1b1b2f" strokeWidth="1" />
+          <ellipse cx="-12" cy="-7" rx="4.6" ry="3.6" transform="rotate(-29 -12 -7)" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <ellipse cx="12" cy="-7" rx="4.6" ry="3.6" transform="rotate(29 12 -7)" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <ellipse cx="-11" cy="8" rx="4.6" ry="3.6" transform="rotate(-29 -11 8)" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <ellipse cx="11" cy="8" rx="4.6" ry="3.6" transform="rotate(29 11 8)" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <path d="M-2.5 12 L0 18 L2.5 12 Z" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <ellipse rx="14" ry="15" fill="#2f7d4a" stroke="#1b1b2f" strokeWidth="2" />
+          <polygon points="-3.6,-2.6 3.6,-2.6 4.2,2.4 -4.2,2.4" transform="rotate(36) translate(0 -9.8)" fill="#ffc61a" stroke="#1b1b2f" strokeWidth="1.1" />
+          <polygon points="-3.6,-2.6 3.6,-2.6 4.2,2.4 -4.2,2.4" transform="rotate(108) translate(0 -9.8)" fill="#ffc61a" stroke="#1b1b2f" strokeWidth="1.1" />
+          <polygon points="-3.6,-2.6 3.6,-2.6 4.2,2.4 -4.2,2.4" transform="rotate(180) translate(0 -9.8)" fill="#ffc61a" stroke="#1b1b2f" strokeWidth="1.1" />
+          <polygon points="-3.6,-2.6 3.6,-2.6 4.2,2.4 -4.2,2.4" transform="rotate(252) translate(0 -9.8)" fill="#4f9f55" stroke="#1b1b2f" strokeWidth="1.1" />
+          <polygon points="-3.6,-2.6 3.6,-2.6 4.2,2.4 -4.2,2.4" transform="rotate(324) translate(0 -9.8)" fill="#4f9f55" stroke="#1b1b2f" strokeWidth="1.1" />
+          <polygon points="4.85,3.00 0.00,6.00 -4.85,3.00 -4.85,-3.00 0.00,-6.00 4.85,-3.00" fill="#4f9f55" stroke="#1b1b2f" strokeWidth="1.1" />
           <circle r="3.4" fill="#c2185b" stroke="#c2185b" strokeWidth="2" />
-          <circle cy="-18.5" r="7" fill="#58b36f" stroke="#1b1b2f" strokeWidth="1.8" />
-          <circle cx="-4.6" cy="-16.3" r="1.6" fill="rgba(232,93,117,.6)" />
-          <circle cx="4.6" cy="-16.3" r="1.6" fill="rgba(232,93,117,.6)" />
-          <path d="M-4.9 -20.2 a2 2 0 0 1 3.8 0 M1.1 -20.2 a2 2 0 0 1 3.8 0" fill="none" stroke="#1b1b2f" strokeWidth="1.6" />
+          <circle cy="-18.5" r="7" fill="#8fcf6a" stroke="#1b1b2f" strokeWidth="1.8" />
+          <ellipse cx="-3.1" cy="-19.3" rx="2.9" ry="2.3" fill="#1b1b2f" />
+          <ellipse cx="3.1" cy="-19.3" rx="2.9" ry="2.3" fill="#1b1b2f" />
+          <path d="M-0.6 -19.9 H0.6 M-5.8 -18.9 L-6.8 -16.3 M5.8 -18.9 L6.8 -16.3" stroke="#1b1b2f" strokeWidth="1.3" />
+          <path d="M-4.7 -19.1 L-3.5 -20.5 M1.5 -19.1 L2.7 -20.5" stroke="rgba(255,255,255,.85)" strokeWidth="0.9" />
+          <path d="M-1.4 -24.4 A2.6 2.6 0 0 1 1.4 -24.4" fill="none" stroke="#1b1b2f" strokeWidth="1.3" />
         </g>
         {/* Partyhatt */}
         <g transform="translate(0 -43) scale(1.1)">

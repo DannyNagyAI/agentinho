@@ -28,7 +28,7 @@ export function HomePage() {
         <div className="hero-text">
           <h1 tabIndex={-1}>Programmering som är kul.</h1>
           <p className="lead">
-            Bygg med block, tryck <strong>Boop!</strong> och se Sigge rita. Lär dig algoritmer, loopar och vinklar –
+            Lägg pusselbitar, tryck <strong>Boop!</strong> och se Sigge rita. Lär dig algoritmer, loopar och vinklar –
             i din egen takt. Inga konton, bara att börja.
           </p>
           <div className="hero-actions">

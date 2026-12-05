@@ -2,7 +2,7 @@
   "id": "3-triangel",
   "title": "Rita en liksidig triangel",
   "concept": "Yttervinkel",
-  "task": "Rita den liksidiga triangeln. Varje sida är 140 steg. Vilken vinkel måste Sigge svänga i hörnen?",
+  "task": "Rita triangeln. Varje sida är 140 steg. Hur mycket ska Sigge svänga i hörnen?",
   "start": {
     "x": 150,
     "y": 320,

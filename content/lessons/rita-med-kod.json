@@ -5,7 +5,7 @@
   "stage": "7-9",
   "subject": "Matematik",
   "durationMinutes": 40,
-  "summary": "Eleverna styr figuren Sigge med block och ritar kvadrater, trianglar och månghörningar. De upptäcker att Sigge svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
+  "summary": "Eleverna styr figuren Sigge med pusselbitar och ritar kvadrater, trianglar och månghörningar. De upptäcker att Sigge svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
   "lgr": [
     "ma-79-algoritmer-miljoer",
     "ma-79-algoritmer-problemlosning"
@@ -42,11 +42,11 @@
       "description": "Eleverna arbetar med nivå 1–5, gärna i par (en styr, en granskar – byt varje nivå). Gå runt och ställ frågor i stället för att ge svar.",
       "say": [
         "Vad tror du händer när du trycker Boop!? Testa och se om du hade rätt.",
-        "Fastnat? Tryck ”Steg” och följ Sigge ett block i taget. Blocket som körs lyser upp. Var blir det fel?",
+        "Fastnat? Tryck ”Steg” och följ Sigge en bit i taget. Biten som körs lyser upp. Var blir det fel?",
         "Läs ditt program högt för din kompis. Gör Sigge det du säger?",
         "Triangeln: hur mycket svänger du själv om du går runt hela figuren och kommer tillbaka?",
         "Månghörningen: kvadraten var 4 och 90, triangeln var 3 och 120. Vad är mönstret?",
-        "Tryck på ”Visa som text”. Hittar du upprepa-blocket i Python-koden?"
+        "Tryck på ”Visa som text”. Hittar du upprepa-biten i Python-koden?"
       ]
     },
     {
@@ -57,7 +57,7 @@
         "Vilken vinkel svängde Sigge i triangeln? Varför blev det inte 60°?",
         "Om figuren har n hörn – hur mycket ska Sigge svänga varje gång? Skriv det som en formel.",
         "Hur hittade ni felet i nivå 5? Vad gjorde ni först?",
-        "Block och text: vad är likt och vad är olikt med Python-koden?",
+        "Pusselbitar och text: vad är likt och vad är olikt med Python-koden?",
         "Var i vardagen finns algoritmer som upprepar samma steg?"
       ]
     }
@@ -65,15 +65,15 @@
   "commonMistakes": [
     {
       "problem": "Eleven vet inte var i programmet det blir fel.",
-      "solution": "Tryck ”Steg”. Programmet körs ett block i taget, blocket som körs lyser upp och bågen visar svängvinkeln. Sätt farten på 🐢 Långsamt."
+      "solution": "Tryck ”Steg”. Programmet körs en bit i taget, biten som körs lyser upp och bågen visar svängvinkeln. Sätt farten på 🐢 Långsamt."
     },
     {
       "problem": "Svänger 60° i triangeln (innervinkeln) och får en sexhörningsbit.",
       "solution": "Låt eleven gå triangeln på golvet. Fråga: hur mycket vrider du dig i hörnet? Peka ut att svängen är 180° − 60° = 120°."
     },
     {
-      "problem": "Blocken ligger löst bredvid och blir gråa – inget händer.",
-      "solution": "Bara block som sitter fast under ”när jag trycker Boop!” körs. Dra blocket tills det klickar fast, eller tryck på blocket i listan så fästs det automatiskt."
+      "problem": "Eleven vet inte var nästa bit hamnar.",
+      "solution": "Nästa bit hamnar alltid i det rosa hålet. Tryck på ”Lägg här i stället” eller ”Lägg i loopen” för att flytta hålet, eller dra biten dit den ska."
     },
     {
       "problem": "Bara ”gå fram” ligger inuti ”upprepa”, svängen ligger utanför.",
