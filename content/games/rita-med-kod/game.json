@@ -5,7 +5,9 @@
   "stage": "7-9",
   "tagline": "Lägg pusselbitar och styr Sigge. Hur mycket måste hon svänga?",
   "lgr": [
-    "ma-79-algoritmer-miljoer",
+    "ma-13-instruktioner",
+    "ma-46-visuell",
+    "ma-46-algoritmer",
     "ma-79-algoritmer-problemlosning"
   ],
   "lesson": "rita-med-kod",

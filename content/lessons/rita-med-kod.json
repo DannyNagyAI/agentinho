@@ -7,7 +7,8 @@
   "durationMinutes": 40,
   "summary": "Eleverna styr figuren Sigge med pusselbitar och ritar kvadrater, trianglar och månghörningar. De upptäcker att Sigge svänger yttervinkeln och att algoritmen ”upprepa n gånger: gå fram, sväng 360/n” fungerar för alla regelbundna månghörningar. Till sist hittar och rättar de ett fel i ett färdigt program.",
   "lgr": [
-    "ma-79-algoritmer-miljoer",
+    "ma-46-visuell",
+    "ma-46-algoritmer",
     "ma-79-algoritmer-problemlosning"
   ],
   "preparation": [

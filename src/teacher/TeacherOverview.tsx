@@ -1,6 +1,6 @@
 import { SiteFooter } from '../pages/SiteChrome';
 import { useEffect, useState } from 'react';
-import { games, lessons, lgrRows, stages } from '../content/loader';
+import { games, lessons, lgrInfo, lgrRows } from '../content/loader';
 import { loadLessonsDone } from '../lib/storage';
 import { href } from '../router';
 import { printPage } from '../lib/print';
@@ -15,6 +15,9 @@ function formatDate(iso: string): string {
   }
 }
 
+const SUBJECTS = ['Matematik', 'Teknik'];
+const STAGES = ['1-3', '4-6', '7-9'];
+
 export function TeacherOverview() {
   const [done] = useState(loadLessonsDone);
   useEffect(() => {
@@ -26,10 +29,14 @@ export function TeacherOverview() {
   return (
     <div className="page">
       <TeacherHeader />
-      <h1 tabIndex={-1}>Programmering i matematik – översikt</h1>
+      <h1 tabIndex={-1}>Programmering i Lgr22 – översikt</h1>
       <p className="lead">
-        Alla Lgr-rader för programmering i matematik och vilka spel och lektioner i Sigge som täcker dem.
-        ”Genomförd” bygger på vad du har kryssat i på lektionssidorna i den här webbläsaren.
+        Programmering finns i kursplanerna för matematik och teknik, från årskurs 1 till 9. Här ser du varje rad i det
+        centrala innehållet och vilka spel och lektioner i Sigge som täcker den. ”Genomförd” bygger på vad du har
+        kryssat i på lektionssidorna i den här webbläsaren.
+      </p>
+      <p className="muted small">
+        {lgrInfo.version}. Källa: <a href={lgrInfo.source.url} target="_blank" rel="noopener noreferrer">{lgrInfo.source.label}</a>.
       </p>
       <VerifyNotice />
 
@@ -44,16 +51,23 @@ export function TeacherOverview() {
         <p>Skola: ______________________________ Lärare: ______________________________</p>
       </div>
 
-      {stages.map((stage) => {
-        const rows = lgrRows.filter((r) => r.stage === stage.id);
+      {SUBJECTS.flatMap((subject) => STAGES.map((stage) => ({ subject, stage }))).map(({ subject, stage }) => {
+        const rows = lgrRows.filter((r) => r.subject === subject && r.stage === stage);
         if (rows.length === 0) return null;
+        const key = `${subject}-${stage}`;
+        const covered = rows.filter((r) => games.some((g) => g.lgr.includes(r.id))).length;
         return (
-          <section key={stage.id} aria-labelledby={`lgr-${stage.id}`}>
-            <h2 id={`lgr-${stage.id}`}>{rows[0].subject} {stage.label.toLowerCase()}</h2>
+          <section key={key} aria-labelledby={`lgr-${key}`} className="lgr-section">
+            <h2 id={`lgr-${key}`}>
+              {subject} åk {stage.replace('-', '–')}{' '}
+              <span className={`coverage${covered ? ' some' : ''}`}>
+                {covered} av {rows.length} täcks av Sigge
+              </span>
+            </h2>
             <div className="table-wrap">
               <table className="lgr-table">
                 <caption className="visually-hidden">
-                  Lgr-rader för {rows[0].subject} {stage.label}, med spel, lektioner och om de är genomförda
+                  Lgr-rader för {subject} åk {stage}, med spel, lektioner och om de är genomförda
                 </caption>
                 <thead>
                   <tr>
@@ -70,6 +84,7 @@ export function TeacherOverview() {
                     return (
                       <tr key={row.id}>
                         <th scope="row" className="lgr-text">
+                          <span className="lgr-heading">{row.heading}</span>
                           {row.text}
                           {!row.verified && <span className="tag">Ej verifierad</span>}
                         </th>

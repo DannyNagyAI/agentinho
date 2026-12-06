@@ -14,8 +14,15 @@ export interface LgrRow {
   id: string;
   subject: string;
   stage: string;
+  /** Rubriken i kursplanens centrala innehåll, t.ex. "Algebra". */
+  heading: string;
   text: string;
   verified: boolean;
+}
+
+export interface LgrInfo {
+  version: string;
+  source: { label: string; url: string };
 }
 
 export interface Stage {
@@ -44,6 +51,16 @@ export interface Level {
 
 /** Texter om programmering på startsidan (content/about.json). */
 export interface About {
+  hero: { badge: string; titleStart: string; titleHighlight: string; lead: string; play: string; teacher: string; points: string[] };
+  game: { eyebrow: string; features: { icon: string; text: string }[] };
+  teachers: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    cards: { icon: string; title: string; text: string }[];
+    lesson: string;
+    overview: string;
+  };
   whatIs: {
     eyebrow: string;
     title: string;

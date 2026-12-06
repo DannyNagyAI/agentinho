@@ -9,6 +9,8 @@ describe('innehållet i /content', () => {
   it('har Lgr-rader som är markerade som ej verifierade', () => {
     expect(lgrRows.length).toBeGreaterThan(0);
     for (const r of lgrRows) expect(r.verified).toBe(false);
+    for (const r of lgrRows) expect(r.heading.length, r.id).toBeGreaterThan(0);
+    expect(new Set(lgrRows.map((r) => r.id)).size).toBe(lgrRows.length);
   });
 
   it('hänvisar bara till Lgr-rader och lektioner som finns', () => {

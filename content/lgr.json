@@ -1,19 +1,24 @@
 {
-  "_kommentar": "Formuleringarna nedan ska VERIFIERAS ordagrant mot Skolverkets kursplan (Lgr22) innan lansering. Sätt då \"verified\": true. Hitta inte på egna formuleringar.",
+  "_kommentar": "Raderna kommer från Skolverkets kursplaner i matematik och teknik (Lgr22, gäller från 1 augusti 2025), så som de klistrades in av Danne. Vissa rader är korta citat, andra sammanfattningar. Stäm av ordalydelsen mot skolverket.se och sätt då \"verified\": true. Hitta inte på egna formuleringar.",
+  "version": "Lgr22, gäller från 1 augusti 2025",
+  "source": { "label": "Kursplanerna i matematik och teknik på skolverket.se", "url": "https://www.skolverket.se" },
   "rows": [
-    {
-      "id": "ma-79-algoritmer-miljoer",
-      "subject": "Matematik",
-      "stage": "7-9",
-      "text": "Hur algoritmer kan skapas och användas vid programmering. Programmering i olika programmeringsmiljöer.",
-      "verified": false
-    },
-    {
-      "id": "ma-79-algoritmer-problemlosning",
-      "subject": "Matematik",
-      "stage": "7-9",
-      "text": "Hur algoritmer kan skapas, testas och förbättras vid programmering för matematisk problemlösning.",
-      "verified": false
-    }
+    { "id": "ma-13-instruktioner", "subject": "Matematik", "stage": "1-3", "heading": "Algebra", "text": "Entydiga stegvisa instruktioner och hur de konstrueras, beskrivs och följs som grund för programmering.", "verified": false },
+    { "id": "ma-13-symboler", "subject": "Matematik", "stage": "1-3", "heading": "Algebra", "text": "Hur symboler kan användas i sådana instruktioner.", "verified": false },
+    { "id": "ma-46-visuell", "subject": "Matematik", "stage": "4-6", "heading": "Algebra", "text": "Programmering i visuella programmeringsmiljöer.", "verified": false },
+    { "id": "ma-46-algoritmer", "subject": "Matematik", "stage": "4-6", "heading": "Algebra", "text": "Att skapa och använda algoritmer.", "verified": false },
+    { "id": "ma-79-algoritmer-miljoer", "subject": "Matematik", "stage": "7-9", "heading": "Algebra", "text": "Programmering i både visuella och textbaserade miljöer.", "verified": false },
+    { "id": "ma-79-algoritmer-problemlosning", "subject": "Matematik", "stage": "7-9", "heading": "Algebra", "text": "Att skapa, testa och förbättra algoritmer.", "verified": false },
+
+    { "id": "tk-13-datorer", "subject": "Teknik", "stage": "1-3", "heading": "Tekniska lösningar", "text": "Datorers användningsområden och delar för inmatning, utmatning och informationslagring.", "verified": false },
+    { "id": "tk-13-foremal", "subject": "Teknik", "stage": "1-3", "heading": "Tekniska lösningar", "text": "Vardagliga föremål som styrs genom programmering, exempelvis hushållsmaskiner och mobiltelefoner.", "verified": false },
+    { "id": "tk-13-styrning", "subject": "Teknik", "stage": "1-3", "heading": "Arbetsmetoder för utveckling av tekniska lösningar", "text": "Styrning av föremål med programmering.", "verified": false },
+    { "id": "tk-46-delar", "subject": "Teknik", "stage": "4-6", "heading": "Tekniska lösningar", "text": "Datorns olika delar och deras funktioner.", "verified": false },
+    { "id": "tk-46-program", "subject": "Teknik", "stage": "4-6", "heading": "Tekniska lösningar", "text": "Hur program styr datorer och hur datorer kopplas samman i nätverk.", "verified": false },
+    { "id": "tk-46-styrning", "subject": "Teknik", "stage": "4-6", "heading": "Arbetsmetoder för utveckling av tekniska lösningar", "text": "Styrning av egna konstruktioner eller andra föremål med programmering.", "verified": false },
+    { "id": "tk-79-sensorer", "subject": "Teknik", "stage": "7-9", "heading": "Tekniska lösningar", "text": "Styrning och reglering med hjälp av elektronik och sensorer.", "verified": false },
+    { "id": "tk-79-elektronik", "subject": "Teknik", "stage": "7-9", "heading": "Tekniska lösningar", "text": "Programmering av tekniska lösningar som använder elektronik.", "verified": false },
+    { "id": "tk-79-begrepp", "subject": "Teknik", "stage": "7-9", "heading": "Tekniska lösningar", "text": "Begrepp kopplade till dessa tekniska lösningar.", "verified": false },
+    { "id": "tk-79-konstruktioner", "subject": "Teknik", "stage": "7-9", "heading": "Arbetsmetoder för utveckling av tekniska lösningar", "text": "Att skapa egna konstruktioner där programmering används för styrning eller reglering.", "verified": false }
   ]
 }
