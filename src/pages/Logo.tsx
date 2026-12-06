@@ -5,7 +5,7 @@ import { SiggeAvatar } from '../game/SiggeAvatar';
 export function Logo() {
   return (
     <a className="logo" href={href('/')} aria-label="Sigge – till startsidan">
-      <SiggeAvatar size={34} mood="happy" />
+      <SiggeAvatar size={40} mood="happy" trail />
       <span>
         Sigge<span className="logo-dot">.</span>
       </span>
