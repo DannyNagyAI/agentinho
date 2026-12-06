@@ -60,6 +60,7 @@ export interface About {
     cards: { icon: string; title: string; text: string }[];
     lesson: string;
     overview: string;
+    daily: string;
   };
   whatIs: {
     eyebrow: string;
@@ -182,4 +183,33 @@ export interface RoleModels {
   lead: string;
   outro: { title: string; text: string; button: string };
   people: RoleModel[];
+}
+
+/** Dagens Sigge: en femminutersuppgift för tavlan (gissa – kör – prata). */
+export interface DailyChallenge {
+  id: string;
+  topic: string;
+  stage: string;
+  title: string;
+  question: string;
+  start: { x: number; y: number; heading: number };
+  program: Program;
+  options: { label: string; program?: Program }[];
+  answer: number;
+  /** Hur facit kontrolleras i testerna (alternativ med program jämförs alltid med programmet). */
+  check?:
+    | { kind: 'distance'; value: number }
+    | { kind: 'heading'; value: number }
+    | { kind: 'turn'; value: number }
+    | { kind: 'fix'; program: Program };
+  explain: string;
+  ponder: string;
+}
+
+export interface Daily {
+  title: string;
+  lead: string;
+  phases: string[];
+  topics: { id: string; label: string; icon: string }[];
+  challenges: DailyChallenge[];
 }

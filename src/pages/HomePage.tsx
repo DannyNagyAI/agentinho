@@ -164,8 +164,11 @@ export function HomePage() {
           })}
         </div>
         <div className="hero-actions">
-          <a className="button primary" href={lessonHref}>
-            {teach.lesson} →
+          <a className="button primary" href={href('/dagens')}>
+            {teach.daily} →
+          </a>
+          <a className="button" href={lessonHref}>
+            {teach.lesson}
           </a>
           <a className="button" href={href('/larare')}>
             {teach.overview}

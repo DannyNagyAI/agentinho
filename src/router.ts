@@ -35,6 +35,7 @@ export type Route =
   | { name: 'diploma'; gameId: string }
   | { name: 'badges'; gameId: string }
   | { name: 'board'; lessonId: string }
+  | { name: 'daily' }
   | { name: 'teacher' }
   | { name: 'roleModels'; personId?: string }
   | { name: 'lesson'; lessonId: string }
@@ -61,6 +62,7 @@ export function matchRoute(path: string): Route {
     const level = parts[2] ? Number(parts[2]) : undefined;
     return { name: 'game', gameId: parts[1], level: Number.isInteger(level) ? level : undefined };
   }
+  if (parts[0] === 'dagens' && parts.length === 1) return { name: 'daily' };
   if (parts[0] === 'forebilder') return { name: 'roleModels', personId: parts[1] };
   if (parts[0] === 'larare' && parts.length === 1) return { name: 'teacher' };
   if (parts[0] === 'larare' && parts[1] && parts[2] === 'tavla') return { name: 'board', lessonId: parts[1] };

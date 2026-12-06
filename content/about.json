@@ -88,9 +88,14 @@
   },
   "teachers": {
     "eyebrow": "För lärare",
-    "title": "Klart för lektionen – utan förberedelse",
-    "lead": "Allt du behöver för att undervisa i programmering enligt Lgr22, på ett ställe.",
+    "title": "Programmering i matten – fem minuter i taget",
+    "lead": "Ingen extra tid i schemat. Sigge passar in i matten ni redan har – från en snabb uppstart till en hel lektion.",
     "cards": [
+      {
+        "icon": "⚡",
+        "title": "Dagens Sigge",
+        "text": "En femminutersuppgift på tavlan: klassen gissar, Sigge kör, ni pratar matte. Vinklar, multiplikation, mönster och omkrets."
+      },
       {
         "icon": "⏱️",
         "title": "En färdig lektion",
@@ -108,6 +113,7 @@
       }
     ],
     "lesson": "Öppna lektionen",
-    "overview": "Se Lgr-översikten"
+    "overview": "Se Lgr-översikten",
+    "daily": "Prova Dagens Sigge"
   }
 }

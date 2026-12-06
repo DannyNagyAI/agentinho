@@ -11,6 +11,7 @@ export function TeacherHeader() {
       label="Lärarmeny"
       settings={false}
       links={[
+        { href: href('/dagens'), label: 'Dagens Sigge', current: path === '/dagens' },
         { href: href(lesson), label: 'Lektionen', current: path === lesson },
         { href: href('/larare'), label: 'Lgr-översikt', current: path === '/larare' },
         { href: href('/'), label: 'Elevsidan' },

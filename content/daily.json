@@ -1,0 +1,260 @@
+{
+  "_kommentar": "Dagens Sigge: femminutersuppgifter för tavlan. Klassen gissar först, sedan kör Sigge. Facit kontrolleras automatiskt av testerna (src/content/daily.test.ts).",
+  "title": "Dagens Sigge",
+  "lead": "Fem minuter matte med programmering. Klassen gissar först – sedan kör Sigge och visar svaret.",
+  "phases": ["Gissa", "Kör", "Prata"],
+  "topics": [
+    { "id": "vinklar", "label": "Vinklar", "icon": "📐" },
+    { "id": "multiplikation", "label": "Multiplikation", "icon": "✖️" },
+    { "id": "monster", "label": "Mönster", "icon": "🔷" },
+    { "id": "omkrets", "label": "Omkrets", "icon": "📏" },
+    { "id": "riktning", "label": "Riktning och bråk", "icon": "🧭" },
+    { "id": "buggjakt", "label": "Buggjakt", "icon": "🐞" }
+  ],
+  "challenges": [
+    {
+      "id": "triangel-vilken",
+      "topic": "vinklar",
+      "stage": "4-6",
+      "title": "Vilken figur blir det?",
+      "question": "Sigge upprepar tre gånger: gå fram och sväng 120°. Vilken figur ritar hon?",
+      "start": { "x": 130, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 140 }, { "op": "turn", "dir": "right", "deg": 120 }] }],
+      "options": [
+        { "label": "En kvadrat", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 120 }, { "op": "turn", "dir": "right", "deg": 90 }] }] },
+        { "label": "En triangel", "program": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 140 }, { "op": "turn", "dir": "right", "deg": 120 }] }] },
+        { "label": "En sexhörning", "program": [{ "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 70 }, { "op": "turn", "dir": "right", "deg": 60 }] }] }
+      ],
+      "answer": 1,
+      "explain": "3 · 120° = 360°. Sigge svänger ett helt varv på vägen runt. Vinklarna inne i triangeln blir 180° − 120° = 60°.",
+      "ponder": "Hur mycket måste Sigge svänga för att rita en kvadrat? En femhörning?"
+    },
+    {
+      "id": "stjarna",
+      "topic": "vinklar",
+      "stage": "7-9",
+      "title": "Femhörning eller stjärna?",
+      "question": "Upprepa 5 gånger: gå fram 150, sväng 144°. Vad ritar Sigge?",
+      "start": { "x": 125, "y": 250, "heading": 72 },
+      "program": [{ "op": "repeat", "n": 5, "body": [{ "op": "forward", "n": 150 }, { "op": "turn", "dir": "right", "deg": 144 }] }],
+      "options": [
+        { "label": "En femhörning", "program": [{ "op": "repeat", "n": 5, "body": [{ "op": "forward", "n": 100 }, { "op": "turn", "dir": "right", "deg": 72 }] }] },
+        { "label": "En triangel", "program": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 140 }, { "op": "turn", "dir": "right", "deg": 120 }] }] },
+        { "label": "En stjärna", "program": [{ "op": "repeat", "n": 5, "body": [{ "op": "forward", "n": 150 }, { "op": "turn", "dir": "right", "deg": 144 }] }] }
+      ],
+      "answer": 2,
+      "explain": "5 · 144° = 720°. Det är två hela varv! Därför korsar linjerna varandra och det blir en stjärna.",
+      "ponder": "Vilken sväng ger en femhörning i stället? (Tips: 360° delat med 5.)"
+    },
+    {
+      "id": "attahorning",
+      "topic": "vinklar",
+      "stage": "4-6",
+      "title": "Hur många hörn?",
+      "question": "Upprepa 8 gånger: gå fram 55, sväng 45°. Vilken figur blir det?",
+      "start": { "x": 170, "y": 320, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 8, "body": [{ "op": "forward", "n": 55 }, { "op": "turn", "dir": "right", "deg": 45 }] }],
+      "options": [
+        { "label": "En åttahörning", "program": [{ "op": "repeat", "n": 8, "body": [{ "op": "forward", "n": 55 }, { "op": "turn", "dir": "right", "deg": 45 }] }] },
+        { "label": "En sexhörning", "program": [{ "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 70 }, { "op": "turn", "dir": "right", "deg": 60 }] }] },
+        { "label": "En kvadrat", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 120 }, { "op": "turn", "dir": "right", "deg": 90 }] }] }
+      ],
+      "answer": 0,
+      "explain": "8 · 45° = 360°. Åtta lika svängar blir ett helt varv – och åtta hörn.",
+      "ponder": "Vad ritar ”upprepa 12 gånger, sväng 30°”?"
+    },
+    {
+      "id": "fyra-femtio",
+      "topic": "multiplikation",
+      "stage": "1-3",
+      "title": "Hur lång blir linjen?",
+      "question": "Sigge går fram 50 steg – fyra gånger. Hur lång blir linjen?",
+      "start": { "x": 200, "y": 320, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 50 }] }],
+      "options": [{ "label": "54 steg" }, { "label": "200 steg" }, { "label": "450 steg" }],
+      "answer": 1,
+      "check": { "kind": "distance", "value": 200 },
+      "explain": "4 gånger 50 steg är 4 · 50 = 200 steg. Upprepa är som multiplikation!",
+      "ponder": "Hur kan Sigge gå lika långt med ”upprepa 2 gånger”?"
+    },
+    {
+      "id": "loop-i-loop",
+      "topic": "multiplikation",
+      "stage": "4-6",
+      "title": "Loop i en loop",
+      "question": "En loop inuti en loop. Hur långt går Sigge?",
+      "start": { "x": 200, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 2, "body": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 25 }] }] }],
+      "options": [{ "label": "30 steg" }, { "label": "75 steg" }, { "label": "150 steg" }],
+      "answer": 2,
+      "check": { "kind": "distance", "value": 150 },
+      "explain": "Den inre loopen går 3 · 25 = 75 steg. Den yttre gör det 2 gånger: 2 · 75 = 150 steg. Alltså 2 · 3 · 25.",
+      "ponder": "Hur många steg blir det om den yttre loopen körs 4 gånger?"
+    },
+    {
+      "id": "trappan",
+      "topic": "monster",
+      "stage": "1-3",
+      "title": "Vilket mönster?",
+      "question": "Upp, höger, upp, höger … Vilket mönster ritar Sigge?",
+      "start": { "x": 110, "y": 320, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }] }],
+      "options": [
+        { "label": "En kvadrat", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 120 }, { "op": "turn", "dir": "right", "deg": 90 }] }] },
+        { "label": "En trappa", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }] }] },
+        { "label": "En sicksack", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "turn", "dir": "right", "deg": 45 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 45 }] }] }
+      ],
+      "answer": 1,
+      "explain": "Samma två steg upprepas: upp och åt höger. Ett mönster är något som upprepas – precis det en loop gör.",
+      "ponder": "Hur gör vi trappan högre? Hur gör vi den längre?"
+    },
+    {
+      "id": "borgmuren",
+      "topic": "monster",
+      "stage": "4-6",
+      "title": "Bygg en borgmur",
+      "question": "Upp, höger, ner, höger – tre gånger. Vilket mönster blir det?",
+      "start": { "x": 80, "y": 260, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }] }],
+      "options": [
+        { "label": "En sicksack", "program": [{ "op": "turn", "dir": "right", "deg": 90 }, { "op": "repeat", "n": 4, "body": [{ "op": "turn", "dir": "left", "deg": 45 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 45 }] }] },
+        { "label": "En trappa", "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }] }] },
+        { "label": "En borgmur", "program": [{ "op": "repeat", "n": 3, "body": [{ "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }, { "op": "forward", "n": 40 }, { "op": "turn", "dir": "left", "deg": 90 }] }] }
+      ],
+      "answer": 2,
+      "explain": "Fyra steg som upprepas tre gånger ger tre torn. Svängarna höger, höger, vänster, vänster gör att Sigge alltid tittar uppåt när ett nytt torn börjar.",
+      "ponder": "Vad ändrar du för att få högre torn? Fler torn?"
+    },
+    {
+      "id": "rektangelns-omkrets",
+      "topic": "omkrets",
+      "stage": "4-6",
+      "title": "Hur långt runt?",
+      "question": "Sigge går runt en rektangel som är 100 hög och 200 bred. Hur långt går hon?",
+      "start": { "x": 100, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 2, "body": [{ "op": "forward", "n": 100 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 200 }, { "op": "turn", "dir": "right", "deg": 90 }] }],
+      "options": [{ "label": "300 steg" }, { "label": "600 steg" }, { "label": "20 000 steg" }],
+      "answer": 1,
+      "check": { "kind": "distance", "value": 600 },
+      "explain": "2 · (100 + 200) = 600. Vägen runt figuren kallas omkrets.",
+      "ponder": "Vad är rektangelns area? Varför är 20 000 inte omkretsen?"
+    },
+    {
+      "id": "kvadratens-omkrets",
+      "topic": "omkrets",
+      "stage": "4-6",
+      "title": "Kvadratens omkrets",
+      "question": "En kvadrat med sidan 80. Hur långt går Sigge runt den?",
+      "start": { "x": 160, "y": 280, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 80 }, { "op": "turn", "dir": "right", "deg": 90 }] }],
+      "options": [{ "label": "80 steg" }, { "label": "320 steg" }, { "label": "6 400 steg" }],
+      "answer": 1,
+      "check": { "kind": "distance", "value": 320 },
+      "explain": "En kvadrat har fyra lika långa sidor: 4 · 80 = 320.",
+      "ponder": "Hur lång sida behöver kvadraten för att omkretsen ska bli 400?"
+    },
+    {
+      "id": "sexhorningens-omkrets",
+      "topic": "omkrets",
+      "stage": "7-9",
+      "title": "Sexhörningens omkrets",
+      "question": "Upprepa 6 gånger: gå fram 50, sväng 60°. Hur stor är omkretsen?",
+      "start": { "x": 175, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 50 }, { "op": "turn", "dir": "right", "deg": 60 }] }],
+      "options": [{ "label": "250 steg" }, { "label": "300 steg" }, { "label": "360 steg" }],
+      "answer": 1,
+      "check": { "kind": "distance", "value": 300 },
+      "explain": "En regelbunden sexhörning har sex lika långa sidor: 6 · 50 = 300. (360 är summan av svängarna, inte vägen!)",
+      "ponder": "Vilket program ritar en sexhörning med omkretsen 480?"
+    },
+    {
+      "id": "vand-om",
+      "topic": "riktning",
+      "stage": "1-3",
+      "title": "Vart tittar Sigge?",
+      "question": "Sigge går fram och svänger höger två gånger. Vart tittar hon nu?",
+      "start": { "x": 200, "y": 280, "heading": 0 },
+      "program": [{ "op": "forward", "n": 80 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "turn", "dir": "right", "deg": 90 }],
+      "options": [{ "label": "Uppåt" }, { "label": "Åt höger" }, { "label": "Neråt" }],
+      "answer": 2,
+      "check": { "kind": "heading", "value": 180 },
+      "explain": "Två kvarts varv blir ett halvt varv. Sigge har vänt helt om och tittar neråt.",
+      "ponder": "Hur många ”sväng höger 90°” behövs för att Sigge ska titta uppåt igen?"
+    },
+    {
+      "id": "hoger-vanster",
+      "topic": "riktning",
+      "stage": "1-3",
+      "title": "Höger och vänster",
+      "question": "Fram, höger, fram, vänster, fram. Vart tittar Sigge till sist?",
+      "start": { "x": 150, "y": 300, "heading": 0 },
+      "program": [{ "op": "forward", "n": 60 }, { "op": "turn", "dir": "right", "deg": 90 }, { "op": "forward", "n": 60 }, { "op": "turn", "dir": "left", "deg": 90 }, { "op": "forward", "n": 60 }],
+      "options": [{ "label": "Uppåt" }, { "label": "Åt vänster" }, { "label": "Neråt" }],
+      "answer": 0,
+      "check": { "kind": "heading", "value": 0 },
+      "explain": "Ett kvarts varv åt höger och ett åt vänster tar ut varandra. Sigge tittar åt samma håll som när hon började.",
+      "ponder": "Om vi byter ”vänster” mot ”höger” – vart tittar Sigge då?"
+    },
+    {
+      "id": "en-fjardedel",
+      "topic": "riktning",
+      "stage": "4-6",
+      "title": "Hur stor del av ett varv?",
+      "question": "Sigge ritar en kvadrat. Hur stor del av ett helt varv svänger hon vid varje hörn?",
+      "start": { "x": 140, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 4, "body": [{ "op": "forward", "n": 120 }, { "op": "turn", "dir": "right", "deg": 90 }] }],
+      "options": [{ "label": "En halv" }, { "label": "En tredjedel" }, { "label": "En fjärdedel" }],
+      "answer": 2,
+      "check": { "kind": "turn", "value": 90 },
+      "explain": "Ett helt varv är 360°. 90° är en fjärdedel av det. Fyra fjärdedelar blir ett helt varv.",
+      "ponder": "Hur många grader är en tredjedel av ett varv? Vilken figur ritar Sigge då?"
+    },
+    {
+      "id": "sexhorning-bugg",
+      "topic": "buggjakt",
+      "stage": "7-9",
+      "title": "Hitta buggen",
+      "question": "Programmet skulle rita en sexhörning – men något är fel. Vad?",
+      "start": { "x": 150, "y": 300, "heading": 0 },
+      "program": [{ "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 60 }, { "op": "turn", "dir": "right", "deg": 50 }] }],
+      "options": [{ "label": "Upprepa ska vara 5" }, { "label": "Svängen ska vara 60°" }, { "label": "Gå fram ska vara 50" }],
+      "answer": 1,
+      "check": { "kind": "fix", "program": [{ "op": "repeat", "n": 6, "body": [{ "op": "forward", "n": 60 }, { "op": "turn", "dir": "right", "deg": 60 }] }] },
+      "explain": "360° / 6 = 60°. Med 50° svänger Sigge bara 6 · 50° = 300° – hon kommer inte hela varvet runt, så figuren går inte ihop.",
+      "ponder": "Hur räknar man ut svängen för en niohörning?"
+    },
+    {
+      "id": "kvadrat-bugg",
+      "topic": "buggjakt",
+      "stage": "4-6",
+      "title": "Vilken bit är fel?",
+      "question": "Det skulle bli en kvadrat. Vilken bit är fel?",
+      "start": { "x": 140, "y": 300, "heading": 0 },
+      "program": [
+        { "op": "forward", "n": 100 },
+        { "op": "turn", "dir": "right", "deg": 90 },
+        { "op": "forward", "n": 100 },
+        { "op": "turn", "dir": "right", "deg": 90 },
+        { "op": "forward", "n": 100 },
+        { "op": "turn", "dir": "left", "deg": 90 },
+        { "op": "forward", "n": 100 }
+      ],
+      "options": [{ "label": "Den första svängen" }, { "label": "Den sista svängen" }, { "label": "Den sista ”gå fram”" }],
+      "answer": 1,
+      "check": {
+        "kind": "fix",
+        "program": [
+          { "op": "forward", "n": 100 },
+          { "op": "turn", "dir": "right", "deg": 90 },
+          { "op": "forward", "n": 100 },
+          { "op": "turn", "dir": "right", "deg": 90 },
+          { "op": "forward", "n": 100 },
+          { "op": "turn", "dir": "right", "deg": 90 },
+          { "op": "forward", "n": 100 }
+        ]
+      },
+      "explain": "Sista svängen går åt vänster i stället för höger. En enda fel bit räcker för att figuren blir fel – därför testar programmerare hela tiden.",
+      "ponder": "Hur kan man hitta felet snabbare? (Tips: kör ett steg i taget.)"
+    }
+  ]
+}

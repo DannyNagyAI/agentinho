@@ -11,6 +11,7 @@ import { getGame, getLesson } from './content/loader';
 // Spelet (med Blockly) laddas först när det behövs – lärarsidorna blir snabba.
 const GamePage = lazy(() => import('./game/GamePage').then((m) => ({ default: m.GamePage })));
 const AngleLabPage = lazy(() => import('./game/AngleLabPage').then((m) => ({ default: m.AngleLabPage })));
+const DailyPage = lazy(() => import('./teacher/DailyPage').then((m) => ({ default: m.DailyPage })));
 const BoardPage = lazy(() => import('./teacher/BoardPage').then((m) => ({ default: m.BoardPage })));
 const MyBadgesPage = lazy(() => import('./game/MyBadgesPage').then((m) => ({ default: m.MyBadgesPage })));
 const FreeDrawPage = lazy(() => import('./game/FreeDrawPage').then((m) => ({ default: m.FreeDrawPage })));
@@ -68,6 +69,9 @@ export function App() {
       page = lesson?.board ? <BoardPage lesson={lesson} /> : <NotFound />;
       break;
     }
+    case 'daily':
+      page = <DailyPage />;
+      break;
     case 'roleModels':
       page = <RoleModelsPage personId={route.personId} />;
       break;

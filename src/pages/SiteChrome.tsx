@@ -60,6 +60,7 @@ export function SiteFooter() {
         {game && <a href={href(`/spel/${game.id}`)}>Spela</a>}
         <a href={href('/forebilder')}>Förebilder</a>
         <a href={href(lessons[0] ? `/larare/${lessons[0].id}` : '/larare')}>För lärare</a>
+        <a href={href('/dagens')}>Dagens Sigge</a>
         <a href={href('/larare')}>Lgr-översikt</a>
       </nav>
       <p className="footer-privacy">

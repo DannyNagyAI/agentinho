@@ -1,7 +1,8 @@
 import { isProgram } from '../engine/commands';
 import { TOOLBOX_BLOCKS } from '../blockly/types';
-import type { About, Game, Lesson, Level, LgrInfo, LgrRow, RoleModels, Stage } from './types';
+import type { About, Daily, Game, Lesson, Level, LgrInfo, LgrRow, RoleModels, Stage } from './types';
 import aboutJson from '../../content/about.json';
+import dailyJson from '../../content/daily.json';
 import lgrJson from '../../content/lgr.json';
 import stagesJson from '../../content/stages.json';
 import roleModelsJson from '../../content/rolemodels.json';
@@ -56,6 +57,7 @@ export function getRoleModel(id: string | undefined) {
   return id ? roleModels.people.find((p) => p.id === id) : undefined;
 }
 
+export const daily = dailyJson as unknown as Daily;
 export const lgrRows: LgrRow[] = (lgrJson as { rows: LgrRow[] }).rows;
 export const lgrInfo: LgrInfo = lgrJson as unknown as LgrInfo;
 export const stages: Stage[] = (stagesJson as { stages: Stage[] }).stages;
