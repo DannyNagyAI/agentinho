@@ -118,7 +118,7 @@ export function RoleModelsPage({ personId }: { personId?: string }) {
               <button type="button" className="button ghost" onClick={() => navigate('/forebilder')}>
                 Stäng
               </button>
-              <button type="button" className="button primary" onClick={() => show(people[(openIndex + 1) % people.length])} autoFocus>
+              <button type="button" className="button primary" onClick={() => show(people[(openIndex + 1) % people.length])} autoFocus data-autofocus>
                 Nästa förebild →
               </button>
             </div>

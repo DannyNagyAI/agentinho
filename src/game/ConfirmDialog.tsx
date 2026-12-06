@@ -15,7 +15,7 @@ export function ConfirmDialog({ open, title, text, confirmLabel, onConfirm, onCa
       <h2 id="confirm-title">{title}</h2>
       <p>{text}</p>
       <div className="dialog-actions">
-        <button type="button" className="button" onClick={onCancel} autoFocus>
+        <button type="button" className="button" onClick={onCancel} autoFocus data-autofocus>
           Nej, behåll
         </button>
         <button type="button" className="button primary" onClick={onConfirm}>

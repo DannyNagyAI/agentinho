@@ -812,7 +812,8 @@ function NumberPicker({ cmd, spec, value, onPick, onDone }: { cmd: Command; spec
       onPointerUp={stopRepeat}
       onPointerLeave={stopRepeat}
       onPointerCancel={stopRepeat}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), set(valueRef.current + delta))}
+      // Tangentbord och skärmläsare skickar ett klick utan pekare (detail === 0).
+      onClick={(e) => e.detail === 0 && set(valueRef.current + delta)}
       aria-label={delta < 0 ? `Minska med ${-delta}` : `Öka med ${delta}`}
       disabled={delta < 0 ? value <= spec.min : value >= spec.max}
     >

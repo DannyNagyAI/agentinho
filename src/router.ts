@@ -41,7 +41,17 @@ export type Route =
   | { name: 'notFound' };
 
 export function matchRoute(path: string): Route {
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = path
+    .split('/')
+    .filter(Boolean)
+    .map((p) => {
+      // En trasig länk (t.ex. "%E0%A4%A") ska ge "Sidan finns inte", inte en vit sida.
+      try {
+        return decodeURIComponent(p);
+      } catch {
+        return p;
+      }
+    });
   if (parts.length === 0) return { name: 'home' };
   if (parts[0] === 'spel' && parts[1] && parts[2] === 'fritt') return { name: 'free', gameId: parts[1] };
   if (parts[0] === 'spel' && parts[1] && parts[2] === 'vinkellabbet') return { name: 'angleLab', gameId: parts[1] };

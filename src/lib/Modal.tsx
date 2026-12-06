@@ -26,6 +26,8 @@ export function Modal({ open, onClose, labelledBy, className = '', children }: P
       } catch {
         d.setAttribute('open', '');
       }
+      // showModal() sätter fokus på första knappen (ofta 🔊). Huvudknappen kan be om fokus med data-autofocus.
+      d.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     }
     if (!open && d.open) {
       d.close();

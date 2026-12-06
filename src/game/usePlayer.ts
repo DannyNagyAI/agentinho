@@ -79,6 +79,7 @@ export function usePlayer({ stage, editor, boopButton, getProgram, start, onStar
       stage.current?.stop();
       editor.current?.highlight(null);
       setRunning(false);
+      setStepping(false);
       setStepInfo(null);
       return;
     }
@@ -97,6 +98,12 @@ export function usePlayer({ stage, editor, boopButton, getProgram, start, onStar
     sound.pop();
     begin(true);
   }, [running, stepping, stage, begin]);
+
+  // Programmet låses medan det körs: annars kan eleven ändra ett tal mitt i, och då stämmer
+  // bilden inte med programmet (och dra-i-talet skulle avbryta uppspelningen).
+  useEffect(() => {
+    editor.current?.setLocked(running);
+  }, [running, editor]);
 
   // Ctrl/Cmd + Enter = Boop!
   useEffect(() => {

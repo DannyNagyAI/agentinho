@@ -28,7 +28,7 @@ export function PythonDialog({ open, code, onClose }: Props) {
       </pre>
       <p className="muted">Texten går inte att ändra här – ändra bitarna så ändras texten.</p>
       <form method="dialog">
-        <button className="button primary" type="submit" autoFocus>
+        <button className="button primary" type="submit" autoFocus data-autofocus>
           Stäng
         </button>
       </form>

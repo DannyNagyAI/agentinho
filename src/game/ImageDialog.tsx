@@ -24,7 +24,7 @@ export function ImageDialog({ open, url, onClose }: Props) {
             Ladda ner
           </a>
         )}
-        <button type="button" className="button primary" onClick={onClose} autoFocus>
+        <button type="button" className="button primary" onClick={onClose} autoFocus data-autofocus>
           Stäng
         </button>
       </div>

@@ -31,7 +31,7 @@ export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props)
           {w.text} <SpeakButton text={`${w.title} ${w.text}`} what="hälsningen" primary />
         </p>
         <div className="dialog-actions">
-          <button type="button" className="button primary big" onClick={close} autoFocus>
+          <button type="button" className="button primary big" onClick={close} autoFocus data-autofocus>
             {w.button}
           </button>
         </div>
@@ -72,11 +72,11 @@ export function WelcomeDialog({ open, game, onClose, firstTime = false }: Props)
           </button>
         )}
         {last ? (
-          <button type="button" className="button primary" onClick={close} autoFocus>
+          <button type="button" className="button primary" onClick={close} autoFocus data-autofocus>
             Nu kör vi!
           </button>
         ) : (
-          <button type="button" className="button primary" onClick={() => setI(i + 1)} autoFocus>
+          <button type="button" className="button primary" onClick={() => setI(i + 1)} autoFocus data-autofocus>
             Nästa →
           </button>
         )}
