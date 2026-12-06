@@ -5,7 +5,7 @@ import { href } from '../router';
 import { loadProgress } from '../lib/storage';
 import { BadgeShelf } from '../game/BadgeMedal';
 import { SiteFooter, SiteHeader } from './SiteChrome';
-import { HeroArt } from './HeroArt';
+import { HeroLoop } from './HeroLoop';
 
 const COVER = [
   { subject: 'Matematik', label: 'Matematik åk 1–9' },
@@ -54,7 +54,7 @@ export function HomePage() {
           </ul>
         </div>
         <div className="hero-visual">
-          <HeroArt />
+          <HeroLoop />
         </div>
       </section>
 

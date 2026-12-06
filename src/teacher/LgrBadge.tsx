@@ -1,8 +1,15 @@
+import { lgrInfo } from '../content/loader';
+
+/** Källan till Lgr-raderna. Lugn ton – men ärlig om att vissa rader är förkortade. */
 export function VerifyNotice() {
   return (
-    <p className="notice" role="note">
-      <strong>Obs:</strong> Raderna kommer från Skolverkets kursplaner, men en del är förkortade och ingen är ännu
-      ordagrant kontrollerad. Stäm av mot skolverket.se innan du använder underlaget formellt.
+    <p className="source-note" role="note">
+      <span aria-hidden="true">📘</span> Raderna kommer från Skolverkets kursplaner ({lgrInfo.version}). Några är förkortade –
+      originaltexten finns på{' '}
+      <a href={lgrInfo.source.url} target="_blank" rel="noopener noreferrer">
+        skolverket.se
+      </a>
+      .
     </p>
   );
 }

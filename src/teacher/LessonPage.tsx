@@ -65,7 +65,6 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
             return row ? (
               <li key={id}>
                 <span className="muted">{row.subject} åk {row.stage.replace('-', '–')}:</span> {row.text}
-                {!row.verified && <span className="tag">Ej verifierad</span>}
               </li>
             ) : null;
           })}

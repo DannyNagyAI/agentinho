@@ -1,6 +1,6 @@
 import { SiteFooter } from '../pages/SiteChrome';
 import { useEffect, useState } from 'react';
-import { games, lessons, lgrInfo, lgrRows } from '../content/loader';
+import { games, lessons, lgrRows } from '../content/loader';
 import { loadLessonsDone } from '../lib/storage';
 import { href } from '../router';
 import { printPage } from '../lib/print';
@@ -34,9 +34,6 @@ export function TeacherOverview() {
         Programmering finns i kursplanerna för matematik och teknik, från årskurs 1 till 9. Här ser du varje rad i det
         centrala innehållet och vilka spel och lektioner i Sigge som täcker den. ”Genomförd” bygger på vad du har
         kryssat i på lektionssidorna i den här webbläsaren.
-      </p>
-      <p className="muted small">
-        {lgrInfo.version}. Källa: <a href={lgrInfo.source.url} target="_blank" rel="noopener noreferrer">{lgrInfo.source.label}</a>.
       </p>
       <VerifyNotice />
 
@@ -86,7 +83,6 @@ export function TeacherOverview() {
                         <th scope="row" className="lgr-text">
                           <span className="lgr-heading">{row.heading}</span>
                           {row.text}
-                          {!row.verified && <span className="tag">Ej verifierad</span>}
                         </th>
                         <td>
                           {covering.length === 0 ? (
